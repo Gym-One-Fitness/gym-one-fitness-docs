@@ -1,0 +1,8 @@
+/apps/web/
+/apps/mobile/
+
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
