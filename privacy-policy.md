@@ -19,6 +19,8 @@ The final fields will depend on the features we launch:
 | Category | Intended use |
 | --- | --- |
 | Account and profile information | Identify your account, sign you in, show your profile and apply account permissions. |
+| Linked sign-in details | If you use Google or Apple, use the provider’s account identifier and necessary verified details to recognise your linked gym account. |
+| Device and security activity | Show signed-in devices, platforms and last activity, alert you to new devices, protect your account and investigate suspicious access. |
 | Membership, booking and attendance records | Show membership details, manage classes, personal training, blood work and thermal contrast therapy appointments, and record gym visits. |
 | Blood work reports and appointment dates | Match results to your appointment and let you review your current and previous reports privately. |
 | Workout plans, logs, goals and progress | Help you plan and record exercise, review progress and work with a trainer. |
@@ -79,6 +81,8 @@ Depending on applicable law and circumstances, you may also request access, rest
 **To confirm:** Privacy contact, request routes and response process. Identify the appropriate regulator and complaint route; if UK law applies, include the [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/).
 
 ## Permissions, notifications and browser storage
+
+If you enable biometric unlock, your device checks your face or fingerprint locally. The gym receives no fingerprint or face template. You can manage linked sign-in methods and revoke device sessions in Security & Devices.
 
 We will explain device permissions when a feature needs them and provide notification choices. The web app's cookies and similar storage, and any optional measurement tools, need a separate assessment and clear explanation before use.
 

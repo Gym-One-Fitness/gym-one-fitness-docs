@@ -5,6 +5,7 @@ Gym One Fitness is planning a mobile app for members, personal trainers and gym 
 ## Start here
 
 - [Requirements](requirements.md) covers shared features, mobile and web differences, accessibility, privacy and offline use.
+- [Authentication and security](authentication-and-security.md) defines sign-in, recovery, session limits, role permissions and verification scenarios.
 - [Technology planning](technology-planning.md) distinguishes agreed choices from proposals.
 - [API contracts](contracts/README.md) outlines how clients and the API should handle bookings, including a race for the last available place.
 - The [privacy policy](privacy-policy.md) and [terms of service](terms-of-service.md) are drafts for review before publication.

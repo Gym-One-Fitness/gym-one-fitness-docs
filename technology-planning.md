@@ -16,25 +16,12 @@ The iOS and Android app will use **React Native, Expo, TypeScript and Expo Route
 | API framework | ASP.NET Core — agreed | Provide the shared API for mobile and future web clients, including workouts, memberships, bookings, progress and administration. |
 | Backend language | C# | Implement the ASP.NET Core API and identity integration. |
 | Identity protocol service | Duende IdentityServer — agreed; Community Edition intended | Provide OpenID Connect and OAuth-based sign-in and token issuance for registered clients. |
-| Account management and user store | ASP.NET Core Identity — proposed | Manage accounts, credentials, recovery and roles, integrated with IdentityServer. The user store and sign-in methods remain to be selected. |
-| API authorisation | ASP.NET Core policies and resource-level checks — proposed | Enforce customer, personal trainer, staff and administrator permissions, including ownership and trainer-to-customer access rules. |
+| Account management and user store | ASP.NET Core Identity — agreed | Manage accounts, credentials, recovery and roles, integrated with IdentityServer. The database provider remains open. |
+| API authorisation | ASP.NET Core policies and resource-level checks — agreed | Enforce customer, personal trainer, staff and administrator permissions, including ownership and trainer-to-customer access rules. |
 
-IdentityServer and the user account store have separate responsibilities. Duende documents [ASP.NET Core Identity integration](https://docs.duendesoftware.com/identityserver/identity/aspnet-identity/), which is the initial account-management proposal rather than an additional confirmed technology choice.
+The [authentication and security requirements](authentication-and-security.md) define sign-in, membership linking, MFA, recovery, token lifetimes, device controls, access rules and acceptance checks.
 
-### External sign-in
-
-Both apps start sign-in with Duende IdentityServer. When a user chooses an [external identity provider](https://docs.duendesoftware.com/identityserver/ui/login/external/), Duende redirects them to that provider and handles the return. The apps use Duende as their OIDC authority. The API accepts access tokens issued by Duende for the gym API.
-
-The proposed linking rule maps a verified external identity to a stable Gym One Fitness account. For OIDC providers, use the [issuer and subject together](https://openid.net/specs/openid-connect-core-1_0.html#ClaimStability). Require proof of control of an existing gym account before linking another sign-in method. A matching email address alone must never merge accounts or grant access to health records. The gym controls roles and membership permissions.
-
-### Authentication and access baseline
-
-- Use OpenID Connect with the authorisation code flow and PKCE for the mobile app, signing in through the system browser. Register it as a public client without an embedded client secret. This follows the [OAuth native-app guidance](https://www.rfc-editor.org/rfc/rfc8252).
-- Keep long-lived credentials in platform-protected storage; do not use the workout database as token storage. Define token renewal, expiry, revocation and sign-out behaviour before implementation.
-- The API validates access tokens, including issuer, audience, expiry and applicable permissions. An ID token is not the credential for calling the API.
-- Enforce permissions on the server for each operation and resource. A trainer role alone must not grant access to every customer's records; customer assignments and ownership need checks as well.
-- Keep role assignment restricted. Decide how access changes take effect for existing sessions and how offline uploads are handled after access is revoked.
-- Plan separate client registrations and suitable session handling for the future web app. Its browser authentication architecture remains open.
+Mobile uses the system browser and authorisation code flow with PKCE. Both clients use Duende for email and password, Google and Apple sign-in. The API validates JWT access tokens and checks current permissions on each resource. The web client will have a separate registration. Its session architecture remains open.
 
 ### Product, licensing and deployment decisions
 
@@ -56,7 +43,7 @@ Whether the API and identity service run in separate deployments remains open. D
 | Styling | NativeWind and reusable gym components | Share accessible controls, typography and light and dark themes. |
 | State | React hooks, Zustand and TanStack Query | Use hooks for local controls, Zustand for shared client state and TanStack Query for server data. |
 | Offline data | SQLite through `expo-sqlite` with SQLCipher | Persist saved plans and queued workout entries. Design synchronisation, conflict resolution, account isolation and encryption key management separately. |
-| Authentication | Expo AuthSession and SecureStore | Use the system browser for OIDC and protect long-lived credentials separately from workout data. |
+| Authentication | Expo AuthSession, SecureStore and LocalAuthentication | Use the system browser for OIDC, store refresh tokens securely and offer optional biometric unlocking. |
 
 Introduce supporting tools as needed. The plan includes Fetch for API calls, React Hook Form and Zod for forms, Reanimated for motion, Expo Notifications for reminders, Jest and React Native Testing Library for automated checks, Maestro for end-to-end tests and EAS for builds and distribution.
 
@@ -89,8 +76,8 @@ The ASP.NET Core API, IdentityServer service, databases, media and future web ap
 
 ## Next decisions
 
-1. Select external providers, decide whether to offer local sign-in and define account linking, unlinking and recovery.
-2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and select the account-management approach.
+1. Confirm pilot registration eligibility and the workflow for healthcare providers.
+2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and choose signing-key management.
 3. Choose a database and hosting approach for ASP.NET Core and IdentityServer, considering privacy, bookings and offline synchronisation.
 4. Identify any check-in hardware or existing gym systems that constrain integrations.
 5. Compare web approaches once the larger-screen workflows are clearer.

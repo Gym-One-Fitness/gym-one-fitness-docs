@@ -21,8 +21,8 @@ These requirements form the common scope for mobile and the future web app. Acce
 
 | ID | Area | Requirement |
 | --- | --- | --- |
-| REQ-001 | Authentication | Users can sign in to the same Gym One Fitness account on mobile and web through supported external identity providers. Signing in through a linked provider preserves existing memberships, bookings and workout history. Provider selection, registration and recovery flows remain open. |
-| REQ-002 | Authorisation | Access to features and data is controlled by account type, supporting customer, personal trainer, staff member and administrator accounts. Specific permissions are to be defined. |
+| REQ-001 | Authentication | Support email and password, Google and Sign in with Apple on mobile and web. Verify email ownership and support secure account linking and recovery while preserving the same account and history. See [sign-in requirements](authentication-and-security.md#sign-in-and-registration). |
+| REQ-002 | Authorisation | Access to features and data is controlled by account type, supporting customer, personal trainer, staff member and administrator accounts. Enforce the [permission matrix](authentication-and-security.md#permission-matrix) on each API request, including ownership, assignment and sharing checks. |
 | REQ-003 | Workout tracking | Users can record and review their workouts. The information captured for each workout is to be defined. |
 | REQ-004 | Workout planning | Users can plan workouts. Customers can build their own routines and follow plans assigned by a trainer. |
 | REQ-005 | Leaderboards | The app provides leaderboards. Ranking criteria, visibility and participation rules are to be defined. |
@@ -36,7 +36,7 @@ These requirements form the common scope for mobile and the future web app. Acce
 | REQ-013 | Exercise library | Provide exercise instructions, demonstrations and alternatives for different equipment or abilities. Content sources and management responsibilities are to be defined. |
 | REQ-014 | Progress tracking | Show workout history, personal bests and progress towards goals. Supported goals and measurements are to be defined. |
 | REQ-015 | Notifications | Provide booking reminders, gym announcements and optional workout reminders. Delivery channels and preferences are to be defined for each platform. |
-| REQ-016 | Staff and admin tools | Provide tools to manage accounts, memberships, timetables, bookings and gym announcements. Permissions for staff members and administrators are to be defined separately. |
+| REQ-016 | Staff and admin tools | Provide tools to manage accounts, memberships, timetables, bookings and gym announcements. Reserve privileged role assignment and staff account management for administrators. |
 | REQ-017 | Support and gym information | Show opening hours, facilities and contact details, and provide a way to report problems. Support handling and content management are to be defined. |
 | REQ-018 | Service catalogue | Authorised staff can add and manage bookable services, including pricing, duration, eligibility, availability and capacity. New services that follow the standard booking process should appear on mobile and web without a new app release. |
 | REQ-019 | Blood work results | Store results securely against the correct customer and blood work appointment. Customers can view their own released results and revisit earlier reports by date, including when they have multiple appointments. |
@@ -178,8 +178,8 @@ Accessibility, privacy and data management apply to mobile and the future web ap
 | APP-002 | Appearance | Support light and dark modes and a choice to follow the system setting. Maintain accessible contrast in both modes. |
 | APP-003 | Units | Let users choose units such as kilograms or pounds and centimetres or inches. Preserve source values and units when changing display preferences, including original laboratory units. |
 | APP-004 | Localisation | Prepare text, dates, numbers and currency formatting for additional languages and regions. Launch languages remain open. |
-| APP-005 | Multi-factor authentication | Support an additional sign-in factor and account recovery. Decide which roles must use MFA, prioritising staff and administrators. |
-| APP-006 | Session management | Let users review signed-in devices and revoke sessions. Recheck access before accepting queued offline changes. |
+| APP-005 | Multi-factor authentication | Require MFA for trainers, staff and administrators. Encourage it for customers. Support authenticator apps, single-use recovery codes and [fresh authentication for sensitive actions](authentication-and-security.md#fresh-authentication). |
+| APP-006 | Session management | Provide [Security & Devices](authentication-and-security.md#sessions-and-devices), new device alerts, individual and global sign-out and server-enforced session limits. Recheck access before accepting queued offline changes. |
 | APP-007 | Performance | Define and measure startup time and response times for sign-in, timetable browsing, booking and workout logging under agreed device and network conditions. |
 | APP-008 | Reliability | Show actionable errors during interruptions. Preserve pending work and reconcile uncertain outcomes before retrying bookings, payments or redemptions. |
 | APP-009 | Scalability | Plan and test for growing membership, peak booking demand and additional services. Agree volumes and response targets before assessing capacity. |
@@ -203,6 +203,8 @@ Use WCAG 2.2 Level AA as the design and evaluation target for the web app, and a
 | ACC-004 | Verify authentication, workout logging, bookings, reading blood work reports and account management manually with assistive technology before release, alongside automated checks. Provide a way to report accessibility problems. |
 
 ### Privacy and security
+
+The [authentication and security requirements](authentication-and-security.md) define the shared architecture, credentials, account recovery, access controls and operational protections.
 
 | ID | Requirement |
 | --- | --- |
@@ -277,12 +279,13 @@ Web-specific details still to define:
 - Staff member
 - Administrator
 
-Whether a user can hold multiple account types, and who can assign or change them, remains to be decided.
+Administrators control privileged roles. A gym membership and a user account have [separate states](authentication-and-security.md#account-and-membership-states).
 
 ## Questions for future discussion
 
-- Which features and data should each account type be able to access or manage?
-- Which external providers should we offer at launch? Will we also support local sign-in? How will users link or remove a provider and recover access if they lose it?
+- Should the pilot allow registration before membership purchase, and how should existing memberships be verified?
+- Which limited permissions can staff receive, and can a user hold multiple roles?
+- Should a separate healthcare provider role handle blood work uploads and releases?
 - What workout information should users track, and how should workout plans work?
 - How should trainers create, assign and update customer workout plans?
 - How should leaderboard rankings and achievements be calculated?
@@ -307,4 +310,4 @@ The app-wide areas above are now in scope. Minimum OS versions, exact data field
 
 ## Technology planning
 
-The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. The account store, server database, hosting and web frontend remain open.
+The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The server database, hosting and web frontend remain open.
