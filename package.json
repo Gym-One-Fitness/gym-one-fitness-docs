@@ -1,0 +1,11 @@
+{
+  "name": "gym-one-fitness-docs",
+  "private": true,
+  "engines": { "node": "^22.19.0 || ^24 || >=26" },
+  "scripts": { "test": "node --test" },
+  "devDependencies": {
+    "@scalar/openapi-parser": "0.29.35",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

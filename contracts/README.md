@@ -2,6 +2,36 @@
 
 This directory is the home for the versioned contract used by the web app, mobile app and [ASP.NET Core API](https://github.com/Gym-One-Fitness/gym-one-fitness-api). Use REST and JSON under `/api/v1` with OpenAPI and generated TypeScript clients. Follow the [HTTP conventions](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/main/docs/http.md) for Problem Details, stable error codes and idempotency keys. Define endpoint names, retry windows and request and response schemas once the booking rules are agreed.
 
+## Foundation account read
+
+[OpenAPI 1.0.0](v1/openapi.json) is the proposed v0.1 baseline for [docs #4](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/4). Confirm the mapping with [API #5](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/5) and compare the running endpoint in [API #8](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/8) before recording acceptance. No endpoint is deployed by this document.
+
+Call `GET /api/v1/account` (`getCurrentAccount`) with a gym API bearer access token. The server validates the token under [AUTH-003](../authentication-and-security.md#architecture), resolves the issuer and subject to one [gym user](../database/schemas/users.md) and checks current permission under AUTH-018. A caller cannot select another account. Membership, staff privileges and profile completion play no part in identifying the caller.
+
+| Result | Server response | Client action |
+| --- | --- | --- |
+| 200 | Only `accountId`, the stable UUID of the gym user. Use the success example as the fictional seed ID. | Compare the whole opaque string on iOS, Android and web in the same environment. Never derive permissions from it. |
+| 401 | Missing, expired or invalid token. Return `AUTHENTICATION_REQUIRED` and a Bearer challenge. | Clear the private view and offer sign-in. |
+| 403 | The identity is valid but permission or the active mapping is missing. Return `ACCOUNT_ACCESS_DENIED` without revealing why. | Clear the private view, explain the refusal and allow sign-out. Avoid automatic sign-in loops. |
+
+Return `Cache-Control: no-store` for all three responses. Keep in-memory state separate by environment and session. Cancel stale reads and clear private state on sign-out or account change. Never return issuer, subject, contact details, roles, membership or health data. Failures use RFC 9457 Problem Details. Map the stable code to local copy and offer the opaque `traceId` for support. Keep credentials, exception details and personal data out of errors and logs.
+
+### Pin and verify a revision
+
+1. In this repository run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.x line. The tests validate OpenAPI, examples and rejected payloads. Record the reviewed 40-character commit from `git rev-parse HEAD`.
+2. In each client repository save that same commit in `openapi.rev`. With the matching commit available in the adjacent docs checkout, extract the file using the commands below. Commit the revision, contract snapshot, generator configuration, dependency lock and generated output together.
+
+```sh
+revision=$(cat openapi.rev)
+git -C ../gym-one-fitness-docs show "${revision}:contracts/v1/openapi.json" > openapi.json.tmp &&
+  mv openapi.json.tmp openapi.json
+```
+
+3. For [Expo](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/5), generate React Query hooks with Fetch. Supply the configured API origin and access token at request time. Override URL-only query keys to isolate sessions. [Next.js](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/4) can generate a Fetch client for the server using the same input. Keep credentials out of client bundles. Handle HTTP status explicitly before rendering either result.
+4. In client CI regenerate from the pinned snapshot, fail on differences and type-check. In API CI compare the emitted schema and actual responses against each supported pin. Exercise old generated clients against the candidate API, including 401 and 403. Check required fields, types, permissions, codes, media types and headers. Preserve v1 for installed clients. Introduce a new major route for breaking changes under [ADR-0013](../architecture-decisions/0013-http-contract.md).
+
+## Planned booking operations
+
 | First interaction | Behaviour to specify |
 | --- | --- |
 | Read the timetable and a session | Time range, session status, venue time, and availability shown to members. |

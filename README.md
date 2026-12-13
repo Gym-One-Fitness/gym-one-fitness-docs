@@ -2,6 +2,12 @@
 
 Gym One Fitness will launch essential web administration alongside the customer mobile app. Both clients share accounts, booking rules and records.
 
+## v0.1 Foundation
+
+Start with the [internal milestone](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/1). Review the [account contract](contracts/README.md#foundation-account-read), [accessible screen conventions](design/README.md), [discovery register](docs/migration.md#v01-discovery-register) and [staging proposal](docs/staging.md). Use fictional data only.
+
+Run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.x line. The checks cover the OpenAPI examples, colour contrast, local Markdown links and referenced requirement IDs. External services and device behaviour need separate checks.
+
 ## Start here
 
 - [Product roadmap](docs/roadmap.md) defines six production releases and maps requirements to each one.
