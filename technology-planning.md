@@ -1,13 +1,13 @@
 # Gym One Fitness — Technology Planning
 
-Status: Backend direction agreed; remaining choices under discussion  
+**Agreed decisions** include the mobile stack, API framework and sign-in architecture.
 Last updated: 13 December 2026
 
 ## Current direction
 
 The API will use **ASP.NET Core with C# and Duende IdentityServer**, as requested by the user. Community Edition is the intended licence, subject to eligibility confirmation and approval for the actual deployment. Compatible versions remain to be selected.
 
-React Native is the user's proposed frontend technology for the mobile app. It is a candidate, not a final decision. The initial recommendation is **React Native with Expo and TypeScript**, subject to validating integrations and offline behaviour. No app has been scaffolded and no hosting provider has been selected.
+The iOS and Android app will use **React Native, Expo, TypeScript and Expo Router**. Mobile and web will use **OpenID Connect (OIDC)** through Duende IdentityServer so both clients can offer external sign-in through one integration.
 
 ## Backend and identity direction
 
@@ -20,6 +20,12 @@ React Native is the user's proposed frontend technology for the mobile app. It i
 | API authorisation | ASP.NET Core policies and resource-level checks — proposed | Enforce customer, personal trainer, staff and administrator permissions, including ownership and trainer-to-customer access rules. |
 
 IdentityServer and the user account store have separate responsibilities. Duende documents [ASP.NET Core Identity integration](https://docs.duendesoftware.com/identityserver/identity/aspnet-identity/), which is the initial account-management proposal rather than an additional confirmed technology choice.
+
+### External sign-in
+
+Both apps start sign-in with Duende IdentityServer. When a user chooses an [external identity provider](https://docs.duendesoftware.com/identityserver/ui/login/external/), Duende redirects them to that provider and handles the return. The apps use Duende as their OIDC authority. The API accepts access tokens issued by Duende for the gym API.
+
+The proposed linking rule maps a verified external identity to a stable Gym One Fitness account. For OIDC providers, use the [issuer and subject together](https://openid.net/specs/openid-connect-core-1_0.html#ClaimStability). Require proof of control of an existing gym account before linking another sign-in method. A matching email address alone must never merge accounts or grant access to health records. The gym controls roles and membership permissions.
 
 ### Authentication and access baseline
 
@@ -40,14 +46,19 @@ Duende describes Community Edition as mostly equivalent to Standard, excluding t
 
 Whether the API and identity service run in separate deployments remains open. Database technology, persistence libraries, hosting, storage regions, backups, operational monitoring and signing-key management remain to be designed.
 
-## Mobile frontend proposal
+## Mobile frontend
 
-| Layer | Proposed choice | Reason and boundaries |
+| Layer | Agreed direction | Reason and boundaries |
 | --- | --- | --- |
 | Mobile interface | React Native | Share substantial application code across iOS and Android while allowing platform-specific behaviour. Both platforms still need separate testing and release builds. |
-| Framework and tooling | Expo | Provides a supported starting point for React Native, with routing and native libraries. Validate any gym-entry hardware, payments or health integrations before committing. |
+| Framework and navigation | Expo development builds and Expo Router | Test sign-in redirects, deep links, gym entry, payments and health integrations on iOS and Android. |
 | Language | TypeScript | Use explicit models for accounts, workouts and bookings and share suitable types with a future web client. Compile-time types do not replace runtime validation or backend permissions. |
-| Offline data | Evaluate SQLite through `expo-sqlite` | Persist saved plans and queued workout entries on the device. Synchronisation, conflict resolution, account isolation and data protection require their own design. |
+| Styling | NativeWind and reusable gym components | Share accessible controls, typography and light and dark themes. |
+| State | React hooks, Zustand and TanStack Query | Use hooks for local controls, Zustand for shared client state and TanStack Query for server data. |
+| Offline data | SQLite through `expo-sqlite` with SQLCipher | Persist saved plans and queued workout entries. Design synchronisation, conflict resolution, account isolation and encryption key management separately. |
+| Authentication | Expo AuthSession and SecureStore | Use the system browser for OIDC and protect long-lived credentials separately from workout data. |
+
+Introduce supporting tools as needed. The plan includes Fetch for API calls, React Hook Form and Zod for forms, Reanimated for motion, Expo Notifications for reminders, Jest and React Native Testing Library for automated checks, Maestro for end-to-end tests and EAS for builds and distribution.
 
 React Native's [getting-started documentation](https://reactnative.dev/docs/environment-setup) recommends using a framework for new apps and describes Expo as an option. React Native also documents [TypeScript support](https://reactnative.dev/docs/typescript). Expo's [SQLite library](https://docs.expo.dev/versions/latest/sdk/sqlite/) provides persistent local storage; it does not by itself implement the app's synchronisation rules.
 
@@ -78,7 +89,7 @@ The ASP.NET Core API, IdentityServer service, databases, media and future web ap
 
 ## Next decisions
 
-1. Agree whether React Native, Expo and TypeScript become the mobile baseline.
+1. Select external providers, decide whether to offer local sign-in and define account linking, unlinking and recovery.
 2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and select the account-management approach.
 3. Choose a database and hosting approach for ASP.NET Core and IdentityServer, considering privacy, bookings and offline synchronisation.
 4. Identify any check-in hardware or existing gym systems that constrain integrations.

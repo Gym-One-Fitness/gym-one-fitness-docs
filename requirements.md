@@ -21,7 +21,7 @@ These requirements form the common scope for mobile and the future web app. Acce
 
 | ID | Area | Requirement |
 | --- | --- | --- |
-| REQ-001 | Authentication | Users can authenticate to access their accounts. The sign-in methods and account registration and recovery flows are to be decided. |
+| REQ-001 | Authentication | Users can sign in to the same Gym One Fitness account on mobile and web through supported external identity providers. Signing in through a linked provider preserves existing memberships, bookings and workout history. Provider selection, registration and recovery flows remain open. |
 | REQ-002 | Authorisation | Access to features and data is controlled by account type, supporting customer, personal trainer, staff member and administrator accounts. Specific permissions are to be defined. |
 | REQ-003 | Workout tracking | Users can record and review their workouts. The information captured for each workout is to be defined. |
 | REQ-004 | Workout planning | Users can plan workouts. Customers can build their own routines and follow plans assigned by a trainer. |
@@ -282,7 +282,7 @@ Whether a user can hold multiple account types, and who can assign or change the
 ## Questions for future discussion
 
 - Which features and data should each account type be able to access or manage?
-- How should users register, sign in and recover access to their accounts?
+- Which external providers should we offer at launch? Will we also support local sign-in? How will users link or remove a provider and recover access if they lose it?
 - What workout information should users track, and how should workout plans work?
 - How should trainers create, assign and update customer workout plans?
 - How should leaderboard rankings and achievements be calculated?
@@ -307,4 +307,4 @@ The app-wide areas above are now in scope. Minimum OS versions, exact data field
 
 ## Technology planning
 
-Technology choices are recorded in [technology-planning.md](technology-planning.md). The API will use ASP.NET Core with C# and Duende IdentityServer. Community Edition is the intended licence, subject to eligibility confirmation and production approval; compatible versions remain to be selected. React Native is the proposed mobile frontend; Expo and TypeScript are recommended for evaluation. Account-store implementation, data storage, hosting, build tooling and the web frontend remain open.
+The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. The account store, server database, hosting and web frontend remain open.
