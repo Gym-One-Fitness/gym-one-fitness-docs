@@ -1,29 +1,22 @@
-# Gym One Fitness
+# Gym One Fitness · Documentation
 
-This project covers a public website, a member booking experience on web and mobile, and a staff workspace for a local gym. Gym One Fitness is the working name, taken from the workspace folder. The product scope is a draft for discussion with the gym.
+Gym One Fitness is planning a mobile app for members, personal trainers and gym staff, followed by a web app using the same accounts and records. This repository holds product requirements, technical decisions and shared API contracts.
 
-## Project documents
+## Start here
 
-- [Product brief](docs/product-brief.md) covers audiences, MVP scope, and release checks.
-- [Delivery plan](docs/delivery-plan.md) covers discovery questions, milestones, and the first backlog.
-- [Architecture](docs/architecture.md) covers ownership of data, client boundaries, and technology choices still to make.
-- [API contract workspace](contracts/README.md) records the first interactions the web and mobile apps need to share.
+- [Requirements](requirements.md) covers shared features, mobile and web differences, accessibility, privacy and offline use.
+- [Technology planning](technology-planning.md) distinguishes agreed choices from proposals.
+- [API contracts](contracts/README.md) outlines how clients and the API should handle bookings, including a race for the last available place.
+- The [privacy policy](privacy-policy.md) and [terms of service](terms-of-service.md) are drafts for review before publication.
 
-## Repository layout
+## Project repositories
 
-| Path | Ownership | GitHub repository |
-| --- | --- | --- |
-| `.` | Product decisions, delivery planning, and shared API contracts. | [Project](https://github.com/Gym-One-Fitness/gym-one-fitness) |
-| `apps/web` | Public website and the member and staff workflows. | [Web app](https://github.com/Gym-One-Fitness/gym-one-fitness-web) |
-| `apps/mobile` | Member app. | [Mobile app](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile) |
+| Repository | Scope |
+| --- | --- |
+| [Mobile](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile) | iOS and Android apps, including offline workout logging |
+| [Web](https://github.com/Gym-One-Fitness/gym-one-fitness-web) | Future browser experience for members and staff |
+| [API](https://github.com/Gym-One-Fitness/gym-one-fitness-api) | Shared ASP.NET Core services, identity and access rules |
 
-The two app folders have their own Git histories. Run `git status` inside the folder you intend to change. The project repository ignores both app folders. With GitHub access to all three repositories, run these commands from the directory where you keep your projects to recreate the workspace.
+## Booking pilot proposal
 
-```sh
-git clone https://github.com/Gym-One-Fitness/gym-one-fitness.git
-cd gym-one-fitness
-git clone https://github.com/Gym-One-Fitness/gym-one-fitness-web.git apps/web
-git clone https://github.com/Gym-One-Fitness/gym-one-fitness-mobile.git apps/mobile
-```
-
-The first milestone is to walk through the gym’s current membership and booking process and confirm a single end-to-end workflow for the pilot.
+The [product brief](docs/product-brief.md), [delivery plan](docs/delivery-plan.md) and [architecture notes](docs/architecture.md) explore a booking pilot. The requirements above define the wider product scope. Release priorities are still open.

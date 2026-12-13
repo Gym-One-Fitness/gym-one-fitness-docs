@@ -1,6 +1,6 @@
 # Shared API contracts
 
-This directory is the home for the versioned contract used by the web and mobile apps. Define the transport, endpoint names, and request and response schemas once the booking rules and backend placement are agreed.
+This directory is the home for the versioned contract used by the web app, mobile app and [ASP.NET Core API](https://github.com/Gym-One-Fitness/gym-one-fitness-api). Define the transport, endpoint names, and request and response schemas once the booking rules are agreed.
 
 | First interaction | Behaviour to specify |
 | --- | --- |

@@ -1,5 +1,7 @@
 # Delivery plan
 
+> This earlier booking pilot proposal includes web workflows for future reference. The [current requirements](../requirements.md) prioritise mobile. Pilot scope remains open.
+
 ## Questions for discovery
 
 | Confirm with the gym | Proposed starting point |
@@ -27,5 +29,5 @@ Record the decision, owner, and affected scope for each answer. Fit the backlog 
 1. Document the current booking and membership flows and identify the source of truth for each.
 2. Capture the booking and cancellation rules with concrete examples from the gym.
 3. Sketch timetable, session detail, upcoming bookings, and staff roster screens.
-4. Decide the identity and membership integration approach, backend placement, and web and mobile stacks.
+4. Decide the identity and membership integration approach, and web and mobile stacks.
 5. Define the shared API for sessions and bookings and use it to implement the first end-to-end flow.

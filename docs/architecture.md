@@ -9,7 +9,7 @@
 | Shared backend | Identity integration, authorization, session scheduling, and transaction-safe bookings. Both apps use the same API and booking rules. |
 | Gym systems | Existing membership, scheduling, or payment records. Discovery determines which records stay there and which system owns updates. |
 
-Choose the backend repository placement with the stack. A backend shipped with the web app is one viable starting point, provided mobile accesses it through the same API contract. Record the decision once hosting and existing integrations are understood.
+The [shared API](https://github.com/Gym-One-Fitness/gym-one-fitness-api) will use ASP.NET Core and Duende IdentityServer. See the [technology plan](../technology-planning.md) for authentication, offline synchronisation and hosting decisions.
 
 ## Working domain model
 

@@ -1,5 +1,7 @@
 # Product brief
 
+> This earlier booking pilot proposal includes web workflows for future reference. The [current requirements](../requirements.md) prioritise mobile. Pilot scope remains open.
+
 ## Goal
 
 Help prospective members find the gym and understand how to join. Give current members one place to see upcoming sessions and manage their bookings. Give staff a clear view of session capacity and attendance with less manual coordination.
