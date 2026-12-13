@@ -1,7 +1,7 @@
 # Gym One Fitness — Draft Privacy Policy
 
 Status: Planning draft — not ready for publication  
-Last updated: 12 December 2026  
+Last updated: 13 December 2026
 Effective date: To be set before launch
 
 This draft describes the intended mobile and future web service. Its commitments must be implemented and checked against the actual data flows before publication. Items marked **To confirm** need decisions. UK guidance is a provisional reference; the gym's location, operating entity and applicable jurisdictions have not yet been confirmed.
@@ -19,7 +19,8 @@ The final fields will depend on the features we launch:
 | Category | Intended use |
 | --- | --- |
 | Account and profile information | Identify your account, sign you in, show your profile and apply account permissions. |
-| Membership, booking and attendance records | Show membership details, manage classes and training sessions, and record gym visits. |
+| Membership, booking and attendance records | Show membership details, manage classes, personal training, blood work and thermal contrast therapy appointments, and record gym visits. |
+| Blood work reports and appointment dates | Match results to your appointment and let you review your current and previous reports privately. |
 | Workout plans, logs, goals and progress | Help you plan and record exercise, review progress and work with a trainer. |
 | Leaderboard and achievement information | Calculate results and show the limited information you choose to share. |
 | Preferences and notification details | Apply your settings and deliver reminders and announcements. |
@@ -38,6 +39,10 @@ We intend to use information to deliver the features above, operate and secure t
 ## What other people can see
 
 Your personal workout and progress details will be private by default. Assigned trainers and authorised gym personnel will have access only for defined responsibilities. Leaderboard participation will be optional, with the visible fields explained before you join.
+
+Booking an appointment on your behalf or acting as your trainer or administrator will not automatically give someone access to your blood work reports. Sharing workout progress will not share your reports. We will keep results out of leaderboards, notifications and offline workout storage.
+
+**To confirm** — Identify who supplies and releases reports, who can access them and how to request corrections. Document the basis for handling health data, any additional conditions that apply, provider responsibilities and retention and deletion rules for reports.
 
 Service providers may process information to deliver functions such as authentication, hosting and notifications. Relevant information may also be disclosed where required by law.
 

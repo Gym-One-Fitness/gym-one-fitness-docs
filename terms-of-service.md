@@ -1,7 +1,7 @@
 # Gym One Fitness — Draft Terms of Service
 
 Status: Planning draft — not ready for publication  
-Last updated: 12 December 2026  
+Last updated: 13 December 2026
 Effective date and version: To be set before launch
 
 These proposed terms cover the iOS and Android apps and the future web app. They must be checked against the actual service, gym agreements and applicable law before publication. **To confirm** identifies unresolved business or legal details. UK guidance is a provisional reference; the service's jurisdiction remains undecided. Obtain appropriate legal review before launch.
@@ -28,7 +28,11 @@ Customer, personal trainer, staff and administrator accounts have different perm
 
 ## 3. Memberships, payments and bookings
 
-An app account does not itself grant gym entry, an active membership or a confirmed booking. A class or training session is confirmed only when the service provides confirmation. Waiting-list placement is not a confirmed place.
+An app account does not itself grant gym entry, an active membership or a confirmed booking. Classes, personal training sessions, blood work appointments and thermal contrast therapy sessions are booked once you receive confirmation. Waiting-list placement is not a confirmed place.
+
+For blood work, your appointment confirmation and your results are separate. You can review reports in your account once they are released. The app displays the supplied report without interpreting it.
+
+**To confirm** — Identify each service provider, eligibility rules, any separate charges and where to direct questions about missing or incorrect results.
 
 Before a paid commitment, we will clearly explain the provider, total price, service, duration, renewal arrangements and applicable cancellation and refund rules. Joining, payments and membership cancellation within the apps have not yet been decided.
 

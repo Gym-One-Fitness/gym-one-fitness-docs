@@ -26,7 +26,7 @@ These requirements form the common scope for mobile and the future web app. Acce
 | REQ-007 | User profile | Users have a profile page. Profile fields and visibility rules are to be defined. |
 | REQ-008 | Settings | Users have a settings page for managing their preferences. Available settings are to be defined. |
 | REQ-009 | Membership management | Customers can view membership status, renewal dates and plan details. Whether joining, payments and cancellations are handled within the apps remains to be decided. |
-| REQ-010 | Class and session bookings | Users can browse timetables, book classes or personal training sessions, cancel bookings and join waiting lists. Booking rules, capacity limits and cancellation policies are to be defined. |
+| REQ-010 | Class and service bookings | Customers can browse the timetable and available appointments, book classes, personal training sessions, blood work appointments and thermal contrast therapy, review or cancel bookings and join waiting lists where offered. |
 | REQ-011 | Gym check-in | Support gym check-in using a digital membership card or QR code, with attendance history. The check-in method and any integration with gym equipment or existing systems are to be defined. |
 | REQ-012 | Personal trainer support | Customers can connect with personal trainers, receive workout plans and share progress. Trainer assignment and access to customer data are to be defined. |
 | REQ-013 | Exercise library | Provide exercise instructions, demonstrations and alternatives for different equipment or abilities. Content sources and management responsibilities are to be defined. |
@@ -34,6 +34,16 @@ These requirements form the common scope for mobile and the future web app. Acce
 | REQ-015 | Notifications | Provide booking reminders, gym announcements and optional workout reminders. Delivery channels and preferences are to be defined for each platform. |
 | REQ-016 | Staff and admin tools | Provide tools to manage accounts, memberships, timetables, bookings and gym announcements. Permissions for staff members and administrators are to be defined separately. |
 | REQ-017 | Support and gym information | Show opening hours, facilities and contact details, and provide a way to report problems. Support handling and content management are to be defined. |
+| REQ-018 | Service catalogue | Authorised staff can add and manage bookable services. New services that follow the standard booking process should appear on mobile and web without a new app release. |
+| REQ-019 | Blood work results | Store results securely against the correct customer and blood work appointment. Customers can view their own released results and revisit earlier reports by date, including when they have multiple appointments. |
+
+### How service bookings work
+
+Each service defines its duration, availability, capacity, eligibility, cancellation rules and whether it offers a waiting list. A slot can depend on a person, a room or equipment. The server checks availability when confirming a booking so two customers cannot reserve the same exclusive resource at the same time.
+
+For example, a new service that uses a room for 30 minutes can use the existing catalogue and booking flow. A service that produces a private report may need additional controls. Only blood work includes results in the current scope.
+
+The proposed results workflow keeps booking confirmation and report availability separate. A customer can see that results are pending until a report is released. The app stores and displays the report as supplied. Automated interpretation is outside the current scope.
 
 ### Cross-platform continuity
 
@@ -64,7 +74,7 @@ Use WCAG 2.2 Level AA as the design and evaluation target for the web app, and a
 | ACC-001 | Core flows must work with VoiceOver on iOS, TalkBack on Android, and screen readers and keyboard navigation on the web. Controls need meaningful labels, logical focus order and announced errors and status changes. |
 | ACC-002 | Support system text scaling without losing information or controls. Use readable contrast, clear language and cues beyond colour alone. |
 | ACC-003 | Provide adequately sized interaction targets, alternatives to complex gestures and support for reduced motion. Provide text alternatives for meaningful images and captions or equivalent instructions for exercise media. |
-| ACC-004 | Verify authentication, workout logging, bookings and account management manually with assistive technology before release, alongside automated checks. Provide a way to report accessibility problems. |
+| ACC-004 | Verify authentication, workout logging, bookings, reading blood work reports and account management manually with assistive technology before release, alongside automated checks. Provide a way to report accessibility problems. |
 
 ### Privacy and security
 
@@ -75,6 +85,7 @@ Use WCAG 2.2 Level AA as the design and evaluation target for the web app, and a
 | PRI-003 | Publish an accessible privacy policy covering collection, use, storage, sharing, retention and user choices. Make it available before registration and from settings on both platforms. Maintain version history and communicate material changes. See [privacy-policy.md](privacy-policy.md). |
 | PRI-004 | Explain optional sharing, permissions and notifications where users make choices. Separate consent from policy acknowledgement and record and honour consent withdrawal where consent is used. |
 | PRI-005 | Protect data in transit, server storage, backups and device storage using appropriate encryption and platform protections. Restrict operational access, protect sessions and keep sensitive data out of diagnostic logs. Final controls depend on the chosen architecture. |
+| PRI-006 | Treat blood work results as private health data. Booking permissions, trainer assignments and administrator roles alone grant no access to reports. Verify access for every report and audit access and changes without recording result values in logs. Exclude results from workout sharing, rankings, notifications and offline workout storage. |
 
 ### Offline use and synchronisation
 
@@ -148,7 +159,9 @@ Whether a user can hold multiple account types, and who can assign or change the
 - What profile information should be visible to other users?
 - Which preferences and account controls should appear in settings?
 - Should membership joining, payments and cancellations be handled within the apps or through an existing service?
-- What booking, waiting list and cancellation rules should apply?
+- Which services are included in membership or charged separately? Which providers, rooms, capacity limits, waiting lists and cancellation rules apply to each?
+- Who supplies, verifies, releases and corrects blood work results? Should the app accept provider uploads, a lab integration or customer uploads, and in what format?
+- Who besides the customer needs report access? How long should reports be kept, and how will exports, deletion requests and account closure affect them?
 - Does the gym already use membership, payment or access-control systems that need to be integrated?
 - What jurisdiction, user age range, legal organisation and privacy contact apply to the service?
 - Which data fields are necessary, how long should each category be retained, and which providers and storage regions will be used?
