@@ -7,7 +7,7 @@
 | Confirm with the gym | Proposed starting point |
 | --- | --- |
 | What can members book today? Who controls the schedule, capacity, booking windows, cancellations, and no-shows? | Pilot one type of scheduled group session. If the gym runs open-floor access only, revise the MVP around joining, opening hours, and member access. |
-| What system owns memberships and the timetable? Can it support an integration or export? | Use the current systems as the source for existing records where practical. Start with staff-managed invitations if there is no suitable integration. |
+| What system owns memberships and the timetable? Can it support an integration or export? | Allow self-registration without a membership. If no integration is available, consider staff verification when customers link existing memberships. |
 | Who can book, how does staff verify eligibility, and are there guest or age restrictions? | Give booking access to staff-approved members, with eligibility enforced by the backend. |
 | Who handles changes and member support? What happens when a session is cancelled? | Give staff a roster and agree a contact process for the pilot. |
 | Which devices and distribution route should the pilot support? | Confirm phone platforms with the pilot group and keep booking available on mobile web. |

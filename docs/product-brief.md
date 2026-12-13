@@ -6,14 +6,14 @@
 
 Help prospective members find the gym and understand how to join. Give current members one place to see upcoming sessions and manage their bookings. Give staff a clear view of session capacity and attendance with less manual coordination.
 
-The proposed first release assumes the gym runs scheduled group sessions with limited spaces. Member access starts with gym-managed invitations. Confirm both assumptions against the gym’s current operation before implementation.
+The initial release allows customers to register without a membership or invitation. Existing members can link their membership after verification. The proposed booking pilot assumes the gym runs scheduled group sessions with limited spaces. Confirm that assumption with the gym.
 
 ## Proposed first release
 
 | Audience and surface | Features |
 | --- | --- |
 | Prospective members on web | Opening hours, location, facilities, membership information, and a contact or joining route. |
-| Members on web and mobile | Invitation activation, sign-in and account recovery, upcoming session timetable, session details, booking and cancellation, and a list of their upcoming bookings. |
+| Customers on web and mobile | Self-registration, sign-in, recovery and browsing services and plans. Eligible customers can book sessions, review upcoming bookings and cancel. |
 | Staff on web | Invite members and manage booking eligibility, publish or change dated sessions, set session capacity, view rosters, and record attendance. |
 
 Use the same timetable and booking data across web and mobile. Show session changes or cancellations in the member’s booking view. Agree how staff will contact affected members during the pilot.

@@ -20,6 +20,8 @@ These terms govern the apps. Gym membership, paid training and facility rules ma
 
 ## 2. Eligibility and accounts
 
+You can create a customer account without a gym membership or invitation. Once verified, you can browse services and membership plans. If you already have a membership, you can link it after confirming it belongs to you.
+
 Provide accurate account information, keep sign-in details secure and tell us if you suspect unauthorised access. Do not impersonate another person or share an account to bypass membership or access rules. You are responsible for your own misuse; you are not automatically responsible for every unauthorised action involving your account.
 
 Customer, personal trainer, staff and administrator accounts have different permissions. Only authorised people may assign elevated access. Trainers and staff must use customer information only for their permitted responsibilities.

@@ -279,13 +279,14 @@ Web-specific details still to define:
 - Staff member
 - Administrator
 
-Administrators control privileged roles. A gym membership and a user account have [separate states](authentication-and-security.md#account-and-membership-states).
+From the initial release, non-members can register as customers without an invitation or membership purchase. Once verified, they can browse services and membership options. Account registration alone grants no gym entry or membership benefits. A gym membership and a user account have [separate states](authentication-and-security.md#account-and-membership-states).
+
+Administrators control privileged roles. These four roles are the full account model. There is no dedicated healthcare provider role. Blood work reports remain subject to PRI-006.
 
 ## Questions for future discussion
 
-- Should the pilot allow registration before membership purchase, and how should existing memberships be verified?
+- How should customers verify and link an existing gym membership?
 - Which limited permissions can staff receive, and can a user hold multiple roles?
-- Should a separate healthcare provider role handle blood work uploads and releases?
 - What workout information should users track, and how should workout plans work?
 - How should trainers create, assign and update customer workout plans?
 - How should leaderboard rankings and achievements be calculated?

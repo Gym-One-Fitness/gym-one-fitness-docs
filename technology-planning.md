@@ -76,7 +76,7 @@ The ASP.NET Core API, IdentityServer service, databases, media and future web ap
 
 ## Next decisions
 
-1. Confirm pilot registration eligibility and the workflow for healthcare providers.
+1. Define how customers link existing memberships after registration and how blood work results reach the correct customer within the four-role model.
 2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and choose signing-key management.
 3. Choose a database and hosting approach for ASP.NET Core and IdentityServer, considering privacy, bookings and offline synchronisation.
 4. Identify any check-in hardware or existing gym systems that constrain integrations.

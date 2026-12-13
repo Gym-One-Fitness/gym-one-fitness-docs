@@ -40,7 +40,7 @@ The diagram shows responsibilities. The API and identity service can share a dep
 
 ### Account and membership states
 
-The baseline supports registration before purchase. The gym still needs to confirm whether to enable it for the pilot.
+Non-members can create a customer account from the initial release without buying a membership or receiving an invitation. Membership linking is optional during registration.
 
 | State | Access |
 | --- | --- |
@@ -87,6 +87,8 @@ Routine workout logging, workout history, timetable browsing and ordinary class 
 
 ## Permission matrix
 
+The four roles below are the complete set. The app has no dedicated healthcare provider role. This decision grants no additional permissions to existing roles.
+
 **AUTH-018** — Deny access by default. Enforce role, location, ownership, current trainer assignment, sharing choices and membership eligibility as applicable on every API request, including downloads. A client hiding a button is insufficient. A change in sharing or assignment must affect the next relevant request.
 
 | Action | Customer | Personal trainer | Staff | Administrator |
@@ -125,6 +127,7 @@ Use fictional accounts and records when verifying these scenarios.
 
 | Scenario | Expected result |
 | --- | --- |
+| A new customer registers without an invitation or membership | After verification they can browse services and plans. They cannot enter the gym or use member-only benefits on the strength of registration alone. |
 | An existing member signs in through a new provider with a matching email | The service requests proof of account control before linking. A later sign-in through the linked method returns the original account and history. |
 | A customer tries to remove their only sign-in method | The service requires a working replacement first. |
 | A trainer signs in through Google without completing the required MFA | Privileged functions remain unavailable. |
@@ -138,8 +141,8 @@ Use fictional accounts and records when verifying these scenarios.
 
 ## Open decisions
 
-- Confirm whether verified non-members can register during the pilot and how existing memberships are verified.
-- Decide whether a separate healthcare provider role is needed for supplying, correcting and releasing results. Define the provider workflow before granting any such access.
+- Define how customers prove ownership of an existing membership when linking it.
+- Define how blood work results are supplied, verified, corrected and released while preserving report access restrictions.
 - Specify limited staff permissions, multi-role behaviour, manual recovery verification, the maximum age of fresh authentication and the precise timeout for reset links.
 - Select the web session architecture, database, deployment layout and signing-key management. Confirm Duende production licensing separately.
 
