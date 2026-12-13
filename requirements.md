@@ -22,7 +22,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | ID | Area | Requirement |
 | --- | --- | --- |
 | REQ-001 | Authentication | Support email and password, Google and Sign in with Apple on mobile and web. Verify email ownership and support secure account linking and recovery while preserving the same account and history. See [sign-in requirements](authentication-and-security.md#sign-in-and-registration). |
-| REQ-002 | Authorisation | Access to features and data is controlled by account type, supporting customer, personal trainer, staff member and administrator accounts. Enforce the [permission matrix](authentication-and-security.md#permission-matrix) on each API request, including ownership, assignment and sharing checks. |
+| REQ-002 | Authorisation | Allow one account to hold several of the four roles. Apply [scoped permissions](architecture-decisions/0017-permissions.md) within the active context. Enforce the [permission matrix](authentication-and-security.md#permission-matrix) on each API request, including ownership, assignment and sharing checks. |
 | REQ-003 | Workout tracking | Users can record and review their workouts. The information captured for each workout is to be defined. |
 | REQ-004 | Workout planning | Users can plan workouts. Customers can build their own routines and follow plans assigned by a trainer. |
 | REQ-005 | Leaderboards | The app provides leaderboards. Ranking criteria, visibility and participation rules are to be defined. |
@@ -31,12 +31,12 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-008 | Settings | Users have a settings page for managing their preferences. Available settings are to be defined. |
 | REQ-009 | Membership management | Customers can view membership status, renewal dates and plan details. Link to plan changes, freeze requests, service allowances and billing. Joining and membership cancellation routes remain open. |
 | REQ-010 | Class and service bookings | Customers can browse the timetable and available appointments, book classes, personal training sessions, blood work appointments and thermal contrast therapy, review or cancel bookings and join waiting lists where offered. |
-| REQ-011 | Gym check-in | Members present their mobile QR card to a gym scanner (MOB-005). Check eligibility and location, confirm attendance once and show visit history. Support audited reception assistance (WEB-006). |
+| REQ-011 | Gym check-in | Members present their mobile QR card to a gym scanner (MOB-005). Check eligibility and location, confirm attendance once and show visit history. Provide assisted entry and audited visit corrections through authorised administrators at launch (WEB-007), then reception (WEB-006). Apply SEC-008. |
 | REQ-012 | Personal trainer support | Customers can connect with personal trainers, receive workout plans and share progress. Trainer assignment and access to customer data are to be defined. |
 | REQ-013 | Exercise library | Provide exercise instructions, demonstrations and alternatives for different equipment or abilities. Content sources and management responsibilities are to be defined. |
 | REQ-014 | Progress tracking | Show workout history, personal bests and progress towards goals. Supported goals and measurements are to be defined. |
 | REQ-015 | Notifications | Provide booking reminders, gym announcements and optional workout reminders. Delivery channels and preferences are to be defined for each platform. |
-| REQ-016 | Staff and admin tools | Provide tools to manage accounts, memberships, timetables, bookings and gym announcements. Reserve privileged role assignment and staff account management for administrators. |
+| REQ-016 | Staff and admin tools | Provide tools to manage accounts, memberships, timetables, bookings and gym announcements. Reserve privileged role assignment, access review, workforce session revocation and offboarding for authorised administrators (AUTH-023 to AUTH-025). |
 | REQ-017 | Support and gym information | Show opening hours, facilities and contact details, and provide a way to report problems. Support handling and content management are to be defined. |
 | REQ-018 | Service catalogue | Authorised staff can add and manage bookable services, including pricing, duration, eligibility, availability and capacity. New services that follow the standard booking process should appear on mobile and web without a new app release. |
 | REQ-019 | Blood work results | Store results securely against the correct customer and blood work appointment. Customers can view their own released results and revisit earlier reports by date, including when they have multiple appointments. |
@@ -137,7 +137,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-074 | Resource management | Manage bookable rooms, equipment and facilities, including unavailable periods and conflicts across different services. |
 | REQ-075 | Content management | Authorised staff can create, update and publish exercises, announcements, FAQs and gym information. |
 | REQ-076 | Reporting and analytics | Analyse retention, attendance, demand for services and membership growth over time using aggregated data where possible. |
-| REQ-077 | Audit history | Authorised reviewers can trace sensitive administrative changes by actor, action and time. Omit private health values and message contents from audit entries. |
+| REQ-077 | Audit history | Authorised reviewers can trace sensitive administrative changes by actor, action and time. Protect history from alteration and exclude private health values and message contents (SEC-007). |
 | REQ-078 | Maintenance management | Staff can triage equipment reports, track repairs and close resolved issues. Reflect unavailable resources in booking availability. |
 | REQ-079 | Feature management | Authorised administrators can enable or disable supported features without an app release. Apply access rules on the server even when a feature is hidden. |
 
@@ -179,7 +179,7 @@ Accessibility, privacy and data management apply to mobile and the web app. Offl
 | APP-003 | Units | Let users choose units such as kilograms or pounds and centimetres or inches. Preserve source values and units when changing display preferences, including original laboratory units. |
 | APP-004 | Localisation | Prepare text, dates, numbers and currency formatting for additional languages and regions. Launch languages remain open. |
 | APP-005 | Multi-factor authentication | Require MFA for trainers, staff and administrators. Encourage it for customers. Support authenticator apps, single-use recovery codes and [fresh authentication for sensitive actions](authentication-and-security.md#fresh-authentication). |
-| APP-006 | Session management | Provide [Security & Devices](authentication-and-security.md#sessions-and-devices), new device alerts, individual and global sign-out and server-enforced session limits. Recheck access before accepting queued offline changes. |
+| APP-006 | Session management | Provide [Security & Devices](authentication-and-security.md#sessions-and-devices), new device and suspicious activity alerts, protective locks, verified recovery, individual and global sign-out and server-enforced session limits. Recheck access before accepting queued offline changes. |
 | APP-007 | Performance | Define and measure startup time and response times for sign-in, timetable browsing, booking and workout logging under agreed device and network conditions. |
 | APP-008 | Reliability | Show actionable errors during interruptions. Preserve pending work and reconcile uncertain outcomes before retrying bookings, payments or redemptions. |
 | APP-009 | Scalability | Plan and test for growing membership, peak booking demand and additional services. Agree volumes and response targets before assessing capacity. |
@@ -204,7 +204,7 @@ Use WCAG 2.2 Level AA as the design and evaluation target for the web app, and a
 
 ### Privacy and security
 
-The [authentication and security requirements](authentication-and-security.md) define the shared architecture, credentials, account recovery, access controls and operational protections.
+The [security requirements](authentication-and-security.md) apply across clients and workers. Review the [threat model](docs/threat-model.md) and rehearse [incident response](docs/security-operations.md) before launch. Apply SEC-013 before accepting files, SEC-015 before processing health data and SEC-016 before registration or messaging as applicable.
 
 | ID | Requirement |
 | --- | --- |
@@ -230,7 +230,7 @@ The [authentication and security requirements](authentication-and-security.md) d
 | ID | Requirement |
 | --- | --- |
 | DAT-001 | Users can review and correct their profile information and workout records, subject to defined rules for historical results and achievements. |
-| DAT-002 | Users can securely request or download an export of their personal data in a commonly usable machine-readable format. Export scope, format and delivery method remain to be defined; other people's data must be protected. |
+| DAT-002 | Users can securely request or download an export of their personal data in a commonly usable machine-readable format. Require fresh verification, expiring private delivery and access checks at retrieval (SEC-010). Confirm fields and format. |
 | DAT-003 | Users can request account deletion from settings and receive an explanation of what is removed, retained and why. Account deletion and membership cancellation must be explained separately. Apply deletion across live records, processors, caches and backup lifecycles as appropriate. |
 | DAT-004 | Define retention and deletion schedules by data category, including inactive accounts, logs and backups. Prevent restored backups from reintroducing deleted accounts into active use. |
 | DAT-005 | Maintain protected backups and verify recovery. Set backup frequency and acceptable data loss and recovery times before launch. Record and track data requests and sensitive administrative changes without logging unnecessary personal data. |
@@ -289,7 +289,7 @@ Administrators control privileged roles. These four roles are the full account m
 ## Questions for future discussion
 
 - How should customers verify and link an existing gym membership?
-- Which limited permissions can staff receive, and can a user hold multiple roles?
+- Which staff grants, limits, expiry and review intervals should the gym approve?
 - What workout information should users track, and how should workout plans work?
 - How should trainers create, assign and update customer workout plans?
 - How should leaderboard rankings and achievements be calculated?
@@ -314,4 +314,4 @@ The initial platform serves one gym. [APP-010 is deferred](architecture-decision
 
 ## Technology planning
 
-The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The web app will use Next.js App Router, React and TypeScript. Business data uses PostgreSQL with EF Core and Npgsql. Hosting and browser session handling remain open.
+The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The web app will use Next.js App Router, React and TypeScript. Business data uses PostgreSQL with EF Core and Npgsql. Web sessions use the [Next.js backend](architecture-decisions/0016-browser-sessions.md). Hosting and session storage remain open.

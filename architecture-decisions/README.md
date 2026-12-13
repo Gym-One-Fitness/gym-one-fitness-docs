@@ -19,6 +19,8 @@ Each record explains a significant choice, the alternatives considered and the c
 | [ADR-0013](0013-http-contract.md) | Accepted | Use Minimal APIs and versioned OpenAPI contracts |
 | [ADR-0014](0014-worker.md) | Accepted | Process durable jobs in a dedicated .NET worker |
 | [ADR-0015](0015-engineering-standards.md) | Accepted | Automate architecture, compatibility and release checks |
+| [ADR-0016](0016-browser-sessions.md) | Accepted | Keep web tokens in a Next.js Backend for Frontend |
+| [ADR-0017](0017-permissions.md) | Accepted | Combine roles with scoped permissions and current record checks |
 
 ## Recording a choice
 

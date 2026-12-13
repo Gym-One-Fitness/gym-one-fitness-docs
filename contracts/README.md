@@ -39,6 +39,16 @@ git -C ../gym-one-fitness-docs show "${revision}:contracts/v1/openapi.json" > op
 | Read and cancel a member’s booking | Booking ownership, cancellation cutoff, and the state returned after cancellation. |
 | Publish or cancel a session and view a roster | Staff permissions, existing bookings, and the information staff can see. |
 
+## Security acceptance for upcoming contracts
+
+The [web backend](../architecture-decisions/0016-browser-sessions.md) calls the same bearer-token API as mobile. The browser uses its own protected session with Next.js. Preserve the Foundation account response, including its minimal success body. The following checks apply as operations are added.
+
+- Enforce [named permissions](../architecture-decisions/0017-permissions.md) and current record access server-side. Account identifiers, client context, earlier successful responses and operation keys never establish permission.
+- Define examples for lost access during a request, expired proof, withdrawn grants, repeated claims, concurrent last-administrator changes and a revoked invitation. Reject unauthorised retries before returning prior results.
+- Require a reason and preserve the actor for assisted check-in, attendance correction, refunds, overrides and adjustments. Validate limits and idempotency. Keep capacity and balance constraints intact.
+- Define pending, rejected, expired and revoked states for protected files and exports. Recheck the caller at delivery. No private payload or link belongs in errors, audit records or appointment responses.
+- Test older installed clients against added errors and permission changes. Document minimum supported versions, deprecation notice and safe update paths. Preserve pending workouts during upgrades and require reauthorisation before sync.
+
 ## Web administration and mobile compatibility
 
 For [WEB-006 through WEB-009](../requirements.md#web-specific-requirements), specify the following operations before implementation.

@@ -4,19 +4,20 @@
 
 Members can use the same account across devices. Routine workouts and bookings should be quick. Access to sensitive records and changes to account security require additional checks. This document defines the requirements for implementation and testing. It expands [REQ-001, REQ-002 and the app-wide controls](requirements.md) without renumbering the feature catalogue.
 
-[Sign-in](#sign-in-and-registration) · [Recovery](#passwords-mfa-and-recovery) · [Sessions](#sessions-and-devices) · [Permissions](#permission-matrix) · [Data protection](#data-protection-and-operations) · [Acceptance checks](#acceptance-checks) · [Open decisions](#open-decisions)
+[Sign-in](#sign-in-and-registration) · [Recovery](#passwords-mfa-and-recovery) · [Sessions](#sessions-and-devices) · [Access lifecycle](#account-and-workforce-lifecycle) · [Permissions](#permission-matrix) · [Data protection](#data-protection-and-operations) · [Acceptance checks](#acceptance-checks) · [Open decisions](#open-decisions)
 
 ## Architecture
 
 ```mermaid
 flowchart TD
     M[Mobile app] -->|OIDC code flow with PKCE| D[Duende IdentityServer]
-    W[Web app] -->|OIDC| D
+    W[Browser] -->|Session cookie| B[Next.js web backend]
+    B -->|OIDC code flow with PKCE| D
     D <-->|External sign-in| E[Google and Apple]
     D --> I[ASP.NET Core Identity]
     I --> U[(Accounts, linked sign-ins and roles)]
     M -->|OAuth access token| A[ASP.NET Core API]
-    W -->|OAuth access token via web client or backend| A
+    B -->|User access token| A
     A --> P[Policy and record access checks]
     P --> S[Application services]
     S --> R[(Gym records)]
@@ -67,7 +68,8 @@ Non-members can create a customer account from the initial release without buyin
 
 - View blood work results or export personal data.
 - Change email or password, disable or replace MFA, or link or unlink a sign-in method.
-- Delete an account, change privileges or modify sensitive payment details.
+- Delete an account, change privileges, modify sensitive payment details or approve a sensitive action under SEC-009.
+- Access protected files, photos, screening responses or health documents under SEC-002.
 
 Routine workout logging, workout history, timetable browsing and ordinary class bookings need no extra prompt during a valid session. A sensitive action within those flows still requires the check. Recovery follows AUTH-011 and AUTH-012 when the original credential is unavailable.
 
@@ -85,6 +87,18 @@ Routine workout logging, workout history, timetable browsing and ordinary class 
 - **AUTH-016** — Allow multiple devices. Provide a **Security & Devices** page with device names, platforms, last activity, recent security events, linked providers, MFA and biometric settings. Notify the owner of a new device. Support signing out one device remotely and signing out everywhere.
 - **AUTH-017** — End the selected gym sessions and revoke their refresh credentials on sign-out. Reject revoked sessions and removed privileges on sensitive requests even if the access token has time left. Recheck authorisation before uploading queued changes. Separate encrypted local data by account, warn before discarding unsynchronised workouts and clear cached personal data and credentials on local sign-out. A disconnected device can learn of remote revocation only when it reconnects.
 
+## Account and workforce lifecycle
+
+| ID | Required behaviour |
+| --- | --- |
+| AUTH-020 | Use the [Next.js Backend for Frontend](architecture-decisions/0016-browser-sessions.md) for browser sessions. Never expose tokens to client scripts. Verify callback, request origin, anti-CSRF, cache isolation and shared-device logout before portal use. |
+| AUTH-021 | Give users a way to report suspected takeover and request a protective lock. Restrict unlock to verified recovery. Require fresh proof before email or factor changes, verify the new address before switching and notify the previous verified channel. Show recent security events, alert on suspicious activity and offer a safe route to challenge unexpected changes. |
+| AUTH-022 | For exceptional recovery, open a restricted case. Verify the claimant through approved independent evidence, record the reviewer, decision and reason and escalate uncertainty. Do not use disputed contact details as sole proof. Revoke affected sessions, invalidate obsolete factors and recovery codes, require secure re-enrolment and notify the owner. Recovery cannot grant a new role or override suspension. |
+| AUTH-023 | Provision the first administrator once through a restricted deployment operation tied to a verified individual with MFA and gym owner approval. Audit activation and disable the bootstrap path. Serialise role changes to prevent routine removal of the last active administrator. For compromise, allow immediate suspension and use a separately authorised recovery procedure with fresh identity verification, audit and removal of temporary access. Never retain a shared emergency password. |
+| AUTH-024 | Apply [scoped permissions](architecture-decisions/0017-permissions.md) within the four roles. Allow multi-role accounts, separate personal and work contexts and prohibit self-elevation. Review active grants at role changes and on a defined schedule. Require fresh administrator proof for grants, revocations and changes to expiry. |
+| AUTH-025 | Provide a restricted administrator view of active workforce access, grant expiry and session metadata. On departure or suspension immediately block privileged operations, revoke sessions and refresh credentials, invalidate invitations and delegated grants, remove assignments and review pending jobs. Transfer future appointments and confirm completion across stores. Preserve personal membership and history unless separately suspended. |
+| AUTH-026 | Require a verified account and independent membership proof through an approved existing channel or documented staff review. A matched name, email or phone alone is insufficient. Expire and rate-limit claims, bind proof to one user and membership, consume once and audit the outcome. Quarantine ambiguous or conflicting profiles for verified resolution. Support correction of an incorrect link, revoke access and investigate prior disclosure. |
+
 ## Permission matrix
 
 The four roles below are the complete set. The app has no dedicated healthcare provider role. This decision grants no additional permissions to existing roles.
@@ -100,13 +114,17 @@ The four roles below are the complete set. The app has no dedicated healthcare p
 | Manage memberships | Own plan options | — | Yes | Yes |
 | Manage services | — | — | Limited | Yes |
 | Manage exercise library | — | Yes | Limited | Yes |
+| Perform assisted check-in | — | — | Limited | Yes |
+| Override a booking policy | — | — | Limited | Yes |
+| Issue refunds or adjust balances | — | — | Limited | Yes |
+| Review workforce access and revoke work sessions | — | — | — | Yes |
 | Manage staff accounts | — | — | — | Yes |
 | Assign privileged roles | — | — | — | Yes |
 | View financial reports | — | — | Limited | Yes |
 | View audit history | — | — | — | Yes |
 | Read released blood work results | Own | — | — | — |
 
-“Yes” applies within the user’s authorised scope. “Limited” requires an explicit grant for the action. “—” grants no access through that role. Personal rights belong to the record owner. For example, a trainer cannot read a client’s blood report through a training assignment.
+Apply [ADR-0017](architecture-decisions/0017-permissions.md) to every row. “Yes” applies within the user’s authorised scope. “Limited” requires an explicit grant for the action. “—” grants no access through that role. Personal rights belong to the record owner. For example, a trainer cannot read a client’s blood report through a training assignment.
 
 **AUTH-019** — Separate general programme publishing (REQ-025) from assigning an individual plan. Staff may publish authorised gym programmes without access to a customer’s private workout history. Likewise, booking or administering a blood work appointment grants no report access. No existing role automatically acquires permission to upload or release clinical results.
 
@@ -120,10 +138,29 @@ The four roles below are the complete set. The app has no dedicated healthcare p
 | SEC-004 | Validate inputs, rate-limit sign-in, recovery and sensitive requests, and use progressive delays and temporary lockouts. Monitor repeated failures and unusual sign-in activity. |
 | SEC-005 | Audit authentication events, recovery, provider and factor changes, role changes, session revocations and sensitive record access. Record actor, action, time, outcome and appropriate record references. Exclude credentials, tokens, recovery codes, message contents and health values from logs. Restrict access and define retention. |
 | SEC-006 | Separate development, testing and production environments. Keep production secrets and private signing keys out of repositories and client bundles. Use a managed secret store, scan dependencies, maintain supported versions and test encrypted backup restoration without reviving deleted accounts. |
+| SEC-007 | Protect audit integrity with append-only runtime access, restricted reviews and tamper alerts. Record target, actor, time, outcome, action, reason and correlation reference for overrides, recovery, grants, revocation, adjustments and exports. Audit sensitive reads without recording their contents. |
+| SEC-008 | Define QR issue, expiry, renewal, replacement and immediate revocation. Validate scanner identity, card validity and current eligibility on the server. Reject misuse, deduplicate attempts and reconcile uncertain outcomes with assisted entry. Provide an audited alternative for members without a working phone. |
+| SEC-009 | Require explicit confirmation of the target and effect of sensitive actions. For overrides, refunds, manual credits, adjustments and bulk changes require specific authority, fresh proof, reason and an audit record. Enforce approved limits, prevent duplicate effects and reconcile provider events and concurrent changes. Hold exceptions outside delegated authority for review. |
+| SEC-010 | Require fresh proof for personal exports. Limit each export to its authorised subject and approved fields. Recheck access before processing and delivery. Use private, expiring and revocable downloads, remove temporary copies and audit requests and retrieval. Keep download credentials out of messages and logs. |
+| SEC-011 | Before collecting a category, approve purpose, source, owner, access, processing basis, retention period, disposal and exceptions. Track consent separately from contractual acceptance. Verify deletion across processors, file versions, caches and restores. Reconcile remaining billing obligations without silently cancelling a membership. |
+| SEC-012 | Maintain the [incident and continuity plan](docs/security-operations.md). Assign contacts, alert thresholds, response and notification duties, outage alternatives and reopening authority. Exercise account compromise, improper disclosure, provider outages and rollback before live use. |
+| SEC-013 | Validate uploads against approved formats, detected file type, size and quotas. Quarantine until private scanning succeeds. Reject invalid content, remove unnecessary metadata, use generated storage identifiers and keep files outside public hosting. Authorise each retrieval and apply version-aware deletion. |
+| SEC-014 | Enforce least privilege for jobs, deployments and service identities. Automate dependency, secret, code and image checks. Inventory and rotate keys, certificates and credentials. Test emergency revocation, deployment rollback, supported client versions and safe suspension of affected integrations. |
+| SEC-015 | Apply the [health release checks](#health-reports-and-private-files) before accepting provider data. Prevent sensitive values and links in logs, analytics, crash reports, notifications, public caches and offline workout data. |
+| SEC-016 | Agree minimum age, eligibility and any guardian verification before registration opens. Apply safeguarding rules to staff messaging and end contact rights on assignment withdrawal. Before community launch provide reporting, blocking, audience controls, moderation and an appeal route. Keep marketing consent and unsubscribe choices separate from service notices. |
+
+## Health reports and private files
+
+Before collecting health data, name a governance owner, document processing grounds and applicable additional conditions, screen for a data protection impact assessment and complete the required privacy review. Include wellness data, fitness imports and any measurements that reveal health information. Record the decision and any conditions before enabling the feature.
+
+1. Approve the source, permitted format, verification authority and release process. Distinguish personal uploads from provider-issued results. An upload never establishes clinical provenance.
+2. Match the customer, appointment and report revision. Quarantine uncertain matches. Keep a pending status separate from report contents.
+3. Require an authorised release decision and record its provenance. Provide online access only to the verified owner after fresh authentication. Recheck each version and file request. Neither an administrator nor a trainer gains clinical access through their work.
+4. On an incorrect release, withdraw the affected version and links, start incident review, verify corrections and audit any reissue. Keep unapproved report workflows disabled.
 
 ## Acceptance checks
 
-Use fictional accounts and records when verifying these scenarios.
+Use fictional accounts and records when verifying these scenarios. Include the [threat model and release checks](docs/threat-model.md) in the evidence for each affected release.
 
 | Scenario | Expected result |
 | --- | --- |
@@ -141,10 +178,11 @@ Use fictional accounts and records when verifying these scenarios.
 
 ## Open decisions
 
-- Define how customers prove ownership of an existing membership when linking it.
+- Approve the exact membership proof, exceptional recovery evidence, authorised reviewers and independent administrator recovery contacts.
 - Define how blood work results are supplied, verified, corrected and released while preserving report access restrictions.
-- Specify limited staff permissions, multi-role behaviour, manual recovery verification, the maximum age of fresh authentication and the precise timeout for reset links.
-- Select the web session architecture, database, deployment layout and signing-key management. Confirm Duende production licensing separately.
+- Approve the staff grant catalogue, review interval, override and refund limits, maximum age of fresh proof, and invitation, reset, claim and QR lifetimes.
+- Select the server session store, identity store, deployment layout and signing-key management. Verify shared-origin isolation and confirm Duende production licensing separately.
+- Confirm operational escalation contacts, retention periods, age and guardian policy, incident response thresholds and report release authority before the affected features go live.
 
 ## Design references
 
@@ -152,3 +190,5 @@ Use fictional accounts and records when verifying these scenarios.
 - [OAuth for native apps](https://www.rfc-editor.org/rfc/rfc8252.html) and [OAuth security best practices](https://www.rfc-editor.org/rfc/rfc9700.html)
 - [NIST authentication guidance](https://pages.nist.gov/800-63-4/sp800-63b.html) and [federated account linking](https://pages.nist.gov/800-63-4/sp800-63c.html)
 - OWASP guidance on [MFA](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html), [password recovery](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) and [authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [OWASP file upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) and [MFA recovery guidance](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html)
+- [ICO guidance on impact assessments](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/) and [special category data](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-is-special-category-data/)

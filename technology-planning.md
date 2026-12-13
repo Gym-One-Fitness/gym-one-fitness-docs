@@ -21,7 +21,7 @@ The iOS and Android app will use **React Native, Expo, TypeScript and Expo Route
 
 The [authentication and security requirements](authentication-and-security.md) define sign-in, membership linking, MFA, recovery, token lifetimes, device controls, access rules and acceptance checks.
 
-Mobile uses the system browser and authorisation code flow with PKCE. Both clients use Duende for email and password, Google and Apple sign-in. The API validates JWT access tokens and checks current permissions on each resource. The web client will have a separate registration. Its session architecture remains open.
+Mobile uses the system browser and authorisation code flow with PKCE. Both clients use Duende for email and password, Google and Apple sign-in. The API validates JWT access tokens and checks current permissions on each resource. The [Next.js web backend](architecture-decisions/0016-browser-sessions.md) uses a separate confidential client registration and keeps tokens server-side. Apply [scoped permissions](architecture-decisions/0017-permissions.md) in the API.
 
 ### Product, licensing and deployment decisions
 
@@ -93,6 +93,6 @@ The ASP.NET Core API, IdentityServer service, databases, media and web app need 
 2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and choose signing-key management.
 3. Prove the shared transaction across booking and credit contexts. Confirm identity storage and assess hosting for the API, worker, web app and IdentityServer.
 4. Confirm the staff platform and permitted exports, GoCardless account control and scanner compatibility.
-5. Choose browser session handling and plan how the portal routes will coexist with the existing site before replacement.
+5. Choose the server session store and verify browser isolation while the portals coexist with the existing site.
 
 Remaining library choices, deployment providers and exact package versions remain open. Select compatible supported versions when implementation begins.

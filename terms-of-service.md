@@ -26,7 +26,7 @@ Provide accurate account information, keep sign-in details secure and tell us if
 
 Customer, personal trainer, staff and administrator accounts have different permissions. Only authorised people may assign elevated access. Trainers and staff must use customer information only for their permitted responsibilities.
 
-**To confirm:** Minimum age, any arrangements for younger users and guardians, account approval rules and whether a user can hold multiple roles. Staff employment and trainer business arrangements need separate treatment where applicable.
+**To confirm:** Minimum age, any arrangements for younger users and guardians, and account approval rules. One account may hold several roles, each with its own permissions. Staff employment and trainer business arrangements need separate treatment where applicable.
 
 ## 3. Memberships, payments and bookings
 

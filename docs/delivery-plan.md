@@ -33,6 +33,14 @@ See the [web plan](../web-application.md) for addresses and portals. Confirm the
 | v1.0-beta | Internal testing followed by selected members | Run the booking pilot on iOS and Android with web administration. Record completion, staff assistance, failures and support requests. Resolve or isolate unsafe workflows before launch. |
 | v1.0 | Production launch | Complete the release checks below and confirm who supports members and handles interruptions. |
 
+## Security checks by milestone
+
+Use the [threat model](threat-model.md) as the acceptance checklist. These checks apply alongside the feature milestones.
+
+- **Foundation and v0.2** — verify the browser session boundary, least privilege, recovery, administrator provisioning and offboarding before relying on privileged accounts.
+- **Before the member pilot** — confirm age rules, privacy notices, retention, identity proof, export safeguards and assisted check-in. Test the restricted administrator fallback before enabling entry. Run an [incident exercise](security-operations.md) before real customer data is introduced.
+- **Later releases** — confirm financial authority before live billing, file validation before uploads and safeguarding before messaging. Review health processing before collecting sensitive information, including early fitness measurements. Keep report delivery disabled until an authorised release process is approved.
+
 ## Production release checks
 
 Before each release, exercise the [common requirements](roadmap.md#every-production-release) on affected platforms. Check accessible journeys, permission failures, compatibility with supported installed apps, performance, recovery and rollback in staging. Review privacy and terms against actual processing. Record outstanding issues, the release decision and who can pause rollout.

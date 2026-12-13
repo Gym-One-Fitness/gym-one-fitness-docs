@@ -18,6 +18,8 @@ The first web users will be administrators setting up the gym for the mobile lau
 
 These are target addresses. The [domain decision](architecture-decisions/0002-domains-and-portals.md) covers the transition while the current site still serves the root domain.
 
+Use the [Next.js web backend](architecture-decisions/0016-browser-sessions.md) for every portal. Before opening privileged routes, verify isolation from the existing public site.
+
 ## First operational workflow
 
 1. An administrator signs in with MFA, selects **Invite staff member** or **Invite personal trainer**, checks the intended recipient, role and location access, and confirms the privilege change with fresh authentication.
@@ -26,7 +28,7 @@ These are target addresses. The [domain decision](architecture-decisions/0002-do
 4. The API validates the invitation, recipient and role, records activation once and audits the change. The administrator can review the outcome and withdraw access. Trainer assignments are explicit and separate from onboarding.
 5. An administrator configures a plan, a service and a bookable slot, then assigns a trainer where appropriate. A customer books on mobile. The booking appears on the web roster with the same status and remaining capacity.
 
-Phase 2 covers administrator setup and account activation. The staff and trainer workspaces open in phase 3 (v2.0). Programme editing and coaching messages follow in v4.0. See the [release roadmap](docs/roadmap.md). Provisioning the first administrator and choosing invitation expiry and delivery remain open.
+Phase 2 covers administrator setup and account activation. The staff and trainer workspaces open in phase 3 (v2.0). Programme editing and coaching messages follow in v4.0. See the [release roadmap](docs/roadmap.md). Use [one-time administrator provisioning](authentication-and-security.md#account-and-workforce-lifecycle). Confirm the responsible people, invitation expiry and delivery channel.
 
 ## Portal scope
 
@@ -54,6 +56,8 @@ Provide a dashboard, assigned client directory, progress charts, assessments, me
 ### Staff portal
 
 Support customer search, membership verification, manual check-in, occupancy where reliable, guest passes, booking changes, classes, registers, appointments and service availability. Staff can track equipment problems and respond to support tickets. Limit all operations by role and location.
+
+At v1.0, authorised administrators must be able to look up the minimum customer details, verify eligibility, assist entry and correct a visit with a recorded reason. Require individual sign-in and clear the previous customer’s information. Keep the full staff portal for v2.0.
 
 **Reception mode** puts lookup, eligibility, arrival and today’s roster on one screen for shared computers and tablets. Staff use individual sessions. Clear the previous customer’s details between lookups and on lock or sign-out. Exclude private reports and financial dashboards. Reception mode confers no additional permissions.
 

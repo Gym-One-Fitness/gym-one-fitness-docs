@@ -20,4 +20,4 @@ Use Duende IdentityServer with ASP.NET Core Identity, separate OIDC registration
 
 ## Consequences and review
 
-Verify [MFA, revocation and health access](../authentication-and-security.md#acceptance-checks) across portal boundaries. Select browser session handling separately. Revisit the implementation if production licensing or operating costs prove unsuitable.
+Verify [MFA, revocation and health access](../authentication-and-security.md#acceptance-checks) across portal boundaries. See [web sessions](0016-browser-sessions.md) and [scoped permissions](0017-permissions.md) for subsequent decisions. Revisit the implementation if production licensing or operating costs prove unsuitable.
