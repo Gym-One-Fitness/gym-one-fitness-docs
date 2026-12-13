@@ -12,6 +12,7 @@ Each record explains a significant choice, the alternatives considered and the c
 | [ADR-0006](0006-platform-migration.md) | Accepted | Replace ClubLink and the underlying management system in stages |
 | [ADR-0007](0007-recurring-payments.md) | Accepted | Retain GoCardless for recurring memberships |
 | [ADR-0008](0008-qr-check-in.md) | Accepted | Present a mobile QR membership card to a gym scanner |
+| [ADR-0009](0009-cloud-hosting.md) | Proposed | Compare cloud hosting options and trial a shared Azure App Service plan in UK South |
 
 ## Recording a choice
 
