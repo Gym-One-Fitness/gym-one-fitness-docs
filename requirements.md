@@ -9,23 +9,27 @@ Build a mobile app for a local gym that supports member fitness activities and g
 
 This document separates shared requirements from mobile-specific and web-specific requirements. Most functionality is expected to be shared. Detailed behaviour, platform differences and acceptance criteria are still to be defined.
 
-The features below are in the intended product scope. Their inclusion does not mean they must all ship in the first release; release priorities remain to be agreed.
+This catalogue defines the intended product scope. The first mobile release and subsequent priorities are still open. The booking pilot is one possible starting point.
+
+[Core features](#core-features) · [Fitness](#fitness-and-personal-development) · [Wellness](#health-and-wellness) · [Membership](#membership-and-gym-experience) · [Appointments](#appointments-and-service-entitlements) · [Community](#community-and-engagement) · [Communication](#communication-and-support) · [Payments](#payments-and-commerce) · [Administration](#staff-and-administration) · [App-wide requirements](#app-wide-requirements) · [Mobile](#mobile-specific-requirements) · [Web](#web-specific-requirements)
 
 ## Shared requirements
 
 These requirements form the common scope for mobile and the future web app. Access depends on the user's account type. Any differences between platforms will be recorded explicitly as planning progresses.
+
+### Core features
 
 | ID | Area | Requirement |
 | --- | --- | --- |
 | REQ-001 | Authentication | Users can authenticate to access their accounts. The sign-in methods and account registration and recovery flows are to be decided. |
 | REQ-002 | Authorisation | Access to features and data is controlled by account type, supporting customer, personal trainer, staff member and administrator accounts. Specific permissions are to be defined. |
 | REQ-003 | Workout tracking | Users can record and review their workouts. The information captured for each workout is to be defined. |
-| REQ-004 | Workout planning | Users can plan workouts. Plan structure and any personal trainer involvement are to be defined. |
+| REQ-004 | Workout planning | Users can plan workouts. Customers can build their own routines and follow plans assigned by a trainer. |
 | REQ-005 | Leaderboards | The app provides leaderboards. Ranking criteria, visibility and participation rules are to be defined. |
 | REQ-006 | Achievements | The app supports achievements. Achievement types and earning criteria are to be defined. |
 | REQ-007 | User profile | Users have a profile page. Profile fields and visibility rules are to be defined. |
 | REQ-008 | Settings | Users have a settings page for managing their preferences. Available settings are to be defined. |
-| REQ-009 | Membership management | Customers can view membership status, renewal dates and plan details. Whether joining, payments and cancellations are handled within the apps remains to be decided. |
+| REQ-009 | Membership management | Customers can view membership status, renewal dates and plan details. Link to plan changes, freeze requests, service allowances and billing. Joining and membership cancellation routes remain open. |
 | REQ-010 | Class and service bookings | Customers can browse the timetable and available appointments, book classes, personal training sessions, blood work appointments and thermal contrast therapy, review or cancel bookings and join waiting lists where offered. |
 | REQ-011 | Gym check-in | Support gym check-in using a digital membership card or QR code, with attendance history. The check-in method and any integration with gym equipment or existing systems are to be defined. |
 | REQ-012 | Personal trainer support | Customers can connect with personal trainers, receive workout plans and share progress. Trainer assignment and access to customer data are to be defined. |
@@ -34,16 +38,124 @@ These requirements form the common scope for mobile and the future web app. Acce
 | REQ-015 | Notifications | Provide booking reminders, gym announcements and optional workout reminders. Delivery channels and preferences are to be defined for each platform. |
 | REQ-016 | Staff and admin tools | Provide tools to manage accounts, memberships, timetables, bookings and gym announcements. Permissions for staff members and administrators are to be defined separately. |
 | REQ-017 | Support and gym information | Show opening hours, facilities and contact details, and provide a way to report problems. Support handling and content management are to be defined. |
-| REQ-018 | Service catalogue | Authorised staff can add and manage bookable services. New services that follow the standard booking process should appear on mobile and web without a new app release. |
+| REQ-018 | Service catalogue | Authorised staff can add and manage bookable services, including pricing, duration, eligibility, availability and capacity. New services that follow the standard booking process should appear on mobile and web without a new app release. |
 | REQ-019 | Blood work results | Store results securely against the correct customer and blood work appointment. Customers can view their own released results and revisit earlier reports by date, including when they have multiple appointments. |
+
+### Fitness and personal development
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-020 | Body measurements | Customers can record weight, body fat percentage, muscle mass and body measurements by date and compare changes over time. |
+| REQ-021 | Progress photos | Customers can privately store, compare and delete dated progress photos. Photos stay out of the community feed and trainer views by default. |
+| REQ-022 | Goal setting | Customers can set measurable goals with target dates, track milestones and see progress against each target. |
+| REQ-023 | Workout templates | Customers can save a routine as a template, duplicate it and adapt it for a new workout without changing earlier logs. |
+| REQ-024 | Workout timers | Provide a stopwatch, rest countdowns and configurable interval timers during workouts. |
+| REQ-025 | Training programmes | Trainers and authorised gym staff can create multi-week programmes. Customers can follow the schedule and track completed sessions. |
+| REQ-026 | Personal records | Automatically detect new personal bests from logged workouts and show a history for each exercise. |
+| REQ-027 | Fitness assessments | Trainers can record assessments for assigned customers. Customers can compare their results over time. |
+| REQ-028 | Nutrition tracking | Customers can log meals, calories, macronutrients and hydration and review daily totals. |
+
+### Health and wellness
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-029 | Health dashboard | Bring together private health records, measurements and upcoming wellness appointments. Link to released blood work reports under REQ-019. |
+| REQ-030 | Blood work trends | Compare the same biomarker across reports while showing each test date, original unit and laboratory reference range. Keep incompatible values separate and link back to the source report. |
+| REQ-031 | Screening questionnaires | Customers can complete the relevant questionnaire before a service and see which forms are outstanding. Limit responses to authorised recipients. |
+| REQ-032 | Wellness journal | Customers can record and review sleep quality, energy levels, mood, soreness and recovery. |
+| REQ-033 | Health documents | Customers can securely store and retrieve health reports and assessment documents. Distinguish customer uploads from provider-issued reports. |
+| REQ-034 | Consent management | Customers can choose which health and fitness information to share, review who has access and revoke optional access. Apply changes to subsequent requests on all platforms. |
+
+### Membership and gym experience
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-035 | Live occupancy | Show how busy each gym is when reliable entry and exit data is available. Display the last update and flag unavailable or stale counts. |
+| REQ-036 | Popular times | Show typical attendance by day and time using aggregated visit history without identifying individual customers. |
+| REQ-037 | Membership freezes | Customers can request a temporary freeze, review the effect on billing and service allowances, and track the outcome. |
+| REQ-038 | Guest passes | Customers can invite guests and see whether a pass is available, used or expired. |
+| REQ-039 | Referrals | Customers can refer friends and track rewards when a referral qualifies under the gym’s rules. |
+| REQ-040 | Membership upgrades | Customers can compare plans, prices and included services and review the effective date and charges before confirming a change. |
+| REQ-041 | Equipment reports | Customers can identify equipment or a facility, describe a problem and submit it for staff follow-up. |
+| REQ-042 | Facility directory | Customers can browse the equipment, facilities and amenities available at each location. |
+
+### Appointments and service entitlements
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-043 | Service packages | Customers can purchase a bundle of sessions and see the included services, quantity, price and validity period before purchase. |
+| REQ-044 | Service credits and entitlements | Show included membership allowances and purchased credits by service, along with usage, remaining balances, renewal dates and expiry. Show which allowance or payment will cover a booking. |
+| REQ-045 | Recurring bookings | Customers can book a repeating appointment and see which individual dates are confirmed, unavailable or awaiting action. |
+| REQ-046 | Rescheduling | Customers can change an appointment in one flow. Keep the original booking if the replacement slot cannot be confirmed. |
+| REQ-047 | Calendar integration | Customers can add confirmed appointments to a personal calendar. Keep health results and private notes out of calendar entries. |
+| REQ-048 | Automated waiting lists | When a place opens, automatically offer it to the next eligible customer and communicate the response deadline. Confirm the place against current capacity. |
+| REQ-049 | Trainer profiles | Customers can compare qualifications, specialisms and available times before choosing a trainer. |
+| REQ-050 | Service reviews | Customers can review a completed appointment. Explain who can see their feedback before submission. |
+| REQ-051 | Appointment preparation | Show provider-approved preparation instructions and required forms for the booked service. |
+
+### Community and engagement
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-052 | Gym challenges | Customers can join gym challenges, including monthly competitions, and see rules, dates and progress. |
+| REQ-053 | Workout streaks | Recognise consistent training and attendance and show how the current streak was calculated. |
+| REQ-054 | Rewards | Customers can track points earned and redeem them against eligible services or products. Show the redemption cost before confirmation. |
+| REQ-055 | Friends and connections | Customers can manage connections and choose which achievements to share with them. |
+| REQ-056 | Community feed | Customers can share milestones with a chosen audience and follow gym updates and event announcements. Provide controls to report inappropriate posts. |
+| REQ-057 | Events | Customers can discover and register for competitions, seminars and workshops and review their registrations. |
+| REQ-058 | Polls and suggestions | Members can suggest improvements and vote in gym polls. |
+
+### Communication and support
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-059 | Direct messaging | Customers and their assigned personal trainers can message each other privately. Define access to conversation history when an assignment ends. |
+| REQ-060 | Notification centre | Users can revisit reminders, announcements and other notifications and distinguish unread items. |
+| REQ-061 | Targeted announcements | Authorised staff can address an announcement to selected membership groups or service customers without disclosing recipient lists. |
+| REQ-062 | Support tickets | Users can submit a problem, follow replies and status changes, and revisit resolved cases. |
+| REQ-063 | Feedback surveys | Staff can collect structured feedback about services and facilities. Tell respondents whether their answers identify them. |
+
+### Payments and commerce
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-064 | Online payments | Customers can pay for memberships, appointments and additional services. Show the total before confirmation and distinguish pending, successful and failed payments. |
+| REQ-065 | Payment history | Customers can review transactions and download receipts for completed payments. |
+| REQ-066 | Subscription management | Customers can review recurring membership charges, upcoming renewals and available subscription controls. The membership cancellation route remains open. |
+| REQ-067 | Discount codes | Customers can apply a code to eligible purchases and see the discount and revised total before payment. |
+| REQ-068 | Gift vouchers | Customers can buy and redeem vouchers for eligible gym services and check the remaining value and validity. |
+| REQ-069 | Gym shop | Customers can browse and purchase gym merchandise, supplements and other products. The product range and fulfilment options remain open. |
+| REQ-070 | Refunds | Customers can request eligible refunds and follow their status. Authorised staff can review and process requests against the original transaction. |
+
+### Staff and administration
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| REQ-071 | Administrative dashboard | Give authorised staff an overview of memberships, attendance, bookings and revenue within their permitted locations. |
+| REQ-072 | Customer management | Authorised staff can find customer records, check membership status and update permitted account and membership details. |
+| REQ-073 | Trainer scheduling | Manage trainer working hours, availability and customer assignments. Reflect changes in bookable slots. |
+| REQ-074 | Resource management | Manage bookable rooms, equipment and facilities, including unavailable periods and conflicts across different services. |
+| REQ-075 | Content management | Authorised staff can create, update and publish exercises, announcements, FAQs and gym information. |
+| REQ-076 | Reporting and analytics | Analyse retention, attendance, demand for services and membership growth over time using aggregated data where possible. |
+| REQ-077 | Audit history | Authorised reviewers can trace sensitive administrative changes by actor, action and time. Omit private health values and message contents from audit entries. |
+| REQ-078 | Maintenance management | Staff can triage equipment reports, track repairs and close resolved issues. Reflect unavailable resources in booking availability. |
+| REQ-079 | Feature management | Authorised administrators can enable or disable supported features without an app release. Apply access rules on the server even when a feature is hidden. |
 
 ### How service bookings work
 
 Each service defines its duration, availability, capacity, eligibility, cancellation rules and whether it offers a waiting list. A slot can depend on a person, a room or equipment. The server checks availability when confirming a booking so two customers cannot reserve the same exclusive resource at the same time.
 
-For example, a new service that uses a room for 30 minutes can use the existing catalogue and booking flow. A service that produces a private report may need additional controls. Only blood work includes results in the current scope.
+For example, a new service that uses a room for 30 minutes can use the existing catalogue and booking flow. A service that produces a private report may need additional controls. Blood work reports follow REQ-019 and PRI-006. Fitness assessments have their own records and access rules.
 
 The proposed results workflow keeps booking confirmation and report availability separate. A customer can see that results are pending until a report is released. The app stores and displays the report as supplied. Automated interpretation is outside the current scope.
+
+### How allowances and payments interact
+
+Authorised staff can configure which services a membership includes, the quantity per period, when allowances renew and any discounts on extra sessions. A plan could include two training sessions per month and one blood work appointment every six months. These figures illustrate the rules the system should support. Actual packages and prices remain open.
+
+- Before confirmation, show the benefit or credit being used and any amount still payable.
+- Apply each successful booking or payment once, even after a retry. A failed booking must not consume a credit or leave an unresolved charge without a recovery path.
+- When a booking changes, explain how the applicable rules affect credits, charges and refunds. Keep the balance and transaction history consistent across devices.
 
 ### Cross-platform continuity
 
@@ -58,6 +170,20 @@ Accessibility, privacy and data management apply to mobile and the future web ap
 | ID | Requirement |
 | --- | --- |
 | APP-001 | The mobile app must support both iOS and Android. Minimum operating system versions and supported device sizes remain to be decided. The longer-term web app remains a separate delivery goal. |
+
+### Preferences, security and operations
+
+| ID | Area | Requirement |
+| --- | --- | --- |
+| APP-002 | Appearance | Support light and dark modes and a choice to follow the system setting. Maintain accessible contrast in both modes. |
+| APP-003 | Units | Let users choose units such as kilograms or pounds and centimetres or inches. Preserve source values and units when changing display preferences, including original laboratory units. |
+| APP-004 | Localisation | Prepare text, dates, numbers and currency formatting for additional languages and regions. Launch languages remain open. |
+| APP-005 | Multi-factor authentication | Support an additional sign-in factor and account recovery. Decide which roles must use MFA, prioritising staff and administrators. |
+| APP-006 | Session management | Let users review signed-in devices and revoke sessions. Recheck access before accepting queued offline changes. |
+| APP-007 | Performance | Define and measure startup time and response times for sign-in, timetable browsing, booking and workout logging under agreed device and network conditions. |
+| APP-008 | Reliability | Show actionable errors during interruptions. Preserve pending work and reconcile uncertain outcomes before retrying bookings, payments or redemptions. |
+| APP-009 | Scalability | Plan and test for growing membership, peak booking demand and additional services. Agree volumes and response targets before assessing capacity. |
+| APP-010 | Multiple locations | Accommodate future branches with distinct opening hours, facilities, timetables and staff access. Make the location clear before booking and check whether the membership covers it. |
 
 ### Terms of service
 
@@ -86,6 +212,7 @@ Use WCAG 2.2 Level AA as the design and evaluation target for the web app, and a
 | PRI-004 | Explain optional sharing, permissions and notifications where users make choices. Separate consent from policy acknowledgement and record and honour consent withdrawal where consent is used. |
 | PRI-005 | Protect data in transit, server storage, backups and device storage using appropriate encryption and platform protections. Restrict operational access, protect sessions and keep sensitive data out of diagnostic logs. Final controls depend on the chosen architecture. |
 | PRI-006 | Treat blood work results as private health data. Booking permissions, trainer assignments and administrator roles alone grant no access to reports. Verify access for every report and audit access and changes without recording result values in logs. Exclude results from workout sharing, rankings, notifications and offline workout storage. |
+| PRI-007 | Keep wellness records, screening responses, photos and wearable data private by default. A social connection, training assignment or booking alone gives no access. Keep community sharing separate from health permissions and honour withdrawal of optional access. |
 
 ### Offline use and synchronisation
 
@@ -113,6 +240,9 @@ The mobile app is the initial delivery focus.
 | ID | Area | Requirement |
 | --- | --- | --- |
 | MOB-001 | Mobile experience | Provide the shared functionality through an interface suited to mobile screens and touch interaction on iOS and Android. Minimum operating system versions and supported device sizes are to be decided. |
+| MOB-002 | Biometric access | Support optional device biometrics for returning users on compatible devices, with a fallback and separate checks for actions that require fresh authentication. |
+| MOB-003 | Digital wallet | Support adding the membership card to Apple Wallet and Google Wallet. Define updates and revocation when membership status changes. |
+| MOB-004 | Wearables and fitness platforms | Evaluate Apple Health, Health Connect and fitness devices. Let customers select data types and disconnect supported integrations. Define how to avoid double-counting imported workouts. |
 
 Mobile-specific details still to define:
 
@@ -120,7 +250,7 @@ Mobile-specific details still to define:
 - How the digital membership card or QR code is presented and used during check-in.
 - Whether notifications use mobile push notifications and how device permissions are handled.
 - Offline storage limits, cache expiry and synchronisation conflict rules for the agreed offline workout features.
-- Whether device features or fitness platform integrations are needed.
+- Which wearable integrations and data types to support first, and how the gym’s entry system will validate wallet passes.
 
 ## Web-specific requirements
 
@@ -158,7 +288,10 @@ Whether a user can hold multiple account types, and who can assign or change the
 - How should leaderboard rankings and achievements be calculated?
 - What profile information should be visible to other users?
 - Which preferences and account controls should appear in settings?
-- Should membership joining, payments and cancellations be handled within the apps or through an existing service?
+- Which system handles joining and membership cancellation? Which provider processes online payments, recurring charges and refunds?
+- How should credits roll over, expire or return after cancellations? How do freezes, plan changes, discounts and rewards affect balances?
+- How will staff moderate the feed and reviews, handle reports and respond to support tickets?
+- What data will support occupancy estimates, and which membership benefits carry across locations?
 - Which services are included in membership or charged separately? Which providers, rooms, capacity limits, waiting lists and cancellation rules apply to each?
 - Who supplies, verifies, releases and corrects blood work results? Should the app accept provider uploads, a lab integration or customer uploads, and in what format?
 - Who besides the customer needs report access? How long should reports be kept, and how will exports, deletion requests and account closure affect them?
@@ -172,6 +305,6 @@ Whether a user can hold multiple account types, and who can assign or change the
 
 The app-wide areas above are now in scope. Minimum OS versions, exact data fields, retention periods, offline conflict behaviour, recovery targets and release priorities still need decisions. The privacy policy is a working draft and must reflect the actual service before publication.
 
-## Technical decisions deferred
+## Technology planning
 
 Technology choices are recorded in [technology-planning.md](technology-planning.md). The API will use ASP.NET Core with C# and Duende IdentityServer. Community Edition is the intended licence, subject to eligibility confirmation and production approval; compatible versions remain to be selected. React Native is the proposed mobile frontend; Expo and TypeScript are recommended for evaluation. Account-store implementation, data storage, hosting, build tooling and the web frontend remain open.

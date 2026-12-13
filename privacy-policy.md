@@ -22,13 +22,19 @@ The final fields will depend on the features we launch:
 | Membership, booking and attendance records | Show membership details, manage classes, personal training, blood work and thermal contrast therapy appointments, and record gym visits. |
 | Blood work reports and appointment dates | Match results to your appointment and let you review your current and previous reports privately. |
 | Workout plans, logs, goals and progress | Help you plan and record exercise, review progress and work with a trainer. |
+| Measurements, progress photos, assessments, screening forms, wellness records and nutrition logs | Let you review changes over time, keep private records and complete forms for specific services. |
+| Optional fitness device data | Import the activity or health data you select from supported services. |
+| Purchases, subscriptions, receipts, credits and refunds | Process transactions, apply your membership benefits and show your balances and payment history. |
+| Connections, posts, trainer messages, reviews and surveys | Deliver private messages, share posts with your chosen audience and collect feedback. |
+| Guest invitations, referrals and rewards | Issue guest passes, track qualifying referrals and apply rewards. |
+| Attendance and service usage | Estimate occupancy and popular times and help staff understand demand through aggregate reports. |
 | Leaderboard and achievement information | Calculate results and show the limited information you choose to share. |
 | Preferences and notification details | Apply your settings and deliver reminders and announcements. |
 | Support messages and necessary technical records | Respond to problems, protect accounts and keep the service working. |
 
 You provide information when using the service. Records may also come from authorised gym staff, your trainer and connected gym systems where relevant.
 
-**To confirm:** Exact fields, required versus optional information, integration sources and consequences of withholding required information. Payment processing is undecided; payment data and providers must be described if that feature is added. Health integrations, advertising and non-essential analytics are not assumed in this draft.
+**To confirm** — Specify required and optional fields, what happens if you withhold required information, which providers process payments and which transaction details the gym receives. Identify supported fitness, calendar and wallet integrations and what each one exchanges with the app.
 
 ## Why we use information
 
@@ -41,6 +47,8 @@ We intend to use information to deliver the features above, operate and secure t
 Your personal workout and progress details will be private by default. Assigned trainers and authorised gym personnel will have access only for defined responsibilities. Leaderboard participation will be optional, with the visible fields explained before you join.
 
 Booking an appointment on your behalf or acting as your trainer or administrator will not automatically give someone access to your blood work reports. Sharing workout progress will not share your reports. We will keep results out of leaderboards, notifications and offline workout storage.
+
+Progress photos, screening responses, wellness records and imported fitness data will be private by default. You can review and revoke optional sharing and disconnect a fitness service. We will explain what happens to previously imported records when you disconnect. Adding a friend does not give them access to these records.
 
 **To confirm** — Identify who supplies and releases reports, who can access them and how to request corrections. Document the basis for handling health data, any additional conditions that apply, provider responsibilities and retention and deletion rules for reports.
 

@@ -34,7 +34,9 @@ For blood work, your appointment confirmation and your results are separate. You
 
 **To confirm** — Identify each service provider, eligibility rules, any separate charges and where to direct questions about missing or incorrect results.
 
-Before a paid commitment, we will clearly explain the provider, total price, service, duration, renewal arrangements and applicable cancellation and refund rules. Joining, payments and membership cancellation within the apps have not yet been decided.
+Before you pay online, we will show the provider, what you are buying, the total price, any recurring charges and the applicable cancellation and refund rules. For packages and membership allowances, we will show which services are covered, how many credits you can use and when they renew or expire.
+
+**To confirm** — Specify how to join or cancel membership, how freezes and rescheduling affect payments and credits, and how to request a refund. Define shop fulfilment and returns, voucher redemption and discount rules before those features launch.
 
 **To confirm:** Membership plans, billing and renewal rules, cancellation routes, class capacity, late cancellation and no-show rules, refunds and what happens when the gym cancels a session. Assess any applicable cooling-off rights and exceptions for each service rather than applying one rule to every booking.
 
@@ -54,7 +56,7 @@ Do not harass others, upload unlawful material, disclose someone else's private 
 
 Leaderboard participation will be optional. We will explain scoring and visible information. We may correct errors or investigate suspected manipulation, with a way to challenge a decision. Achievements have no promised cash value or prizes unless separate published rules say otherwise.
 
-**To confirm:** Scoring, eligibility, moderation and review processes, and any challenge or reward rules.
+**To confirm** — Define challenge scoring, referral eligibility and rewards redemption. Explain who can see posts and reviews, how to report concerns and how staff will handle moderation and appeals.
 
 ## 6. Your information and app content
 
