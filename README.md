@@ -10,6 +10,7 @@ Gym One Fitness will launch essential web administration alongside the customer 
 - [Architecture decision records](architecture-decisions/README.md) explain accepted choices, alternatives and trade-offs.
 - [Migration plan](docs/migration.md) covers replacing ClubLink, reconciling GoCardless collections and checking scanner compatibility.
 - [Technology planning](technology-planning.md) distinguishes agreed choices from proposals.
+- [API engineering guide](https://github.com/Gym-One-Fitness/gym-one-fitness-api/tree/main/docs) covers solution layout, persistence, HTTP conventions and delivery standards.
 - [API contracts](contracts/README.md) outlines how clients and the API should handle bookings, including a race for the last available place.
 - The [privacy policy](privacy-policy.md) and [terms of service](terms-of-service.md) are drafts for review before publication.
 

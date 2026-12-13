@@ -13,6 +13,12 @@ Each record explains a significant choice, the alternatives considered and the c
 | [ADR-0007](0007-recurring-payments.md) | Accepted | Retain GoCardless for recurring memberships |
 | [ADR-0008](0008-qr-check-in.md) | Accepted | Present a mobile QR membership card to a gym scanner |
 | [ADR-0009](0009-cloud-hosting.md) | Proposed | Compare cloud hosting options and trial a shared Azure App Service plan in UK South |
+| [ADR-0010](0010-single-gym.md) | Accepted | Build a bespoke platform for one gym |
+| [ADR-0011](0011-module-design.md) | Accepted | Use one library per module and direct command and query handlers |
+| [ADR-0012](0012-persistence.md) | Accepted | Use PostgreSQL with EF Core and Npgsql for business data |
+| [ADR-0013](0013-http-contract.md) | Accepted | Use Minimal APIs and versioned OpenAPI contracts |
+| [ADR-0014](0014-worker.md) | Accepted | Process durable jobs in a dedicated .NET worker |
+| [ADR-0015](0015-engineering-standards.md) | Accepted | Automate architecture, compatibility and release checks |
 
 ## Recording a choice
 

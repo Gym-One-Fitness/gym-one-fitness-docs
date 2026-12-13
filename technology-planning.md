@@ -31,11 +31,13 @@ The user states that the operating organisation's annual revenue will remain bel
 
 Duende describes Community Edition as mostly equivalent to Standard, excluding the SCIM server in Duende User Management and providing community support. Check exact entitlements against the issued licence. The planned core needs are standards-based mobile/web sign-in, token issuance and API access. Account registration, recovery, MFA and role administration still require a user-management integration and configured workflows; gym-specific permissions and screens remain application work.
 
-Whether the API and identity service run in separate deployments remains open. The database engine, persistence libraries, hosting, storage regions, backups, operational monitoring and signing-key management remain to be designed.
+Whether the API and identity service run in separate deployments remains open. Hosting, storage regions, backups, monitoring infrastructure and signing-key management remain to be designed.
 
 ### Business API and integrations
 
-Adopt a [modular monolith](architecture-decisions/0005-modular-api.md) with vertical slices, a shared relational database with module schemas, versioned REST and JSON, OpenAPI and background processing. PostgreSQL with Entity Framework Core is the leading candidate pending a persistence decision.
+Adopt a [modular monolith](architecture-decisions/0005-modular-api.md) with vertical slices, a shared relational database with module schemas, versioned REST and JSON, OpenAPI and background processing. Use [PostgreSQL, EF Core and Npgsql](architecture-decisions/0012-persistence.md) for business data.
+
+Build for [one gym](architecture-decisions/0010-single-gym.md). Follow the [.NET engineering guide](https://github.com/Gym-One-Fitness/gym-one-fitness-api/tree/main/docs) for module boundaries, direct command and query handlers, Minimal APIs, OpenAPI, caching, testing and release standards. Use a separate .NET Worker Service. Evaluate Hangfire against storage compatibility, licensing and cost before adoption.
 
 [Replace ClubLink and its underlying management system](architecture-decisions/0006-platform-migration.md) through a dedicated migration tool. Retain [GoCardless for recurring payments](architecture-decisions/0007-recurring-payments.md) and [mobile QR presentation to a scanner](architecture-decisions/0008-qr-check-in.md). Verify access and hardware assumptions against the [migration plan](docs/migration.md).
 
@@ -89,8 +91,8 @@ The ASP.NET Core API, IdentityServer service, databases, media and web app need 
 
 1. Define how customers link existing memberships after registration and how blood work results reach the correct customer within the four-role model.
 2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and choose signing-key management.
-3. Choose a database and hosting approach for ASP.NET Core and IdentityServer, considering privacy, bookings and offline synchronisation.
+3. Prove the shared transaction across booking and credit contexts. Confirm identity storage and assess hosting for the API, worker, web app and IdentityServer.
 4. Confirm the staff platform and permitted exports, GoCardless account control and scanner compatibility.
 5. Choose browser session handling and plan how the portal routes will coexist with the existing site before replacement.
 
-Detailed library choices, deployment providers and exact versions remain open. Select compatible supported versions when implementation begins.
+Remaining library choices, deployment providers and exact package versions remain open. Select compatible supported versions when implementation begins.

@@ -4,6 +4,8 @@ See the [architecture decision records](../architecture-decisions/README.md) for
 
 ## System boundaries
 
+Serve [one gym](../architecture-decisions/0010-single-gym.md). Resolve the configured site on the server. Follow the [API engineering guide](https://github.com/Gym-One-Fitness/gym-one-fitness-api/tree/main/docs) for the .NET solution layout, persistence, HTTP conventions and tests.
+
 | Component | Responsibility |
 | --- | --- |
 | Web app | One Next.js app for the public site and four [role-specific portals](../web-application.md). Essential administration ships alongside mobile. |

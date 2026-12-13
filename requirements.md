@@ -77,7 +77,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-039 | Referrals | Customers can refer friends and track rewards when a referral qualifies under the gym’s rules. |
 | REQ-040 | Membership upgrades | Customers can compare plans, prices and included services and review the effective date and charges before confirming a change. |
 | REQ-041 | Equipment reports | Customers can identify equipment or a facility, describe a problem and submit it for staff follow-up. |
-| REQ-042 | Facility directory | Customers can browse the equipment, facilities and amenities available at each location. |
+| REQ-042 | Facility directory | Customers can browse the equipment, facilities and amenities available at the gym. |
 
 ### Appointments and service entitlements
 
@@ -131,7 +131,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 
 | ID | Area | Requirement |
 | --- | --- | --- |
-| REQ-071 | Administrative dashboard | Give authorised staff an overview of memberships, attendance, bookings and revenue within their permitted locations. |
+| REQ-071 | Administrative dashboard | Give authorised staff an overview of memberships, attendance, bookings and revenue at the gym within their permissions. |
 | REQ-072 | Customer management | Authorised staff can find customer records, check membership status and update permitted account and membership details. |
 | REQ-073 | Trainer scheduling | Manage trainer working hours, availability and customer assignments. Reflect changes in bookable slots. |
 | REQ-074 | Resource management | Manage bookable rooms, equipment and facilities, including unavailable periods and conflicts across different services. |
@@ -183,7 +183,7 @@ Accessibility, privacy and data management apply to mobile and the web app. Offl
 | APP-007 | Performance | Define and measure startup time and response times for sign-in, timetable browsing, booking and workout logging under agreed device and network conditions. |
 | APP-008 | Reliability | Show actionable errors during interruptions. Preserve pending work and reconcile uncertain outcomes before retrying bookings, payments or redemptions. |
 | APP-009 | Scalability | Plan and test for growing membership, peak booking demand and additional services. Agree volumes and response targets before assessing capacity. |
-| APP-010 | Multiple locations | Accommodate future branches with distinct opening hours, facilities, timetables and staff access. Make the location clear before booking and check whether the membership covers it. |
+| APP-010 | Multiple locations | Deferred. Launch with one gym. Show its details and check eligibility there. Revisit branch-specific hours, facilities, schedules, staff permissions and membership coverage if Gym One expands. |
 
 ### Terms of service
 
@@ -298,7 +298,7 @@ Administrators control privileged roles. These four roles are the full account m
 - Who controls the GoCardless account and schedules collections today? Which provider will handle one-off payments and refunds?
 - How should credits roll over, expire or return after cancellations? How do freezes, plan changes, discounts and rewards affect balances?
 - How will staff moderate the feed and reviews, handle reports and respond to support tickets?
-- What data will support occupancy estimates, and which membership benefits carry across locations?
+- What data will support occupancy estimates at the gym?
 - Which services are included in membership or charged separately? Which providers, rooms, capacity limits, waiting lists and cancellation rules apply to each?
 - Who supplies, verifies, releases and corrects blood work results? Should the app accept provider uploads, a lab integration or customer uploads, and in what format?
 - Who besides the customer needs report access? How long should reports be kept, and how will exports, deletion requests and account closure affect them?
@@ -310,8 +310,8 @@ Administrators control privileged roles. These four roles are the full account m
 
 ## Decisions still open
 
-The app-wide areas above are now in scope. Minimum OS versions, exact data fields, retention periods, offline conflict behaviour, recovery targets and exact pilot features still need decisions. The privacy policy is a working draft and must reflect the actual service before publication.
+The initial platform serves one gym. [APP-010 is deferred](architecture-decisions/0010-single-gym.md). Minimum OS versions, exact data fields, retention periods, offline conflict behaviour, recovery targets and exact pilot features still need decisions. The privacy policy is a working draft and must reflect the actual service before publication.
 
 ## Technology planning
 
-The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The web app will use Next.js App Router, React and TypeScript. Server database, hosting and browser session handling remain open.
+The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The web app will use Next.js App Router, React and TypeScript. Business data uses PostgreSQL with EF Core and Npgsql. Hosting and browser session handling remain open.
