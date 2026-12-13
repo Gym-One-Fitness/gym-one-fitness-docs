@@ -15,6 +15,8 @@ The sequence is agreed. Dates and detailed pilot scope remain open. The checks b
 
 See the [web application plan](../web-application.md) and [rollout rationale](../architecture-decisions/0003-operational-rollout.md). Confirm the pilot workflow with the gym before phase 2.
 
+Use the [migration plan](migration.md) alongside these phases. Confirm the staff system, GoCardless account permissions and scanner compatibility during discovery. Rehearse the handover before replacing any live workflow.
+
 ## Questions for discovery
 
 | Confirm with the gym | Proposed starting point |

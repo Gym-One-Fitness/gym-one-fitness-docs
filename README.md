@@ -8,6 +8,7 @@ Gym One Fitness will launch essential web administration alongside the customer 
 - [Authentication and security](authentication-and-security.md) defines sign-in, recovery, session limits, role permissions and verification scenarios.
 - [Web application](web-application.md) maps the public website, four portals, domain structure and staff onboarding.
 - [Architecture decision records](architecture-decisions/README.md) explain accepted choices, alternatives and trade-offs.
+- [Migration plan](docs/migration.md) covers replacing ClubLink, reconciling GoCardless collections and checking scanner compatibility.
 - [Technology planning](technology-planning.md) distinguishes agreed choices from proposals.
 - [API contracts](contracts/README.md) outlines how clients and the API should handle bookings, including a race for the last available place.
 - The [privacy policy](privacy-policy.md) and [terms of service](terms-of-service.md) are drafts for review before publication.

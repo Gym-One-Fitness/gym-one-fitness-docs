@@ -18,6 +18,11 @@ For [WEB-006 through WEB-009](../requirements.md#web-specific-requirements), spe
 - Check location and eligibility on manual check-in, record the acting staff member and prevent duplicate attendance on retries. Return only fields needed for reception.
 - Preserve contracts used by installed mobile versions. Test an older supported client against new web-originated records before release.
 
+## Entry and recurring payments
+
+- **REQ-011 and MOB-005.** Define the mobile card response, renewal and scanner submission. Return confirmed, expired, ineligible or unavailable outcomes. Displaying a code alone never confirms attendance. Test repeated scans, staff fallback after an uncertain result and a membership suspended since card issue. Count one visit across both channels.
+- **REQ-064, REQ-065 and DAT-007.** Verify GoCardless events before applying them. Deduplicate by event ID and reconcile late or conflicting updates against provider records. Test a delayed payment confirmation across the [billing handover](../docs/migration.md#billing-handover). Both clients must show the same payment status without generating another charge.
+
 ## Additional services and blood work
 
 Use the [shared requirements](../requirements.md) (REQ-010, REQ-018 and REQ-019) to extend the booking contract.

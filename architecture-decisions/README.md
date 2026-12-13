@@ -8,6 +8,10 @@ Each record explains a significant choice, the alternatives considered and the c
 | [ADR-0002](0002-domains-and-portals.md) | Accepted | Use one public domain with portal paths and separate identity and API hosts |
 | [ADR-0003](0003-operational-rollout.md) | Accepted | Deliver essential web administration alongside mobile |
 | [ADR-0004](0004-shared-identity.md) | Accepted | Centralise identity and enforce access in the shared API |
+| [ADR-0005](0005-modular-api.md) | Accepted | Organise the shared ASP.NET Core API as a modular monolith |
+| [ADR-0006](0006-platform-migration.md) | Accepted | Replace ClubLink and the underlying management system in stages |
+| [ADR-0007](0007-recurring-payments.md) | Accepted | Retain GoCardless for recurring memberships |
+| [ADR-0008](0008-qr-check-in.md) | Accepted | Present a mobile QR membership card to a gym scanner |
 
 ## Recording a choice
 

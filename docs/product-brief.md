@@ -22,7 +22,7 @@ Use the same timetable and booking data across web and mobile. Show session chan
 ## Additional product scope beyond the booking pilot
 
 - A waitlist and automated reminders once the gym’s cancellation and release rules are clear.
-- Membership checkout, recurring billing, and self-service plan changes if existing member management warrants integration or replacement.
+- Membership checkout, recurring billing, and self-service plan changes as part of the [planned replacement](migration.md).
 - Digital check-in, personal training appointments, workout plans, and progress tracking as described in the [requirements](../requirements.md).
 
 ## Checks as each workflow becomes available

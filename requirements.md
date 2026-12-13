@@ -5,7 +5,7 @@ Last updated: 13 December 2026
 
 ## Purpose
 
-Build the customer mobile app alongside essential web administration. Expand the web app into the gym’s daily workspace for staff and trainers, replace the public website and deliver customer self-service. See the [agreed delivery phases](docs/delivery-plan.md#delivery-phases).
+Replace ClubLink and the existing gym management system [in stages](docs/migration.md). Build the customer mobile app alongside essential web administration. Expand the web app into the gym’s daily workspace for staff and trainers, replace the public website and deliver customer self-service. See the [agreed delivery phases](docs/delivery-plan.md#delivery-phases).
 
 This document separates shared requirements from mobile-specific and web-specific requirements. Most functionality is expected to be shared. Detailed behaviour, platform differences and acceptance criteria are still to be defined.
 
@@ -31,7 +31,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-008 | Settings | Users have a settings page for managing their preferences. Available settings are to be defined. |
 | REQ-009 | Membership management | Customers can view membership status, renewal dates and plan details. Link to plan changes, freeze requests, service allowances and billing. Joining and membership cancellation routes remain open. |
 | REQ-010 | Class and service bookings | Customers can browse the timetable and available appointments, book classes, personal training sessions, blood work appointments and thermal contrast therapy, review or cancel bookings and join waiting lists where offered. |
-| REQ-011 | Gym check-in | Support gym check-in using a digital membership card or QR code, with attendance history. The check-in method and any integration with gym equipment or existing systems are to be defined. |
+| REQ-011 | Gym check-in | Members present their mobile QR card to a gym scanner (MOB-005). Check eligibility and location, confirm attendance once and show visit history. Support audited reception assistance (WEB-006). |
 | REQ-012 | Personal trainer support | Customers can connect with personal trainers, receive workout plans and share progress. Trainer assignment and access to customer data are to be defined. |
 | REQ-013 | Exercise library | Provide exercise instructions, demonstrations and alternatives for different equipment or abilities. Content sources and management responsibilities are to be defined. |
 | REQ-014 | Progress tracking | Show workout history, personal bests and progress towards goals. Supported goals and measurements are to be defined. |
@@ -119,7 +119,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 
 | ID | Area | Requirement |
 | --- | --- | --- |
-| REQ-064 | Online payments | Customers can pay for memberships, appointments and additional services. Show the total before confirmation and distinguish pending, successful and failed payments. |
+| REQ-064 | Online payments | Customers can pay for memberships, appointments and additional services. Use GoCardless for recurring membership collections. Show the total before confirmation and distinguish pending, successful and failed payments. |
 | REQ-065 | Payment history | Customers can review transactions and download receipts for completed payments. |
 | REQ-066 | Subscription management | Customers can review recurring membership charges, upcoming renewals and available subscription controls. The membership cancellation route remains open. |
 | REQ-067 | Discount codes | Customers can apply a code to eligible purchases and see the discount and revised total before payment. |
@@ -234,6 +234,8 @@ The [authentication and security requirements](authentication-and-security.md) d
 | DAT-003 | Users can request account deletion from settings and receive an explanation of what is removed, retained and why. Account deletion and membership cancellation must be explained separately. Apply deletion across live records, processors, caches and backup lifecycles as appropriate. |
 | DAT-004 | Define retention and deletion schedules by data category, including inactive accounts, logs and backups. Prevent restored backups from reintroducing deleted accounts into active use. |
 | DAT-005 | Maintain protected backups and verify recovery. Set backup frequency and acceptable data loss and recovery times before launch. Record and track data requests and sensitive administrative changes without logging unnecessary personal data. |
+| DAT-006 | [Migrate existing gym records](docs/migration.md) with legacy ID mapping, repeatable dry runs and reconciliation. Verify membership links and staff access separately. Test recovery before transferring responsibility for live records. |
+| DAT-007 | Reconcile recurring payments against GoCardless. Preserve payment history and ensure one active collection schedule per obligation during handover (REQ-064 and REQ-065). |
 
 ## Mobile-specific requirements
 
@@ -245,11 +247,12 @@ Mobile is the first customer app. Administrators use the web app from the same p
 | MOB-002 | Biometric access | Support optional device biometrics for returning users on compatible devices, with a fallback and separate checks for actions that require fresh authentication. |
 | MOB-003 | Digital wallet | Support adding the membership card to Apple Wallet and Google Wallet. Define updates and revocation when membership status changes. |
 | MOB-004 | Wearables and fitness platforms | Evaluate Apple Health, Health Connect and fitness devices. Let customers select data types and disconnect supported integrations. Define how to avoid double-counting imported workouts. |
+| MOB-005 | Digital membership card | Make the QR card easy to open from the dashboard for presentation to a gym scanner. Show membership status, check-in confirmation and accessible instructions if the code expires or reception assistance is needed (REQ-011). |
 
 Mobile-specific details still to define:
 
 - Minimum supported iOS and Android versions and device sizes.
-- How the digital membership card or QR code is presented and used during check-in.
+- QR expiry and renewal, scanner compatibility and the staff procedure during outages.
 - Whether notifications use mobile push notifications and how device permissions are handled.
 - Offline storage limits, cache expiry and synchronisation conflict rules for the agreed offline workout features.
 - Which wearable integrations and data types to support first, and how the gym’s entry system will validate wallet passes.
@@ -292,14 +295,14 @@ Administrators control privileged roles. These four roles are the full account m
 - How should leaderboard rankings and achievements be calculated?
 - What profile information should be visible to other users?
 - Which preferences and account controls should appear in settings?
-- Which system handles joining and membership cancellation? Which provider processes online payments, recurring charges and refunds?
+- Who controls the GoCardless account and schedules collections today? Which provider will handle one-off payments and refunds?
 - How should credits roll over, expire or return after cancellations? How do freezes, plan changes, discounts and rewards affect balances?
 - How will staff moderate the feed and reviews, handle reports and respond to support tickets?
 - What data will support occupancy estimates, and which membership benefits carry across locations?
 - Which services are included in membership or charged separately? Which providers, rooms, capacity limits, waiting lists and cancellation rules apply to each?
 - Who supplies, verifies, releases and corrects blood work results? Should the app accept provider uploads, a lab integration or customer uploads, and in what format?
 - Who besides the customer needs report access? How long should reports be kept, and how will exports, deletion requests and account closure affect them?
-- Does the gym already use membership, payment or access-control systems that need to be integrated?
+- Can staff confirm the ClubManager dashboard, available exports, authorised API access and scanner model?
 - What jurisdiction, user age range, legal organisation and privacy contact apply to the service?
 - Which data fields are necessary, how long should each category be retained, and which providers and storage regions will be used?
 - What performance targets, backup recovery targets and detailed accessibility acceptance criteria should apply?

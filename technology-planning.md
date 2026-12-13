@@ -16,7 +16,7 @@ The iOS and Android app will use **React Native, Expo, TypeScript and Expo Route
 | API framework | ASP.NET Core — agreed | Provide the shared API for mobile and web clients, including workouts, memberships, bookings, progress and administration. |
 | Backend language | C# | Implement the ASP.NET Core API and identity integration. |
 | Identity protocol service | Duende IdentityServer — agreed; Community Edition intended | Provide OpenID Connect and OAuth-based sign-in and token issuance for registered clients. |
-| Account management and user store | ASP.NET Core Identity — agreed | Manage accounts, credentials, recovery and roles, integrated with IdentityServer. The database provider remains open. |
+| Account management and user store | ASP.NET Core Identity — agreed | Manage accounts, credentials, recovery and roles, integrated with IdentityServer. The identity store provider remains open. |
 | API authorisation | ASP.NET Core policies and resource-level checks — agreed | Enforce customer, personal trainer, staff and administrator permissions, including ownership and trainer-to-customer access rules. |
 
 The [authentication and security requirements](authentication-and-security.md) define sign-in, membership linking, MFA, recovery, token lifetimes, device controls, access rules and acceptance checks.
@@ -31,7 +31,13 @@ The user states that the operating organisation's annual revenue will remain bel
 
 Duende describes Community Edition as mostly equivalent to Standard, excluding the SCIM server in Duende User Management and providing community support. Check exact entitlements against the issued licence. The planned core needs are standards-based mobile/web sign-in, token issuance and API access. Account registration, recovery, MFA and role administration still require a user-management integration and configured workflows; gym-specific permissions and screens remain application work.
 
-Whether the API and identity service run in separate deployments remains open. Database technology, persistence libraries, hosting, storage regions, backups, operational monitoring and signing-key management remain to be designed.
+Whether the API and identity service run in separate deployments remains open. The database engine, persistence libraries, hosting, storage regions, backups, operational monitoring and signing-key management remain to be designed.
+
+### Business API and integrations
+
+Adopt a [modular monolith](architecture-decisions/0005-modular-api.md) with vertical slices, a shared relational database with module schemas, versioned REST and JSON, OpenAPI and background processing. PostgreSQL with Entity Framework Core is the leading candidate pending a persistence decision.
+
+[Replace ClubLink and its underlying management system](architecture-decisions/0006-platform-migration.md) through a dedicated migration tool. Retain [GoCardless for recurring payments](architecture-decisions/0007-recurring-payments.md) and [mobile QR presentation to a scanner](architecture-decisions/0008-qr-check-in.md). Verify access and hardware assumptions against the [migration plan](docs/migration.md).
 
 ## Mobile frontend
 
@@ -84,7 +90,7 @@ The ASP.NET Core API, IdentityServer service, databases, media and web app need 
 1. Define how customers link existing memberships after registration and how blood work results reach the correct customer within the four-role model.
 2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and choose signing-key management.
 3. Choose a database and hosting approach for ASP.NET Core and IdentityServer, considering privacy, bookings and offline synchronisation.
-4. Identify any check-in hardware or existing gym systems that constrain integrations.
+4. Confirm the staff platform and permitted exports, GoCardless account control and scanner compatibility.
 5. Choose browser session handling and plan how the portal routes will coexist with the existing site before replacement.
 
 Detailed library choices, deployment providers and exact versions remain open. Select compatible supported versions when implementation begins.

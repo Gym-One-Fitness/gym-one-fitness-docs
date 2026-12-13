@@ -9,9 +9,28 @@ See the [architecture decision records](../architecture-decisions/README.md) for
 | Web app | One Next.js app for the public site and four [role-specific portals](../web-application.md). Essential administration ships alongside mobile. |
 | Mobile app | Member sign-in, timetable, booking, and upcoming bookings. |
 | Shared backend | Identity integration, authorisation, session scheduling, and transaction-safe bookings. Both apps use the same API and booking rules. |
-| Gym systems | Existing membership, scheduling, or payment records. Discovery determines which records stay there and which system owns updates. |
+| Existing management system | Owns each live workflow until its [migration checks](migration.md) pass. Gym One Fitness then takes over. |
+| External integrations | GoCardless processes recurring collections. A scanner reads the member’s mobile QR code. Adapters isolate both providers from business rules. |
 
 The [shared API](https://github.com/Gym-One-Fitness/gym-one-fitness-api) will use ASP.NET Core and Duende IdentityServer. See the [technology plan](../technology-planning.md) for authentication, offline synchronisation and hosting decisions.
+
+## API modules
+
+The [modular API](../architecture-decisions/0005-modular-api.md) groups operations by business capability. Introduce modules as their workflows ship.
+
+| Module | Owns |
+| --- | --- |
+| Users and Workforce | Profiles, invitations, staff roles and trainer assignments. IdentityServer handles sign-in. |
+| Memberships | Plans, lifecycle, entitlement and credit balances. Registration alone gives no membership. |
+| Access Control | QR and staff-assisted entry, attendance and occupancy by location. |
+| Services and Bookings | Services defines offerings and resource needs. Bookings owns availability, reservations and cancellations across those services. |
+| Payments | Provider references, transactions, adjustments and reconciliation. |
+| Workouts and Coaching | Plans, assigned programmes and synchronised workout records. |
+| Health Records | Protected reports and their access history, separate from appointment details. |
+
+For a prepaid booking, reserve capacity, deduct the eligible credit and save the confirmation and a pending notification in one transaction. A background worker delivers the notification from this outbox. A retry returns the original result. For external payments, track pending reservations and reconcile provider outcomes outside the transaction.
+
+Keep integration adapters for GoCardless, scanners, email and push delivery separate from business rules. Place the .NET migration tool under `tools/` in the API repository. Only that tool needs legacy import formats.
 
 ## Working domain model
 
