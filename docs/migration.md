@@ -1,6 +1,6 @@
 # Replacing the current gym management system
 
-The [replacement decision](../architecture-decisions/0006-platform-migration.md) sets the destination. The [delivery phases](delivery-plan.md#delivery-phases) describe product development. A successful booking pilot alone does not authorise a live billing or access switch.
+The [replacement decision](../architecture-decisions/0006-platform-migration.md) sets the destination. The [operational handover](delivery-plan.md#operational-handover) maps migration work to v1.0 through v3.0. A successful booking pilot alone does not authorise a live billing or access switch.
 
 ## Discovery
 

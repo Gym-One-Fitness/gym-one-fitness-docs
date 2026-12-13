@@ -1,6 +1,6 @@
 # Product brief
 
-> This proposal spans multiple [delivery phases](delivery-plan.md#delivery-phases). Essential web administration accompanies the mobile launch. The full [web plan](../web-application.md) covers later portals and public pages.
+> The booking pilot tests one part of [Gym One Essentials](roadmap.md#gym-one-essentials). The workflows below span multiple [delivery phases](delivery-plan.md#delivery-phases). Essential web administration accompanies the mobile launch. The full [web plan](../web-application.md) covers later portals and public pages.
 
 ## Goal
 

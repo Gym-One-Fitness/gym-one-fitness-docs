@@ -4,6 +4,8 @@ Gym One Fitness will launch essential web administration alongside the customer 
 
 ## Start here
 
+- [Product roadmap](docs/roadmap.md) defines six production releases and maps requirements to each one.
+- [Delivery plan](docs/delivery-plan.md) sets out internal milestones, release checks and the ClubManager handover.
 - [Requirements](requirements.md) covers shared features, mobile and web differences, accessibility, privacy and offline use.
 - [Authentication and security](authentication-and-security.md) defines sign-in, recovery, session limits, role permissions and verification scenarios.
 - [Web application](web-application.md) maps the public website, four portals, domain structure and staff onboarding.
@@ -25,4 +27,4 @@ Gym One Fitness will launch essential web administration alongside the customer 
 
 ## Delivery and booking pilot
 
-The [product brief](docs/product-brief.md), [delivery plan](docs/delivery-plan.md) and [architecture notes](docs/architecture.md) explore a booking pilot. The requirements above define the wider product scope. The [six phases](docs/delivery-plan.md#delivery-phases) set the delivery order. Exact pilot scope remains open.
+Start with the [internal milestones](docs/delivery-plan.md#internal-milestones) and [booking pilot](docs/product-brief.md). The [architecture notes](docs/architecture.md) describe how the clients share data. The [phase mapping](docs/delivery-plan.md#delivery-phases) shows when each portal arrives.

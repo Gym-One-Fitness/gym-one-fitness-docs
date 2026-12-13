@@ -26,7 +26,7 @@ These are target addresses. The [domain decision](architecture-decisions/0002-do
 4. The API validates the invitation, recipient and role, records activation once and audits the change. The administrator can review the outcome and withdraw access. Trainer assignments are explicit and separate from onboarding.
 5. An administrator configures a plan, a service and a bookable slot, then assigns a trainer where appropriate. A customer books on mobile. The booking appears on the web roster with the same status and remaining capacity.
 
-Phase 2 covers administrator setup and account activation. The full staff and trainer workspaces arrive in phase 3. Provisioning the first administrator and choosing invitation expiry and delivery remain open.
+Phase 2 covers administrator setup and account activation. The staff and trainer workspaces open in phase 3 (v2.0). Programme editing and coaching messages follow in v4.0. See the [release roadmap](docs/roadmap.md). Provisioning the first administrator and choosing invitation expiry and delivery remain open.
 
 ## Portal scope
 

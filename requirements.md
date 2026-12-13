@@ -9,7 +9,7 @@ Replace ClubLink and the existing gym management system [in stages](docs/migrati
 
 This document separates shared requirements from mobile-specific and web-specific requirements. Most functionality is expected to be shared. Detailed behaviour, platform differences and acceptance criteria are still to be defined.
 
-This catalogue defines the intended product scope. The phase order is agreed. Exact release contents and dates remain open. The booking pilot is one possible starting point.
+This catalogue defines the intended product scope. The [agreed roadmap](docs/roadmap.md) groups requirements by release. See the [coverage index](docs/roadmap.md#requirement-coverage) and [delivery checks](docs/delivery-plan.md#production-release-checks). Dates and the exact pilot scope remain open.
 
 [Core features](#core-features) · [Fitness](#fitness-and-personal-development) · [Wellness](#health-and-wellness) · [Membership](#membership-and-gym-experience) · [Appointments](#appointments-and-service-entitlements) · [Community](#community-and-engagement) · [Communication](#communication-and-support) · [Payments](#payments-and-commerce) · [Administration](#staff-and-administration) · [App-wide requirements](#app-wide-requirements) · [Mobile](#mobile-specific-requirements) · [Web](#web-specific-requirements)
 

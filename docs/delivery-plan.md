@@ -1,21 +1,58 @@
 # Delivery plan
 
+The [product roadmap](roadmap.md) sets the scope of six cumulative production releases. Start with the internal v0.x milestones. Dates, pilot participants and acceptance thresholds remain open. Use the checks below to decide when to advance.
+
 ## Delivery phases
 
-The sequence is agreed. Dates and detailed pilot scope remain open. The checks below are proposed ways to verify each phase.
+The six phases in [ADR-0003](../architecture-decisions/0003-operational-rollout.md) describe the order of web and platform work. Product versions cover all clients and operations. The numbers differ because foundations precede v1.0 and community features expand existing portals.
 
-| Phase | Delivery | Example exit check |
+| Phase | First delivery | Scope and example check |
 | --- | --- | --- |
-| 1 | Shared API, authentication and database foundations | Mobile and web use the same fictional accounts. Permissions hold across clients. |
-| 2 | Customer mobile app and essential web administration | An administrator onboards staff and trainers, sets memberships, services and availability, and sees an eligible mobile booking on the web roster. |
-| 3 | Staff and trainer portals | Reception manages visits and bookings. Trainers schedule sessions and assign programmes within their permissions. |
-| 4 | Public website replacement | Approved content and redirects work on the main domain. Sign-in, existing portal paths and app links still work. |
-| 5 | Full customer web portal | Customers can see and change their own bookings across devices and review permitted progress and wellness records. |
-| 6 | Advanced analytics, reporting and business management | Authorised users can reconcile reports with underlying records while respecting location and role limits. |
+| 1 | v0.x | Build the API, identity and database. Prove permissions with fictional accounts across mobile and web. |
+| 2 | v1.0 | Launch mobile with essential administration. An administrator activates a trainer, publishes a session and sees the mobile booking on the roster. |
+| 3 | v2.0 | Open staff and trainer portals. Reception records visits and trainers manage assigned customers and schedules. Programme assignment follows in v4.0. |
+| 4 | v3.0 | Replace the public website. Check content, joining, redirects, sign-in and existing portal and app links. |
+| 5 | v4.0, expanded in v5.0 | Deliver customer self-service, then community and shop features. Verify shared records, privacy and audience controls. |
+| 6 | v6.0 | Expand business management and analytics. Reconcile reports against authoritative records and restrict access by role. |
 
-See the [web application plan](../web-application.md) and [rollout rationale](../architecture-decisions/0003-operational-rollout.md). Confirm the pilot workflow with the gym before phase 2.
+See the [web plan](../web-application.md) for addresses and portals. Confirm the [booking pilot](product-brief.md) with gym staff before phase 2.
 
-Use the [migration plan](migration.md) alongside these phases. Confirm the staff system, GoCardless account permissions and scanner compatibility during discovery. Rehearse the handover before replacing any live workflow.
+## Internal milestones
+
+| Milestone | Build | Demonstrate before moving on |
+| --- | --- | --- |
+| v0.1 | Foundation and scaffolding | Deploy mobile, web and API test builds against staging. Run CI checks, a database migration and a recovery exercise with fictional data. |
+| v0.2 | Authentication and identity | Sign in on both clients, recover an account and deny access after revocation. Verify privileged MFA. |
+| v0.3 | Profiles and settings | Register without a membership and verify that a profile change appears on both clients using the same account. |
+| v0.4 | Exercise library | Publish an exercise through authorised tooling and find it in the mobile library. |
+| v0.5 | Workout planning and tracking | Build a template, record sets and review a completed workout after editing the plan. |
+| v0.6 | Offline storage and synchronisation | Restart offline, reconnect and retry. Preserve pending entries without duplicate uploads or cross-account exposure. |
+| v0.7 | Progress | Verify charts, goals and personal records against known workout and measurement data. |
+| v0.8 | Membership and digital card | Link a verified member, reject a duplicate claim and test QR presentation, suspension and assisted entry with reception. |
+| v0.9 | Bookings, notifications and essential administration | Test invitations, publishing, reminders and cancellation. Race two eligible customers for the last place and verify a single confirmation on the roster. |
+| v1.0-beta | Internal testing followed by selected members | Run the booking pilot on iOS and Android with web administration. Record completion, staff assistance, failures and support requests. Resolve or isolate unsafe workflows before launch. |
+| v1.0 | Production launch | Complete the release checks below and confirm who supports members and handles interruptions. |
+
+## Production release checks
+
+Before each release, exercise the [common requirements](roadmap.md#every-production-release) on affected platforms. Check accessible journeys, permission failures, compatibility with supported installed apps, performance, recovery and rollback in staging. Review privacy and terms against actual processing. Record outstanding issues, the release decision and who can pause rollout.
+
+| Version | Evidence for release |
+| --- | --- |
+| v1.0 | A member completes an offline workout, synchronises it once and books a supported session visible to administrators. Verify mobile card and scanner compatibility before live entry. Keep unverified workflows in pilot and publish known limits. |
+| v2.0 | Staff handle a visit, waiting list and reschedule without losing the original place on failure. Trainers see only assigned clients. Reconcile migrated attendance, customer and booking records with staff. |
+| v3.0 | Trace joining through invoicing, collection, refund and cancellation. Reconcile payment obligations and first live collections. Obtain gym sign-off before decommissioning ClubManager. |
+| v4.0 | Verify programme history across clients. Revoke trainer sharing and deny the next unauthorised read. Require an approved report release process and test owner-only access to released results. |
+| v5.0 | Test opt-in rankings, audience changes, moderation, one-time redemption and a shop order through collection. Verify wallet pass revocation before enabling passes. |
+| v6.0 | Match reports to underlying transactions, test automation permissions and deploy an isolated demo with no live integrations or customer records. Review distribution rights before licensing. |
+
+## Operational handover
+
+Start [migration discovery](migration.md#discovery) during the foundation work. Identify a single system authorised to update each workflow and agree a fallback with staff. Rehearse the [migration stages](migration.md#migration-stages) before transferring live responsibility.
+
+- **v1.0** keeps the existing system running. Verify ClubManager access, membership linking, scanner compatibility and timetable ownership before enabling workflows. Never accept competing bookings against two independent capacities.
+- **v2.0** transfers rehearsed visits, scheduling and customer operations in stages. Keep current billing in place and compare membership status and balances.
+- **v3.0** targets independence. Verify merchant control, mandates, next collection dates, pending charges and a single scheduler per obligation. Pause on unresolved critical differences. Reconcile external activity before restoring a previous writer. Retire legacy access only after [financial handover](migration.md#billing-handover), staff acceptance and archiving.
 
 ## Questions for discovery
 
