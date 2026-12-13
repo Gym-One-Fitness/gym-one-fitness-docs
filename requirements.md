@@ -5,17 +5,17 @@ Last updated: 13 December 2026
 
 ## Purpose
 
-Build a mobile app for a local gym that supports member fitness activities and gym operations, with access appropriate to each user's account type. In the longer term, build a web app that provides an alternative way to access the service.
+Build the customer mobile app alongside essential web administration. Expand the web app into the gym’s daily workspace for staff and trainers, replace the public website and deliver customer self-service. See the [agreed delivery phases](docs/delivery-plan.md#delivery-phases).
 
 This document separates shared requirements from mobile-specific and web-specific requirements. Most functionality is expected to be shared. Detailed behaviour, platform differences and acceptance criteria are still to be defined.
 
-This catalogue defines the intended product scope. The first mobile release and subsequent priorities are still open. The booking pilot is one possible starting point.
+This catalogue defines the intended product scope. The phase order is agreed. Exact release contents and dates remain open. The booking pilot is one possible starting point.
 
 [Core features](#core-features) · [Fitness](#fitness-and-personal-development) · [Wellness](#health-and-wellness) · [Membership](#membership-and-gym-experience) · [Appointments](#appointments-and-service-entitlements) · [Community](#community-and-engagement) · [Communication](#communication-and-support) · [Payments](#payments-and-commerce) · [Administration](#staff-and-administration) · [App-wide requirements](#app-wide-requirements) · [Mobile](#mobile-specific-requirements) · [Web](#web-specific-requirements)
 
 ## Shared requirements
 
-These requirements form the common scope for mobile and the future web app. Access depends on the user's account type. Any differences between platforms will be recorded explicitly as planning progresses.
+These requirements form the common scope for mobile and the web app. Access depends on the user's account type. Any differences between platforms will be recorded explicitly as planning progresses.
 
 ### Core features
 
@@ -159,17 +159,17 @@ Authorised staff can configure which services a membership includes, the quantit
 
 ### Cross-platform continuity
 
-The planning assumption is that users will use the same account and underlying data across mobile and web. Memberships, bookings, workout records and progress should remain consistent between them. Synchronisation behaviour and any platform-specific exceptions need to be defined.
+Customers use the same account and underlying data across mobile and web. Memberships, bookings, workout records and progress should remain consistent between them. Synchronisation behaviour and any platform-specific exceptions need to be defined.
 
 ## App-wide requirements
 
-Accessibility, privacy and data management apply to mobile and the future web app. Offline support is included in scope; the initial baseline below focuses on mobile, with web offline support to be decided. The detailed criteria below are an initial planning baseline and can be refined together. Release priorities remain open.
+Accessibility, privacy and data management apply to mobile and the web app. Offline support starts on mobile. Web offline use is deferred. The detailed criteria below can be refined during delivery.
 
 ### Platform support
 
 | ID | Requirement |
 | --- | --- |
-| APP-001 | The mobile app must support both iOS and Android. Minimum operating system versions and supported device sizes remain to be decided. The longer-term web app remains a separate delivery goal. |
+| APP-001 | The mobile app must support both iOS and Android. Minimum operating system versions and supported device sizes remain to be decided. Essential web administration launches alongside mobile. |
 
 ### Preferences, security and operations
 
@@ -237,7 +237,7 @@ The [authentication and security requirements](authentication-and-security.md) d
 
 ## Mobile-specific requirements
 
-The mobile app is the initial delivery focus.
+Mobile is the first customer app. Administrators use the web app from the same phase.
 
 | ID | Area | Requirement |
 | --- | --- | --- |
@@ -256,21 +256,21 @@ Mobile-specific details still to define:
 
 ## Web-specific requirements
 
-The web app is a longer-term delivery goal and will provide an alternative view of the service. Its requirements are expected to be mostly similar to those of the mobile app.
+One responsive web application serves five audiences. See the [portal scope and verification scenarios](web-application.md) and [architecture decisions](architecture-decisions/README.md).
 
 | ID | Area | Requirement |
 | --- | --- | --- |
 | WEB-001 | Browser access | Provide an alternative way to access the shared functionality through a web browser. Any differences in feature availability must be agreed and documented. |
 | WEB-002 | Web experience | Adapt layouts and navigation for browser use, including larger screens and keyboard and mouse interaction. Supported browsers and screen sizes are to be decided. |
+| WEB-003 | Public website | Replace the public site at `/` with searchable, accessible gym, service, membership and joining pages. Authorised editors manage public content under REQ-075. |
+| WEB-004 | Customer portal | Use `/account` for registration, bookings, plans, progress, wellness, payments, community, support and security settings. Respect membership eligibility and private record access. |
+| WEB-005 | Trainer portal | Use `/trainer` for assigned customers, authorised progress, programme editing, scheduling, attendance and messaging. Provide keyboard alternatives to dragging exercises. |
+| WEB-006 | Staff portal | Use `/staff` for membership checks, check-in, bookings, rosters, guest passes, occupancy, support and maintenance. Include reception mode for shared devices with individual staff sessions. |
+| WEB-007 | Administration portal | Use `/admin` for access management, memberships, pricing, services, resources and schedules. Expand to finance, reporting, communications, moderation, content, security, feature controls and locations. |
+| WEB-008 | Staff and trainer onboarding | Administrators can invite staff and trainers, track, revoke or reissue invitations, review activation and withdraw access. Require verified identity and MFA before granting privileges. See REQ-016 and AUTH-006. |
+| WEB-009 | Shared records | Web changes to availability, membership eligibility and bookings must appear in mobile workflows and vice versa. The shared API must apply the same access rules and prevent duplicate bookings. |
 
-Web-specific details still to define:
-
-- Which shared features are included in the first web release.
-- Whether mobile browsers are supported alongside desktop browsers.
-- How check-in and digital membership cards work in the browser.
-- Which notification channels are available on the web.
-- Whether staff and admin workflows need additional layouts for larger screens.
-- Whether the web app supports offline use, and which features it supports offline.
+Browser versions, browser check-in and wallet behaviour, notification channels and any later offline web support remain open.
 
 ## Account types
 
@@ -303,12 +303,12 @@ Administrators control privileged roles. These four roles are the full account m
 - What jurisdiction, user age range, legal organisation and privacy contact apply to the service?
 - Which data fields are necessary, how long should each category be retained, and which providers and storage regions will be used?
 - What performance targets, backup recovery targets and detailed accessibility acceptance criteria should apply?
-- Which features belong in the first mobile release, and when should the web app follow?
+- Which mobile features and essential administrator tasks belong in the first pilot?
 
 ## Decisions still open
 
-The app-wide areas above are now in scope. Minimum OS versions, exact data fields, retention periods, offline conflict behaviour, recovery targets and release priorities still need decisions. The privacy policy is a working draft and must reflect the actual service before publication.
+The app-wide areas above are now in scope. Minimum OS versions, exact data fields, retention periods, offline conflict behaviour, recovery targets and exact pilot features still need decisions. The privacy policy is a working draft and must reflect the actual service before publication.
 
 ## Technology planning
 
-The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The server database, hosting and web frontend remain open.
+The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The web app will use Next.js App Router, React and TypeScript. Server database, hosting and browser session handling remain open.

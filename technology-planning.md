@@ -1,6 +1,6 @@
 # Gym One Fitness — Technology Planning
 
-**Agreed decisions** include the mobile stack, API framework and sign-in architecture.
+**Agreed decisions** include the mobile and web stacks, API framework and sign-in architecture.
 Last updated: 13 December 2026
 
 ## Current direction
@@ -13,7 +13,7 @@ The iOS and Android app will use **React Native, Expo, TypeScript and Expo Route
 
 | Layer | Choice or proposal | Responsibility |
 | --- | --- | --- |
-| API framework | ASP.NET Core — agreed | Provide the shared API for mobile and future web clients, including workouts, memberships, bookings, progress and administration. |
+| API framework | ASP.NET Core — agreed | Provide the shared API for mobile and web clients, including workouts, memberships, bookings, progress and administration. |
 | Backend language | C# | Implement the ASP.NET Core API and identity integration. |
 | Identity protocol service | Duende IdentityServer — agreed; Community Edition intended | Provide OpenID Connect and OAuth-based sign-in and token issuance for registered clients. |
 | Account management and user store | ASP.NET Core Identity — agreed | Manage accounts, credentials, recovery and roles, integrated with IdentityServer. The database provider remains open. |
@@ -39,7 +39,7 @@ Whether the API and identity service run in separate deployments remains open. D
 | --- | --- | --- |
 | Mobile interface | React Native | Share substantial application code across iOS and Android while allowing platform-specific behaviour. Both platforms still need separate testing and release builds. |
 | Framework and navigation | Expo development builds and Expo Router | Test sign-in redirects, deep links, gym entry, payments and health integrations on iOS and Android. |
-| Language | TypeScript | Use explicit models for accounts, workouts and bookings and share suitable types with a future web client. Compile-time types do not replace runtime validation or backend permissions. |
+| Language | TypeScript | Use explicit models for accounts, workouts and bookings and share suitable types with the web client. Compile-time types do not replace runtime validation or backend permissions. |
 | Styling | NativeWind and reusable gym components | Share accessible controls, typography and light and dark themes. |
 | State | React hooks, Zustand and TanStack Query | Use hooks for local controls, Zustand for shared client state and TanStack Query for server data. |
 | Offline data | SQLite through `expo-sqlite` with SQLCipher | Persist saved plans and queued workout entries. Design synchronisation, conflict resolution, account isolation and encryption key management separately. |
@@ -57,22 +57,27 @@ React Native's [getting-started documentation](https://reactnative.dev/docs/envi
 - Accessibility needs deliberate screen design and testing with VoiceOver and TalkBack. Framework choice alone does not satisfy the accessibility requirements.
 - A prototype should verify workout logging with large text and a screen reader, offline logging and reconnection, and the chosen check-in integration before broad implementation.
 
-## Future web frontend
+## Web frontend
 
-There are two viable directions to evaluate:
+Build one dedicated web application in `gym-one-fitness-web`. The [web plan](web-application.md) maps the five areas and the [decision records](architecture-decisions/README.md) explain the trade-offs.
 
-| Option | Benefit | Trade-off |
-| --- | --- | --- |
-| Expo web with React Native for Web | Reuse more mobile interface code alongside shared logic. Expo supports web and React Native for Web components. | Browser accessibility, desktop layouts, tables and native-only libraries still need deliberate adaptation and testing. |
-| Separate React web app | Tailor navigation and larger-screen staff and admin interfaces to browser workflows. Share suitable types, validation and API code with mobile. | Maintain separate screen implementations and choose web tooling later. |
+| Responsibility | Agreed choice |
+| --- | --- |
+| Framework and routing | Next.js App Router, React and TypeScript |
+| Styling, components and icons | Tailwind CSS, shadcn/ui and Lucide |
+| Client and server state | Zustand for shared UI state and TanStack Query for API data |
+| Forms and validation | React Hook Form and Zod |
+| Tables and charts | TanStack Table and Recharts |
+| Authentication | Duende IdentityServer over OIDC with a separate web client |
+| Testing | Vitest, React Testing Library and Playwright |
 
-See [Expo's web documentation](https://docs.expo.dev/workflow/web/) for its cross-platform approach. A mobile React Native choice leaves both web options open. Do not assume complete interface reuse or decide the web framework solely to maximise shared code.
+Share generated TypeScript API clients, schemas, portable business logic and design tokens with mobile where practical. Maintain browser-specific layouts and accessible controls. The ASP.NET Core API owns business rules and access decisions.
 
 ## Distribution and hosting
 
 The mobile app is built into iOS and Android binaries and distributed through the relevant app stores; the native interface runs on users' devices. Expo documents [cloud and local production builds](https://docs.expo.dev/deploy/build-project/).
 
-The ASP.NET Core API, IdentityServer service, databases, media and future web app need hosting decisions. Using Expo does not select their hosting or storage regions. Provider, cost, privacy and operational requirements remain to be evaluated.
+The ASP.NET Core API, IdentityServer service, databases, media and web app need hosting decisions. Using Expo does not select their hosting or storage regions. Provider, cost, privacy and operational requirements remain to be evaluated.
 
 ## Next decisions
 
@@ -80,6 +85,6 @@ The ASP.NET Core API, IdentityServer service, databases, media and future web ap
 2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and choose signing-key management.
 3. Choose a database and hosting approach for ASP.NET Core and IdentityServer, considering privacy, bookings and offline synchronisation.
 4. Identify any check-in hardware or existing gym systems that constrain integrations.
-5. Compare web approaches once the larger-screen workflows are clearer.
+5. Choose browser session handling and plan how the portal routes will coexist with the existing site before replacement.
 
 Detailed library choices, deployment providers and exact versions remain open. Select compatible supported versions when implementation begins.

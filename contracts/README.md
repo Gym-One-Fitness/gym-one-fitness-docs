@@ -9,6 +9,15 @@ This directory is the home for the versioned contract used by the web app, mobil
 | Read and cancel a member’s booking | Booking ownership, cancellation cutoff, and the state returned after cancellation. |
 | Publish or cancel a session and view a roster | Staff permissions, existing bookings, and the information staff can see. |
 
+## Web administration and mobile compatibility
+
+For [WEB-006 through WEB-009](../requirements.md#web-specific-requirements), specify the following operations before implementation.
+
+- Restrict staff and trainer invitations, reissues, revocations and role grants to administrators. Enforce fresh authentication for privilege changes, verified recipient identity and MFA before activation. Define results for expired, revoked, replaced, already accepted and mismatched invitations. Retrying acceptance must never duplicate a grant.
+- Publish service capacity and trainer availability through the same records used for mobile booking. Reflect a confirmed mobile booking on the web roster. A cancellation must update both clients.
+- Check location and eligibility on manual check-in, record the acting staff member and prevent duplicate attendance on retries. Return only fields needed for reception.
+- Preserve contracts used by installed mobile versions. Test an older supported client against new web-originated records before release.
+
 ## Additional services and blood work
 
 Use the [shared requirements](../requirements.md) (REQ-010, REQ-018 and REQ-019) to extend the booking contract.

@@ -1,6 +1,6 @@
 # Product brief
 
-> This earlier booking pilot proposal includes web workflows for future reference. The [current requirements](../requirements.md) prioritise mobile. Pilot scope remains open.
+> This proposal spans multiple [delivery phases](delivery-plan.md#delivery-phases). Essential web administration accompanies the mobile launch. The full [web plan](../web-application.md) covers later portals and public pages.
 
 ## Goal
 
@@ -8,23 +8,24 @@ Help prospective members find the gym and understand how to join. Give current m
 
 The initial release allows customers to register without a membership or invitation. Existing members can link their membership after verification. The proposed booking pilot assumes the gym runs scheduled group sessions with limited spaces. Confirm that assumption with the gym.
 
-## Proposed first release
+## Proposed booking workflows by phase
 
 | Audience and surface | Features |
 | --- | --- |
-| Prospective members on web | Opening hours, location, facilities, membership information, and a contact or joining route. |
-| Customers on web and mobile | Self-registration, sign-in, recovery and browsing services and plans. Eligible customers can book sessions, review upcoming bookings and cancel. |
-| Staff on web | Invite members and manage booking eligibility, publish or change dated sessions, set session capacity, view rosters, and record attendance. |
+| Administrators on web (phase 2) | Invite staff and personal trainers, configure services and publish slots, and verify mobile bookings against the roster. |
+| Prospective members on web (phase 4) | Opening hours, location, facilities, membership information, and a contact or joining route. |
+| Customers on mobile (phase 2) and web (phase 5) | Self-registration, sign-in, recovery and browsing services and plans. Eligible customers can book sessions, review upcoming bookings and cancel. |
+| Staff on web (phase 3) | Invite members and manage booking eligibility, publish or change dated sessions, set session capacity, view rosters, and record attendance. |
 
 Use the same timetable and booking data across web and mobile. Show session changes or cancellations in the member’s booking view. Agree how staff will contact affected members during the pilot.
 
-## Candidate follow-up features
+## Additional product scope beyond the booking pilot
 
 - A waitlist and automated reminders once the gym’s cancellation and release rules are clear.
 - Membership checkout, recurring billing, and self-service plan changes if existing member management warrants integration or replacement.
-- Digital check-in, personal training appointments, workout plans, and progress tracking once the pilot identifies demand and staff capacity.
+- Digital check-in, personal training appointments, workout plans, and progress tracking as described in the [requirements](../requirements.md).
 
-## Pilot release checks
+## Checks as each workflow becomes available
 
 - A visitor can find the gym’s hours, location, and joining route on a phone.
 - Staff can invite a member, publish a session, and see the roster update after a member books.

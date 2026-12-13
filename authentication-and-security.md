@@ -1,6 +1,6 @@
 # Gym One Fitness — Authentication and security
 
-**Adopted 13 December 2026** · Applies to iOS, Android, the future web app and the shared API.
+**Adopted 13 December 2026** · Applies to iOS, Android, the web app and the shared API.
 
 Members can use the same account across devices. Routine workouts and bookings should be quick. Access to sensitive records and changes to account security require additional checks. This document defines the requirements for implementation and testing. It expands [REQ-001, REQ-002 and the app-wide controls](requirements.md) without renumbering the feature catalogue.
 
@@ -35,7 +35,7 @@ The diagram shows responsibilities. The API and identity service can share a dep
 
 - **AUTH-004** — Offer email and password, Google and Sign in with Apple at launch. Duende handles external sign-in. Keep Microsoft and Facebook deferred. Offer optional Face ID or fingerprint unlock for an existing mobile session using Expo LocalAuthentication, with an accessible sign-in fallback. Local unlock cannot renew an expired session or satisfy a server request for fresh authentication.
 - **AUTH-005** — Collect only necessary registration details. Verify email ownership before enabling full account access, accepting a trusted verified address where appropriate. Present the terms and privacy policy, record terms acceptance separately from optional consent, offer membership linking and optional biometric setup, then complete onboarding.
-- **AUTH-006** — Keep account status separate from membership status. Require proof of control before linking an existing membership. Public registration creates only a customer account. An authorised administrator must invite or approve trainers, staff and administrators.
+- **AUTH-006** — Keep account status separate from membership status. Require proof of control before linking an existing membership. Public registration creates only a customer account. Only administrators can grant privileged roles. Follow the [staff and trainer onboarding flow](web-application.md#first-operational-workflow). Verify the invited account and enforce MFA before activating access. Audit grants, changes and withdrawals.
 - **AUTH-007** — Let users review, link and unlink sign-in methods. Require fresh proof of control of the gym account and successful authentication with any new provider. Identify an OIDC login by issuer and subject together. Never merge accounts on email alone. Block removal of the last usable method, notify the owner of changes and preserve the same bookings, benefits and records.
 
 ### Account and membership states

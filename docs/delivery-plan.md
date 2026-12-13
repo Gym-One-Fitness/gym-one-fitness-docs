@@ -1,6 +1,19 @@
 # Delivery plan
 
-> This earlier booking pilot proposal includes web workflows for future reference. The [current requirements](../requirements.md) prioritise mobile. Pilot scope remains open.
+## Delivery phases
+
+The sequence is agreed. Dates and detailed pilot scope remain open. The checks below are proposed ways to verify each phase.
+
+| Phase | Delivery | Example exit check |
+| --- | --- | --- |
+| 1 | Shared API, authentication and database foundations | Mobile and web use the same fictional accounts. Permissions hold across clients. |
+| 2 | Customer mobile app and essential web administration | An administrator onboards staff and trainers, sets memberships, services and availability, and sees an eligible mobile booking on the web roster. |
+| 3 | Staff and trainer portals | Reception manages visits and bookings. Trainers schedule sessions and assign programmes within their permissions. |
+| 4 | Public website replacement | Approved content and redirects work on the main domain. Sign-in, existing portal paths and app links still work. |
+| 5 | Full customer web portal | Customers can see and change their own bookings across devices and review permitted progress and wellness records. |
+| 6 | Advanced analytics, reporting and business management | Authorised users can reconcile reports with underlying records while respecting location and role limits. |
+
+See the [web application plan](../web-application.md) and [rollout rationale](../architecture-decisions/0003-operational-rollout.md). Confirm the pilot workflow with the gym before phase 2.
 
 ## Questions for discovery
 
@@ -10,24 +23,15 @@
 | What system owns memberships and the timetable? Can it support an integration or export? | Allow self-registration without a membership. If no integration is available, consider staff verification when customers link existing memberships. |
 | Who can book, how does staff verify eligibility, and are there guest or age restrictions? | Give booking access to staff-approved members, with eligibility enforced by the backend. |
 | Who handles changes and member support? What happens when a session is cancelled? | Give staff a roster and agree a contact process for the pilot. |
-| Which devices and distribution route should the pilot support? | Confirm phone platforms with the pilot group and keep booking available on mobile web. |
+| Which devices and distribution route should the pilot support? | Test iOS and Android with the pilot group and confirm browsers for web administration. |
 | Who supplies and approves the site content, brand assets, and member notices? | Start from gym-approved hours, location, membership copy, photos, and contact details. |
 
 Record the decision, owner, and affected scope for each answer. Fit the backlog to the gym’s actual workflow before committing to launch dates or vendors.
 
-## Milestones
+## Proposed first backlog
 
-| Milestone | Work | Exit check |
-| --- | --- | --- |
-| Discovery | Walk through a normal booking, a full session, a session cancellation, and member onboarding with staff. Check existing systems, device coverage, and content ownership. | Gym contact approves the pilot workflow and scope. |
-| Foundations | Choose the client stacks and backend owner. Set up environments, a sign-in path, roles, seed data, and automated checks. Define the first API contract and the booking rules. | Both clients connect to a shared development environment using pilot fixtures. |
-| First booking flow | Build staff session publishing, timetable browsing, one eligible member booking, and the staff roster. Add cancellation and attendance. | A booking created on one client is visible on the other and in the staff roster. Capacity and access checks pass. |
-| Pilot | Add approved public content, test accessibility and supported devices, onboard a small member group, and review support cases and booking data. | Staff can operate the workflow and agree the changes needed before wider release. |
-
-## First backlog
-
-1. Document the current booking and membership flows and identify the source of truth for each.
-2. Capture the booking and cancellation rules with concrete examples from the gym.
-3. Sketch timetable, session detail, upcoming bookings, and staff roster screens.
-4. Decide the identity and membership integration approach, and web and mobile stacks.
-5. Define the shared API for sessions and bookings and use it to implement the first end-to-end flow.
+1. Walk through onboarding, booking, cancellation, full sessions and attendance with gym staff. Establish which systems own memberships and scheduling.
+2. Capture booking rules and cancellation examples. Agree who contacts affected customers.
+3. Sketch mobile booking screens and web onboarding, publishing and roster workflows.
+4. Plan test environments, fictional accounts, first administrator setup and membership linking.
+5. Define the [shared contracts](../contracts/README.md) and verify the [booking pilot](product-brief.md) across devices.
