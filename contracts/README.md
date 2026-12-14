@@ -43,6 +43,7 @@ git -C ../gym-one-fitness-docs show "${revision}:contracts/v1/openapi.json" > op
 
 The [web backend](../architecture-decisions/0016-browser-sessions.md) calls the same bearer-token API as mobile. The browser uses its own protected session with Next.js. Preserve the Foundation account response, including its minimal success body. The following checks apply as operations are added.
 
+- Map each protected operation to the [permission catalogue](../permissions.md) and document permitted fields, scoped grants and denial cases. Test personal and workforce contexts separately. Keep the Foundation account response free of grant lists.
 - Enforce [named permissions](../architecture-decisions/0017-permissions.md) and current record access server-side. Account identifiers, client context, earlier successful responses and operation keys never establish permission.
 - Define examples for lost access during a request, expired proof, withdrawn grants, repeated claims, concurrent last-administrator changes and a revoked invitation. Reject unauthorised retries before returning prior results.
 - Require a reason and preserve the actor for assisted check-in, attendance correction, refunds, overrides and adjustments. Validate limits and idempotency. Keep capacity and balance constraints intact.

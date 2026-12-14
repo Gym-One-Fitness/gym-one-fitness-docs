@@ -124,7 +124,7 @@ The four roles below are the complete set. The app has no dedicated healthcare p
 | View audit history | — | — | — | Yes |
 | Read released blood work results | Own | — | — | — |
 
-Apply [ADR-0017](architecture-decisions/0017-permissions.md) to every row. “Yes” applies within the user’s authorised scope. “Limited” requires an explicit grant for the action. “—” grants no access through that role. Personal rights belong to the record owner. For example, a trainer cannot read a client’s blood report through a training assignment.
+Use the [granular permission catalogue](permissions.md) to distinguish individual actions within each row. Apply [ADR-0017](architecture-decisions/0017-permissions.md) to every row. “Yes” applies within the user’s authorised scope. “Limited” requires an explicit grant for the action. “—” grants no access through that role. Personal rights belong to the record owner. For example, a trainer cannot read a client’s blood report through a training assignment.
 
 **AUTH-019** — Separate general programme publishing (REQ-025) from assigning an individual plan. Staff may publish authorised gym programmes without access to a customer’s private workout history. Likewise, booking or administering a blood work appointment grants no report access. No existing role automatically acquires permission to upload or release clinical results.
 

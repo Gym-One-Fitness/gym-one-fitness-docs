@@ -22,7 +22,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | ID | Area | Requirement |
 | --- | --- | --- |
 | REQ-001 | Authentication | Support email and password, Google and Sign in with Apple on mobile and web. Verify email ownership and support secure account linking and recovery while preserving the same account and history. See [sign-in requirements](authentication-and-security.md#sign-in-and-registration). |
-| REQ-002 | Authorisation | Allow one account to hold several of the four roles. Apply [scoped permissions](architecture-decisions/0017-permissions.md) within the active context. Enforce the [permission matrix](authentication-and-security.md#permission-matrix) on each API request, including ownership, assignment and sharing checks. |
+| REQ-002 | Authorisation | Allow one account to hold several of the four roles. Apply the [granular permissions](permissions.md) within the active context under [ADR-0017](architecture-decisions/0017-permissions.md). Enforce the [permission matrix](authentication-and-security.md#permission-matrix) on each API request, including ownership, assignment and sharing checks. |
 | REQ-003 | Workout tracking | Users can record and review their workouts. The information captured for each workout is to be defined. |
 | REQ-004 | Workout planning | Users can plan workouts. Customers can build their own routines and follow plans assigned by a trainer. |
 | REQ-005 | Leaderboards | The app provides leaderboards. Ranking criteria, visibility and participation rules are to be defined. |

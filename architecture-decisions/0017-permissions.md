@@ -12,6 +12,8 @@ Keep the four account roles. Allow several roles on one account. Use the [permis
 
 For each request the API checks the current session and account, active role context, effective permission, target record, ownership, assignment, sharing and eligibility as applicable. Require fresh proof for sensitive changes. Deny when evidence is missing or stale. A client-selected role, claim or route alone conveys no authority. Never combine partial permissions from different roles to authorise an action.
 
+See the [granular permission catalogue](../permissions.md) for per-action checks, proposed staff defaults and test scenarios.
+
 | Permission examples | Boundary |
 | --- | --- |
 | `memberships.read`, `memberships.manage`, `memberships.cancel` | Separate lookup, changes and cancellation. Personal self-service applies to the caller’s own eligible plan. |
