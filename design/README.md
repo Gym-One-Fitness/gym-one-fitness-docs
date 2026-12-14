@@ -1,5 +1,7 @@
 # Foundation screens
 
+See the [v0.1 mobile and web wireframes](wireframes/v0.1/README.md) and [release index](wireframes/README.md).
+
 Proposed internal defaults for [docs #5](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/5). Apply [APP-002 and ACC-001–ACC-004](../requirements.md#accessibility) to the [account journey](../contracts/README.md#foundation-account-read). Brand approval and device checks are outstanding.
 
 ## Shared tokens
