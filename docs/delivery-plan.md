@@ -31,7 +31,7 @@ See the [web plan](../web-application.md) for addresses and portals. Confirm the
 | v0.8 | Membership and digital card | Link a verified member, reject a duplicate claim and test QR presentation, suspension and assisted entry with reception. |
 | v0.9 | Bookings, notifications and essential administration | Test invitations, publishing, reminders and cancellation. Race two eligible customers for the last place and verify a single confirmation on the roster. |
 | v1.0-beta | Internal testing followed by selected members | Run the booking pilot on iOS and Android with web administration. Record completion, staff assistance, failures and support requests. Resolve or isolate unsafe workflows before launch. |
-| v1.0 | Production launch | Complete the release checks below and confirm who supports members and handles interruptions. |
+| v1.0 | Production launch | Verify [mobile recovery and upgrade scenarios](mobile-completeness.md) on both platforms. Complete the release checks below and confirm who supports members and handles interruptions. |
 
 ## Security checks by milestone
 

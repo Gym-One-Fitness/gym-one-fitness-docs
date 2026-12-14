@@ -14,6 +14,7 @@ Run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.
 - [Delivery plan](docs/delivery-plan.md) sets out internal milestones, release checks and the ClubManager handover.
 - [Requirements](requirements.md) covers shared features, mobile and web differences, accessibility, privacy and offline use.
 - [Authentication and security](authentication-and-security.md) defines sign-in, recovery, session limits, role permissions and verification scenarios.
+- [Mobile app completeness](docs/mobile-completeness.md) covers first use, device permissions, interrupted workouts, app updates and support.
 - [Booking and gym operations](docs/booking-and-operations.md) covers booking rules, attendance, incidents, inspections and closures.
 - [Payments and financial controls](docs/payment-and-finance.md) covers recovery, disputes, reconciliation and period reporting.
 - [Membership management](docs/membership-management.md) covers linking, lifecycle changes, prices, agreements and access restrictions.

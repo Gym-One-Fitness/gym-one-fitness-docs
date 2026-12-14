@@ -54,6 +54,10 @@ The [web backend](../architecture-decisions/0016-browser-sessions.md) calls the 
 - Define pending, rejected, expired and revoked states for protected files and exports. Recheck the caller at delivery. No private payload or link belongs in errors, audit records or appointment responses.
 - Test older installed clients against added errors and permission changes. Document minimum supported versions, deprecation notice and safe update paths. Preserve pending workouts during upgrades and require reauthorisation before sync.
 
+## Proposed mobile recovery behaviour
+
+For [mobile continuity](../docs/mobile-completeness.md), distinguish temporary service unavailability, unsupported operations and optional updates. Specify affected capabilities, platform and build range, retry guidance and a safe support reference. Failure to fetch policy leaves compatibility unknown. Preserve installed clients and the Foundation account response. Client build metadata cannot grant access. Validate current ownership on every linked record and reconcile uncertain mutations by their existing operation key. Keep update destinations restricted to trusted stores.
+
 ## Web administration and mobile compatibility
 
 For [WEB-006 through WEB-009](../requirements.md#web-specific-requirements), specify the following operations before implementation.

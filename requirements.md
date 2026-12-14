@@ -262,12 +262,19 @@ Mobile is the first customer app. Administrators use the web app from the same p
 | MOB-003 | Digital wallet | Support adding the membership card to Apple Wallet and Google Wallet. Define updates and revocation when membership status changes. |
 | MOB-004 | Wearables and fitness platforms | Evaluate Apple Health, Health Connect and fitness devices. Let customers select data types and disconnect supported integrations. Define how to avoid double-counting imported workouts. |
 | MOB-005 | Digital membership card | Make the QR card easy to open from the dashboard for presentation to a gym scanner. Show membership status, check-in confirmation and accessible instructions if the code expires or reception assistance is needed (REQ-011). |
+| MOB-006 | Onboarding and navigation | Support skippable setup, member and non-member home states, accessible navigation, unsaved changes and independent recovery of failed sections. |
+| MOB-007 | App links and return journeys | Validate destinations, resume after sign-in only for the authorised account and handle stale or unavailable content safely. |
+| MOB-008 | Device permissions and privacy | Request permissions in context, respect refusal and revocation, protect private previews and provide alternatives. Keep the notification centre available without push. |
+| MOB-009 | Session continuity | Resume interrupted workouts and timers across backgrounding and restarts. Distinguish saved changes from failed writes. |
+| MOB-010 | Local data recovery | Expose sync and conflict status. Protect pending work during storage pressure, cache clearing and upgrades. Explain device replacement limits. |
+| MOB-011 | App compatibility and outages | Distinguish optional updates, incompatible operations and service interruptions. Preserve offline work and offer an accessible recovery route. |
+| MOB-012 | Mobile support | Provide signed-out help, gym contact details and customer-controlled sharing of sanitised diagnostics. |
 
-Mobile-specific details still to define:
+See [mobile acceptance scenarios](docs/mobile-completeness.md) for release checks. Open decisions include
 
 - Minimum supported iOS and Android versions and device sizes.
 - QR expiry and renewal, scanner compatibility and the staff procedure during outages.
-- Whether notifications use mobile push notifications and how device permissions are handled.
+- Reminder defaults, support contact routes and ownership of maintenance notices.
 - Offline storage limits, cache expiry and synchronisation conflict rules for the agreed offline workout features.
 - Which wearable integrations and data types to support first, and how the gym’s entry system will validate wallet passes.
 
