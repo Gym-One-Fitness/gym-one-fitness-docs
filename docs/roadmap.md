@@ -54,6 +54,7 @@ ClubManager remains operational. Keep unverified membership, scanner or booking 
 **v3.0 · Customers, administrators, reception and owners**
 
 - **Membership lifecycle.** Compare plans, join online, handle joining fees, renewals, upgrades, downgrades, freezes, cancellations, entitlements, promotions and failed payments.
+- [Membership rules](membership-management.md) cover future starts, protected prices, agreement history, passes, trials, complimentary access and arrears.
 - **Billing.** Manage GoCardless mandates and subscriptions, one-off payments, receipts, invoices, payment history, refunds, adjustments, outstanding balances, financial audits and reconciliation. Confirm the one-off provider separately.
 - **Purchases.** Sell service packages, personal training bundles, credits and gift vouchers. Track balances, allowances, redemptions and discounts.
 - **Public website.** Replace the homepage and publish facilities, hours, services, trainers, timetables, pricing, joining and enquiry pages. Include content editing, search visibility and redirects.
@@ -96,7 +97,7 @@ Use the [requirements catalogue](../requirements.md) for detailed rules. This in
 | Every production release, where applicable | REQ-001–REQ-002, REQ-007–REQ-008, REQ-077, APP-001–APP-009, LEG-001, ACC-001–ACC-004, PRI-001–PRI-007, OFF-001–OFF-004, DAT-001–DAT-005, MOB-001–MOB-002, WEB-001–WEB-002, WEB-009 |
 | v1.0 | REQ-003–REQ-004, REQ-009–REQ-011, REQ-013–REQ-018, REQ-020, REQ-022–REQ-024, REQ-026, REQ-060, MOB-005, WEB-007–WEB-008 |
 | v2.0 | REQ-012, REQ-035, REQ-038, REQ-041–REQ-042, REQ-045–REQ-049, REQ-051, REQ-062, REQ-071–REQ-074, REQ-078–REQ-079, DAT-006, WEB-005–WEB-006 |
-| v3.0 | REQ-037, REQ-040, REQ-043–REQ-044, REQ-064–REQ-068, REQ-070, REQ-075, DAT-007, WEB-003 |
+| v3.0 | REQ-037, REQ-040, REQ-043–REQ-044, REQ-064–REQ-068, REQ-070, REQ-075, REQ-080–REQ-083, DAT-007, WEB-003 |
 | v4.0 | REQ-019, REQ-021, REQ-025, REQ-027–REQ-034, REQ-059, MOB-004, WEB-004 |
 | v5.0 | REQ-005–REQ-006, REQ-036, REQ-039, REQ-050, REQ-052–REQ-058, REQ-061, REQ-063, REQ-069, MOB-003 |
 | v6.0 | REQ-076 |

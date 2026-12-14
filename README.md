@@ -14,6 +14,7 @@ Run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.
 - [Delivery plan](docs/delivery-plan.md) sets out internal milestones, release checks and the ClubManager handover.
 - [Requirements](requirements.md) covers shared features, mobile and web differences, accessibility, privacy and offline use.
 - [Authentication and security](authentication-and-security.md) defines sign-in, recovery, session limits, role permissions and verification scenarios.
+- [Membership management](docs/membership-management.md) covers linking, lifecycle changes, prices, agreements and access restrictions.
 - [Granular permissions](permissions.md) maps each action to roles, required grants, record limits and acceptance checks.
 - [Threat model](docs/threat-model.md) maps risks to release checks. [Security operations](docs/security-operations.md) covers incidents, outages and recovery.
 - [Web application](web-application.md) maps the public website, four portals, domain structure and staff onboarding.

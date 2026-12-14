@@ -49,7 +49,7 @@ Before each release, exercise the [common requirements](roadmap.md#every-product
 | --- | --- |
 | v1.0 | A member completes an offline workout, synchronises it once and books a supported session visible to administrators. Verify mobile card and scanner compatibility before live entry. Keep unverified workflows in pilot and publish known limits. |
 | v2.0 | Staff handle a visit, waiting list and reschedule without losing the original place on failure. Trainers see only assigned clients. Reconcile migrated attendance, customer and booking records with staff. |
-| v3.0 | Trace joining through invoicing, collection, refund and cancellation. Reconcile payment obligations and first live collections. Obtain gym sign-off before decommissioning ClubManager. |
+| v3.0 | Verify [membership transitions](membership-management.md), agreement evidence and access at expiry and after late payments. Trace joining through invoicing, collection, refund and cancellation. Reconcile payment obligations and first live collections. Obtain gym sign-off before decommissioning ClubManager. |
 | v4.0 | Verify programme history across clients. Revoke trainer sharing and deny the next unauthorised read. Require an approved report release process and test owner-only access to released results. |
 | v5.0 | Test opt-in rankings, audience changes, moderation, one-time redemption and a shop order through collection. Verify wallet pass revocation before enabling passes. |
 | v6.0 | Match reports to underlying transactions, test automation permissions and deploy an isolated demo with no live integrations or customer records. Review distribution rights before licensing. |

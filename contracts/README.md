@@ -59,6 +59,10 @@ For [WEB-006 through WEB-009](../requirements.md#web-specific-requirements), spe
 - Check location and eligibility on manual check-in, record the acting staff member and prevent duplicate attendance on retries. Return only fields needed for reception.
 - Preserve contracts used by installed mobile versions. Test an older supported client against new web-originated records before release.
 
+## Planned membership operations
+
+Follow the [membership rules](../docs/membership-management.md). For v0.8 return a neutral review status for conflicting claims. For v3.0 expose current status, scheduled changes, effective dates, permitted actions and eligibility separately from private balances. Bind confirmations to the quote, record revision and agreement version. Apply retries once and require a fresh preview on conflict. Older clients must treat unfamiliar states as unconfirmed and request server eligibility. The Foundation account response stays unchanged.
+
 ## Entry and recurring payments
 
 - **REQ-011 and MOB-005.** Define the mobile card response, renewal and scanner submission. Return confirmed, expired, ineligible or unavailable outcomes. Displaying a code alone never confirms attendance. Test repeated scans, staff fallback after an uncertain result and a membership suspended since card issue. Count one visit across both channels.

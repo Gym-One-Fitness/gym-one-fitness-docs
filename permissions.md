@@ -27,9 +27,15 @@ Each row is independent. Reading a payment does not permit refunding it. A permi
 | `customers.search` | — | — | Role | Role | Return only the fields required to identify a customer for the authorised task. |
 | `customers.update` | — | — | Grant | Role | Edit permitted operational fields only. Exclude credentials, roles and medical details. |
 | `memberships.claim` | Own | — | — | — | Link an existing membership after independent proof under AUTH-026. |
+| `customers.resolve_link` | — | — | Grant | Grant | Review conflicting claims with independent proof and audit corrections. Exclude credential and role changes. |
 | `memberships.read` | Own | — | Role | Role | Check status and benefits. Exclude payment instruments and private history. |
 | `memberships.manage` | Own | — | Role | Role | Apply eligible plan changes and freezes. Exclude cancellation, price overrides and financial adjustments. |
-| `memberships.cancel` | Own | — | Grant | Role | Follow the cancellation policy and confirm the effective date and financial impact. |
+| `memberships.reinstate` | Own | — | Grant | Role | Request or apply eligible reinstatement after checking restrictions and current terms. Exclude debt write-offs. |
+| `memberships.agreement_read` | Own | — | Grant | Grant | Read the applicable terms and acceptance evidence for a verified case. |
+| `memberships.extend` | — | — | Grant | Grant | Record the approved reason and revised dates. |
+| `memberships.complimentary` | — | — | Grant | Grant | Issue or revoke a bounded complimentary term with a reason. |
+| `memberships.cancel_immediately` | — | — | Grant | Grant | Require cancellation authority and a documented exception. Exclude refunds. |
+| `memberships.cancel` | Own | — | Grant | Role | Schedule or withdraw cancellation under policy and confirm the effective date and financial impact. |
 | `plans.manage` | — | — | — | Role | Publish plan versions, prices and benefits without rewriting existing agreements. |
 
 Registration alone does not confer membership benefits. A verified non-member may use eligible personal features. A frozen or expired membership does not by itself remove account history. A suspended account follows the [account state rules](authentication-and-security.md#account-and-membership-states).

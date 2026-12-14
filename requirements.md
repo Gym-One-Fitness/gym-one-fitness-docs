@@ -29,7 +29,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-006 | Achievements | The app supports achievements. Achievement types and earning criteria are to be defined. |
 | REQ-007 | User profile | Users have a profile page. Profile fields and visibility rules are to be defined. |
 | REQ-008 | Settings | Users have a settings page for managing their preferences. Available settings are to be defined. |
-| REQ-009 | Membership management | Customers can view membership status, renewal dates and plan details. Link to plan changes, freeze requests, service allowances and billing. Joining and membership cancellation routes remain open. |
+| REQ-009 | Membership management | Customers can view membership status, renewal dates and plan details. Link to plan changes, freeze requests, service allowances and billing. Resolve competing claims through verified review under AUTH-026. See [membership management](docs/membership-management.md) for later changes. |
 | REQ-010 | Class and service bookings | Customers can browse the timetable and available appointments, book classes, personal training sessions, blood work appointments and thermal contrast therapy, review or cancel bookings and join waiting lists where offered. |
 | REQ-011 | Gym check-in | Members present their mobile QR card to a gym scanner (MOB-005). Check eligibility and location, confirm attendance once and show visit history. Provide assisted entry and audited visit corrections through authorised administrators at launch (WEB-007), then reception (WEB-006). Apply SEC-008. |
 | REQ-012 | Personal trainer support | Customers can connect with personal trainers, receive workout plans and share progress. Trainer assignment and access to customer data are to be defined. |
@@ -76,6 +76,10 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-038 | Guest passes | Customers can invite guests and see whether a pass is available, used or expired. |
 | REQ-039 | Referrals | Customers can refer friends and track rewards when a referral qualifies under the gym’s rules. |
 | REQ-040 | Membership upgrades | Customers can compare plans, prices and included services and review the effective date and charges before confirming a change. |
+| REQ-080 | Membership lifecycle and pricing | Support future starts, expiry, reinstatement, reasoned extensions and exceptional immediate cancellation by authorised operators. Preview prorated plan changes and preserve eligible historic prices. See REQ-037, REQ-040 and REQ-066. |
+| REQ-081 | Alternative memberships | Support paid day passes, limited trials and authorised complimentary terms. Enforce eligibility, validity and usage limits without automatic paid conversion. |
+| REQ-082 | Membership agreements | Record the exact terms accepted at joining or change. Keep version history available for authorised review and distinguish missing legacy evidence. |
+| REQ-083 | Arrears and eligibility | Track balances, grace periods, suspension and recovery. Apply approved entry and booking restrictions independently of account access. |
 | REQ-041 | Equipment reports | Customers can identify equipment or a facility, describe a problem and submit it for staff follow-up. |
 | REQ-042 | Facility directory | Customers can browse the equipment, facilities and amenities available at the gym. |
 
@@ -121,7 +125,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | --- | --- | --- |
 | REQ-064 | Online payments | Customers can pay for memberships, appointments and additional services. Use GoCardless for recurring membership collections. Show the total before confirmation and distinguish pending, successful and failed payments. |
 | REQ-065 | Payment history | Customers can review transactions and download receipts for completed payments. |
-| REQ-066 | Subscription management | Customers can review recurring membership charges, upcoming renewals and available subscription controls. The membership cancellation route remains open. |
+| REQ-066 | Subscription management | Customers can review recurring membership charges, upcoming renewals and available subscription controls. Customers can schedule cancellation at period end and withdraw it before the cut-off. Show the final charge and access end date. |
 | REQ-067 | Discount codes | Customers can apply a code to eligible purchases and see the discount and revised total before payment. |
 | REQ-068 | Gift vouchers | Customers can buy and redeem vouchers for eligible gym services and check the remaining value and validity. |
 | REQ-069 | Gym shop | Customers can browse and purchase gym merchandise, supplements and other products. The product range and fulfilment options remain open. |
