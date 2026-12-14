@@ -80,6 +80,8 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-081 | Alternative memberships | Support paid day passes, limited trials and authorised complimentary terms. Enforce eligibility, validity and usage limits without automatic paid conversion. |
 | REQ-082 | Membership agreements | Record the exact terms accepted at joining or change. Keep version history available for authorised review and distinguish missing legacy evidence. |
 | REQ-083 | Arrears and eligibility | Track balances, grace periods, suspension and recovery. Apply approved entry and booking restrictions independently of account access. |
+| REQ-088 | Booking rules | Configure service windows, limits, eligibility and hold expiry. Separate arrival, session attendance and completion. See [booking and gym operations](docs/booking-and-operations.md) and REQ-010. |
+| REQ-089 | Booking exceptions | Support eligible transfers, late arrival review, reception walk-ins, no-show review, appeals and time-limited restrictions. Apply monetary consequences under REQ-093. |
 | REQ-041 | Equipment reports | Customers can identify equipment or a facility, describe a problem and submit it for staff follow-up. |
 | REQ-042 | Facility directory | Customers can browse the equipment, facilities and amenities available at the gym. |
 
@@ -90,9 +92,9 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-043 | Service packages | Customers can purchase a bundle of sessions and see the included services, quantity, price and validity period before purchase. |
 | REQ-044 | Service credits and entitlements | Show included membership allowances and purchased credits by service, along with usage, remaining balances, renewal dates and expiry. Show which allowance or payment will cover a booking. |
 | REQ-045 | Recurring bookings | Customers can book a repeating appointment and see which individual dates are confirmed, unavailable or awaiting action. |
-| REQ-046 | Rescheduling | Customers can change an appointment in one flow. Keep the original booking if the replacement slot cannot be confirmed. |
+| REQ-046 | Rescheduling | Customers can change an appointment in one flow. Keep the original booking if the replacement slot cannot be confirmed. Check each affected date against membership validity and resource availability. |
 | REQ-047 | Calendar integration | Customers can add confirmed appointments to a personal calendar. Keep health results and private notes out of calendar entries. |
-| REQ-048 | Automated waiting lists | When a place opens, automatically offer it to the next eligible customer and communicate the response deadline. Confirm the place against current capacity. |
+| REQ-048 | Automated waiting lists | When a place opens, automatically offer it to the next eligible customer and communicate the response deadline. Confirm the place against current capacity. Expire declined or unanswered offers and advance the queue once. |
 | REQ-049 | Trainer profiles | Customers can compare qualifications, specialisms and available times before choosing a trainer. |
 | REQ-050 | Service reviews | Customers can review a completed appointment. Explain who can see their feedback before submission. |
 | REQ-051 | Appointment preparation | Show provider-approved preparation instructions and required forms for the booked service. |
@@ -133,6 +135,7 @@ These requirements form the common scope for mobile and the web app. Access depe
 | REQ-086 | Payment disputes | Track claims, reversals, deadlines and outcomes. Prevent overlapping refunds and duplicate recoveries. |
 | REQ-087 | Settlement and reporting | Reconcile gross collections, fees and net payouts to deposits. Track discrepancies, close periods and provide restricted accounting exports under the [proposed financial controls](docs/payment-and-finance.md). |
 | REQ-069 | Gym shop | Customers can browse and purchase gym merchandise, supplements and other products. The product range and fulfilment options remain open. |
+| REQ-093 | Booking charges and reversals | Explain approved penalties and restore eligible payments and credits once after cancellation or appeal. Link REQ-044, REQ-070 and REQ-089. |
 | REQ-070 | Refunds | Customers can request eligible full or partial refunds and follow the return of money and credits. Authorised staff can review and process requests against the original transaction. |
 
 ### Staff and administration
@@ -141,11 +144,14 @@ These requirements form the common scope for mobile and the web app. Access depe
 | --- | --- | --- |
 | REQ-071 | Administrative dashboard | Give authorised staff an overview of memberships, attendance, bookings and revenue at the gym within their permissions. |
 | REQ-072 | Customer management | Authorised staff can find customer records, check membership status and update permitted account and membership details. |
-| REQ-073 | Trainer scheduling | Manage trainer working hours, availability and customer assignments. Reflect changes in bookable slots. |
-| REQ-074 | Resource management | Manage bookable rooms, equipment and facilities, including unavailable periods and conflicts across different services. |
+| REQ-073 | Trainer scheduling | Manage trainer working hours, availability and customer assignments. Check qualified cover for leave or sickness and reflect changes in bookable slots. |
+| REQ-074 | Resource management | Manage bookable rooms, equipment and facilities, including closures, turnaround time and conflicts across different services. |
 | REQ-075 | Content management | Authorised staff can create, update and publish exercises, announcements, FAQs and gym information. |
 | REQ-076 | Reporting and analytics | Analyse retention, attendance, demand for services and membership growth over time using aggregated data where possible. |
 | REQ-077 | Audit history | Authorised reviewers can trace sensitive administrative changes by actor, action and time. Protect history from alteration and exclude private health values and message contents (SEC-007). |
+| REQ-090 | Inspections and servicing | Schedule checks, track overdue servicing and assign corrective action against failed inspections. |
+| REQ-091 | Gym incidents | Record and escalate restricted incident reports. Track ownership, follow-up and closure evidence separately from customer support. |
+| REQ-092 | Facility closures | Block affected resources, manage cover or bulk cancellations, notify customers and require authorised reopening. |
 | REQ-078 | Maintenance management | Staff can triage equipment reports, track repairs and close resolved issues. Reflect unavailable resources in booking availability. |
 | REQ-079 | Feature management | Authorised administrators can enable or disable supported features without an app release. Apply access rules on the server even when a feature is hidden. |
 

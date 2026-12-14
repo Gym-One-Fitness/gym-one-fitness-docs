@@ -8,6 +8,8 @@ Help prospective members find the gym and understand how to join. Give current m
 
 The initial release allows customers to register without a membership or invitation. Existing members can link their membership after verification. The proposed booking pilot assumes the gym runs scheduled group sessions with limited spaces. Confirm that assumption with the gym.
 
+Follow the [booking rules and release checks](booking-and-operations.md) for eligibility, attendance and later operational workflows.
+
 ## Proposed booking workflows by phase
 
 | Audience and surface | Features |

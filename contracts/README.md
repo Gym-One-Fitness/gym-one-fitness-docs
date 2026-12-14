@@ -39,6 +39,10 @@ git -C ../gym-one-fitness-docs show "${revision}:contracts/v1/openapi.json" > op
 | Read and cancel a member’s booking | Booking ownership, cancellation cutoff, and the state returned after cancellation. |
 | Publish or cancel a session and view a roster | Staff permissions, existing bookings, and the information staff can see. |
 
+## Planned booking and facility changes
+
+Follow the [booking and operations rules](../docs/booking-and-operations.md). Return the policy version, venue time zone, effective deadlines, availability and permitted actions. Keep visit, booking, attendance and financial outcomes separate. Use stable occurrence IDs, revision checks and replay keys for moves, offers and bulk actions. Report per-item outcomes and return a safe conflict on stale requests. Keep incident details out of customer responses. Older clients must refresh uncertain states. Preserve the Foundation account contract.
+
 ## Security acceptance for upcoming contracts
 
 The [web backend](../architecture-decisions/0016-browser-sessions.md) calls the same bearer-token API as mobile. The browser uses its own protected session with Next.js. Preserve the Foundation account response, including its minimal success body. The following checks apply as operations are added.

@@ -47,6 +47,12 @@ Registration alone does not confer membership benefits. A verified non-member ma
 | `bookings.manage` | Own | Assigned | Role | Role | Create, read, move or cancel eligible bookings. Trainer scope is the assigned session. |
 | `bookings.override` | — | — | Grant | Grant | Allow a specific approved policy exception in addition to booking authority. Preserve capacity, ownership and resource constraints. |
 | `rosters.read` | — | Assigned | Role | Role | Display attendees and necessary booking status. Omit screening answers and health documents. |
+| `bookings.review` | — | — | Grant | Role | Review no-shows and appeals with reasons. Financial corrections require separate authority. |
+| `operations.inspect` | — | — | Grant | Role | Record assigned inspections and servicing evidence. Exclude reopening. |
+| `operations.incident_report` | — | Assigned | Role | Role | Submit a restricted report without gaining access to other reports. |
+| `operations.incident_review` | — | — | Grant | Grant | Review assigned incidents, manage evidence and record escalation or closure. |
+| `operations.close` | — | — | Grant | Role | Block affected facilities. Require separate booking authority for bulk changes. |
+| `operations.reopen` | — | — | Grant | Grant | Verify release evidence and remaining restrictions before restoring availability. |
 | `attendance.record` | — | Assigned | Role | Role | Record attendance for a session. Gym entry is a separate operation. |
 | `access.card` | Own | — | — | — | Display the caller’s valid membership card and visit history. Entry still needs server confirmation. |
 | `access.manual_check_in` | — | — | Grant | Role | Verify eligibility and record operator and reason. Reconcile uncertain scanner outcomes once. |
