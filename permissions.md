@@ -85,6 +85,12 @@ Training assignments, booking access and general sharing cannot authorise clinic
 | `payments.refund` | — | — | Grant | Role | Issue an approved refund against the original transaction within the remaining refundable amount. |
 | `payments.adjust` | — | — | Grant | Role | Append a reasoned adjustment within delegated limits. Preserve original entries. |
 | `credits.adjust` | — | — | Grant | Role | Record a manual debit or credit with a reason and a unique operation reference. |
+| `payments.method_change` | Own | — | — | — | Require fresh proof and verified provider confirmation for a replacement method. |
+| `payments.disputes` | — | — | Grant | Grant | Manage assigned cases and restricted evidence. No refund authority. |
+| `payments.reconcile` | — | — | Grant | Grant | Match settlements and investigate variances. Exclude balance changes. |
+| `payments.approve_exception` | — | — | Grant | Grant | Independently review a refund, correction or write-off within approved limits. Deny self-approval. |
+| `reports.financial.close` | — | — | Grant | Grant | Sign off a reconciled period and preserve its snapshot. |
+| `reports.financial.export` | — | — | Grant | Grant | Require report access, fresh proof and an audited, scoped download. |
 | `reports.financial.read` | — | — | Grant | Role | Read authorised financial reports. No implicit adjustment or export power. |
 | `audit.read` | — | — | — | Role | Read restricted, redacted audit history. No edit or delete power. |
 | `staff.invite` | — | — | — | Role | Invite staff or trainers and review, revoke or reissue invitations. |

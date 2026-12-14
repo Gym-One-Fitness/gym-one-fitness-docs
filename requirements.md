@@ -124,12 +124,16 @@ These requirements form the common scope for mobile and the web app. Access depe
 | ID | Area | Requirement |
 | --- | --- | --- |
 | REQ-064 | Online payments | Customers can pay for memberships, appointments and additional services. Use GoCardless for recurring membership collections. Show the total before confirmation and distinguish pending, successful and failed payments. |
-| REQ-065 | Payment history | Customers can review transactions and download receipts for completed payments. |
+| REQ-065 | Payment history | Customers can review payment attempts and download their invoices, credit notes and receipts for completed payments. |
 | REQ-066 | Subscription management | Customers can review recurring membership charges, upcoming renewals and available subscription controls. Customers can schedule cancellation at period end and withdraw it before the cut-off. Show the final charge and access end date. |
 | REQ-067 | Discount codes | Customers can apply a code to eligible purchases and see the discount and revised total before payment. |
 | REQ-068 | Gift vouchers | Customers can buy and redeem vouchers for eligible gym services and check the remaining value and validity. |
+| REQ-084 | Payment recovery | Show pending and failed attempts, retry dates and secure payment method replacement. Reconcile uncertain outcomes before retrying. |
+| REQ-085 | Financial history | Maintain a balanced journal, payment allocations and linked corrections. Preserve issued documents and approval evidence. |
+| REQ-086 | Payment disputes | Track claims, reversals, deadlines and outcomes. Prevent overlapping refunds and duplicate recoveries. |
+| REQ-087 | Settlement and reporting | Reconcile gross collections, fees and net payouts to deposits. Track discrepancies, close periods and provide restricted accounting exports under the [proposed financial controls](docs/payment-and-finance.md). |
 | REQ-069 | Gym shop | Customers can browse and purchase gym merchandise, supplements and other products. The product range and fulfilment options remain open. |
-| REQ-070 | Refunds | Customers can request eligible refunds and follow their status. Authorised staff can review and process requests against the original transaction. |
+| REQ-070 | Refunds | Customers can request eligible full or partial refunds and follow the return of money and credits. Authorised staff can review and process requests against the original transaction. |
 
 ### Staff and administration
 

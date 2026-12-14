@@ -68,6 +68,10 @@ Follow the [membership rules](../docs/membership-management.md). For v0.8 return
 - **REQ-011 and MOB-005.** Define the mobile card response, renewal and scanner submission. Return confirmed, expired, ineligible or unavailable outcomes. Displaying a code alone never confirms attendance. Test repeated scans, staff fallback after an uncertain result and a membership suspended since card issue. Count one visit across both channels.
 - **REQ-064, REQ-065 and DAT-007.** Verify GoCardless events before applying them. Deduplicate by event ID and reconcile late or conflicting updates against provider records. Test a delayed payment confirmation across the [billing handover](../docs/migration.md#billing-handover). Both clients must show the same payment status without generating another charge.
 
+## Proposed finance operations
+
+For [payment recovery and reconciliation](../docs/payment-and-finance.md) expose the outstanding amount, currency, safe status, next action and retry time separately from provider details. Require operation keys for attempts, refunds and adjustments. Return the existing outcome on identical replay and reject conflicting reuse. Include document references with fresh access checks. Keep unfamiliar states pending on older clients. Restrict dispute evidence, settlement reports and exports to authorised web workflows. The Foundation account contract stays unchanged.
+
 ## Additional services and blood work
 
 Use the [shared requirements](../requirements.md) (REQ-010, REQ-018 and REQ-019) to extend the booking contract.
