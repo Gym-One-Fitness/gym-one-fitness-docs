@@ -10,6 +10,7 @@ Run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.
 
 ## Start here
 
+- [AI change register](ai/README.md) links prompts to commits. See the [audit policy](ai/governance.md) and [reusable prompts](ai/prompts/README.md).
 - [Engineering quality](docs/engineering-quality.md) covers OpenCode safeguards, automated checks, the [ticket template](docs/templates/engineering-ticket.md) and [independent review](docs/templates/independent-review.md).
 - [Product roadmap](docs/roadmap.md) defines six production releases and maps requirements to each one.
 - [Delivery plan](docs/delivery-plan.md) sets out internal milestones, release checks and the ClubManager handover.

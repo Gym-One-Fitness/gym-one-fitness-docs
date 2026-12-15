@@ -4,6 +4,10 @@
 
 Use OpenAI for planning and independent review and OpenCode Free or Go for implementation. Apply the same evidence standard to human and model contributions. The workspace AGENTS.md carries the day-to-day instructions. This guide and its templates travel with the docs repository.
 
+## Prompt traceability
+
+Follow the [private audit policy](../ai/governance.md) from planning through independent review. Record original prompts safely, reuse the ID across repositories and include it in the private ticket, commit trailers and review. Use the [prompt library](../ai/prompts/README.md) for new tasks.
+
 ## From ticket to decision
 
 1. **Plan.** Use the [GitHub ticket template](templates/engineering-ticket.md). Read the entire issue, including later acceptance checks. Pin the requirements, contract and design revisions. Give each criterion a stable label and a named test or repeatable manual check. Separate unresolved decisions from expected behaviour.

@@ -42,7 +42,7 @@ test('requirement IDs are unique and references resolve', () => {
   const known = new Set([...product, ...security]);
   assert.equal(known.size, product.length + security.length);
   for (const [file, text] of pages) {
-    for (const [id] of text.matchAll(/\b(?!ADR-)[A-Z]{2,}-\d{3,}\b/g)) {
+    for (const [id] of text.matchAll(/\b(?!ADR-|AI-\d{4}-\d{4}\b)[A-Z]{2,}-\d{3,}\b/g)) {
       assert.ok(known.has(id), `${file} references unknown requirement ${id}`);
     }
   }
