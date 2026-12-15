@@ -17,7 +17,13 @@ Use the existing direct push workflow for verified changes on `dev`. Review can 
 
 For REQ-010, start with one place, two eligible fictional customers and no existing bookings. Submit concurrent requests against the test database. Expect one confirmation and one refusal. Replay the winning operation and inspect the roster and any credit movements. A check that counts only successful HTTP responses could miss a second debit. Record the actual results separately.
 
-## OpenCode permissions to configure
+## OpenCode permissions
+
+The [project policy](../opencode.jsonc) is copied to the four development branches and the local workspace. Start in the assigned repository. Use normal interactive mode without automatic approvals. Check the effective Build rules again after changing profiles, plugins or versions.
+
+From this repository run `node scripts/check-opencode.mjs`. From a sibling repository run `node ../gym-one-fitness-docs/scripts/check-opencode.mjs`. The [checker](../scripts/check-opencode.mjs) uses the OpenCode v2 debug command and tests 18 sample decisions against local and resolved rules. It evaluates strings without executing the sample commands.
+
+Review prompts carefully. The policy permits routine tests and the exact development push forms. Confirm the branch, remote and verified revision before pushing. Unknown shell commands and external directory access require review. Pattern checks cannot isolate subprocesses, search results or a modified test script. Use a separate checkout without secrets or production access for implementation trials.
 
 Treat model instructions as guidance. Apply tool restrictions separately and verify them in an isolated workspace before relying on them. Use only approved providers and fictional fixtures. Never include real credentials or member records in prompts, logs or handoffs.
 
@@ -32,13 +38,13 @@ Review [OpenCode permissions](https://opencode.ai/docs/permissions/) and [instru
 
 ## GitHub Actions and architecture tests
 
-The baseline below describes repository files observed on 14 December 2026. It does not certify a successful hosted run or a branch protection setting.
+The baseline below describes repository files observed on 15 December 2026. Hosted results apply only to the linked revisions. Branch protection is separate.
 
 | Repository | Existing baseline | Agreed follow-up |
 | --- | --- | --- |
 | Docs | [Documentation workflow](../.github/workflows/docs.yml) runs the locked install and tests. | Keep contract examples, links, requirement IDs, roadmap coverage and contrast checks passing. |
-| API | Compose smoke workflow and local architecture tests for domain isolation, public contracts and dependency cycles. | Run restore, format verification, build and tests in CI. Include architecture tests, database integration, migration recovery and compatibility with supported clients. |
-| Mobile | Local type, lint and Jest checks. | Run the locked install, `npm run check` and Android Jest preset in CI. Check route and feature boundaries. Track physical device and accessibility evidence separately. |
+| API | [API quality](https://github.com/Gym-One-Fitness/gym-one-fitness-api/actions/runs/49412575349) and [Compose smoke](https://github.com/Gym-One-Fitness/gym-one-fitness-api/actions/runs/49412575226) passed. Includes format, build and architecture tests. | Add database integration, migration recovery and installed client compatibility checks. |
+| Mobile | [Mobile quality](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/actions/runs/49412590039) passed with a locked install, type checks, lint, shared UI import checks and both Jest presets. | Add generated client checks after contract integration. Track physical device and accessibility evidence separately. |
 | Web | Planning scaffold. | Add lint, type, build, component and browser checks with the scaffold. Test server-only dependency boundaries, keyboard journeys and restricted routes. |
 
 For each workflow, cover pushes to `dev` and pull requests where used. Limit token permissions and use isolated test dependencies. Record the run link and commit. Verify failures with a disposable change before marking a check enforced. A check triggered after a push provides feedback on that commit. Verify promotion restrictions separately.
@@ -47,8 +53,10 @@ For [module boundaries](../architecture-decisions/0011-module-design.md), includ
 
 ## Rollout checks
 
+See the [Foundation ticket review and suggested trial](foundation-readiness.md). Each repository has an engineering issue template on `dev`. Verify the issue chooser after the template reaches the default branch. Keep the copies aligned with the [source template](templates/engineering-ticket.md).
+
 - [ ] Verify the effective OpenCode permissions with dummy files and remotes.
 - [ ] Publish the ticket template to each participating repository and check a sample issue retains all acceptance criteria.
 - [ ] Confirm each relevant CI check runs against the delivered revision and detects an intentional failure in isolation.
-- [ ] Record architecture test coverage and gaps for each codebase.
+- [x] Record architecture test coverage and gaps for each codebase.
 - [ ] Trial the independent review template on a real change and trace a correction through re-verification.
