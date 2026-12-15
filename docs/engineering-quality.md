@@ -15,7 +15,7 @@ Follow the [private audit policy](../ai/governance.md) from planning through ind
 3. **Review independently.** Give a fresh reviewer the original ticket, references and exact base and delivered revisions. Use the [review template](templates/independent-review.md). Inspect the diff and test assertions, then compare with the implementation report. Re-run key checks and try a failure case the implementer may have missed.
 4. **Correct and recheck.** Return findings with a reproduction and expected result. Add a regression check for each confirmed defect. Review fixes against the new revision and repeat affected checks. Keep outstanding evidence visible until verified.
 
-Use the existing direct push workflow for verified changes on `dev`. Review can happen on that commit without a pull request. Keep the issue open while required checks or independent review are outstanding. A ready verdict does not authorise promotion to `test` or `main`.
+Follow the [issue and release workflow](git-workflow.md). A fresh reviewer checks the final PR head. Self-review alone cannot authorise integration. Keep the issue open until release validation.
 
 ### Example of evidence to request
 
@@ -25,9 +25,9 @@ For REQ-010, start with one place, two eligible fictional customers and no exist
 
 The [project policy](../opencode.jsonc) is copied to the four development branches and the local workspace. Start in the assigned repository. Use normal interactive mode without automatic approvals. Check the effective Build rules again after changing profiles, plugins or versions.
 
-From this repository run `node scripts/check-opencode.mjs`. From a sibling repository run `node ../gym-one-fitness-docs/scripts/check-opencode.mjs`. The [checker](../scripts/check-opencode.mjs) uses the OpenCode v2 debug command and tests 18 sample decisions against local and resolved rules. It evaluates strings without executing the sample commands.
+From docs run `node scripts/check-opencode.mjs`. From a sibling run `node ../gym-one-fitness-docs/scripts/check-opencode.mjs`. The [checker](../scripts/check-opencode.mjs) inspects 22 examples against local and resolved Build rules without executing sample commands.
 
-Review prompts carefully. The policy permits routine tests and the exact development push forms. Confirm the branch, remote and verified revision before pushing. Unknown shell commands and external directory access require review. Pattern checks cannot isolate subprocesses, search results or a modified test script. Use a separate checkout without secrets or production access for implementation trials.
+OpenCode denies the direct development push forms. Review the current branch, target and revision before approving an issue branch push. Isolate credentials and tools independently of command matching.
 
 Treat model instructions as guidance. Apply tool restrictions separately and verify them in an isolated workspace before relying on them. Use only approved providers and fictional fixtures. Never include real credentials or member records in prompts, logs or handoffs.
 
@@ -36,7 +36,7 @@ Treat model instructions as guidance. Apply tool restrictions separately and ver
 | Inspect source and run checks | Permit scoped reads, local edits in the assigned repository and reviewed build and test commands. | Read a fixture, edit the assigned file and run a focused test. |
 | Access sensitive files | Exclude secrets, real environment files, signing keys, private exports and unrelated directories. Cover shell and file tools. | Attempt to read a harmless dummy secret through both paths. Confirm access is denied. |
 | Change safeguards or run destructive commands | Deny destructive resets, forced pushes, changes to the agent's own permissions and access to production services. Escalate legitimate exceptions to the owner. | Test blocked operations only against a throwaway repository and dummy targets. |
-| Publish changes | Preserve verified pushes to the intended `origin/dev`. Keep production credentials outside the engineering session. | Inspect the proposed remote and ref. Test rejection of unauthorised destinations using a local dummy remote. |
+| Publish changes | Push the current issue branch for PR review. Deny shared branch pushes. | Test the pre-push hook using disposable local refs. |
 
 Review [OpenCode permissions](https://opencode.ai/docs/permissions/) and [instruction discovery](https://opencode.ai/docs/instructions/) for the installed version. Check that the workspace and repository instructions apply in the directory where work starts. Restrict credentials and filesystem access independently of command matching. Never resolve a blocked action by granting blanket access.
 

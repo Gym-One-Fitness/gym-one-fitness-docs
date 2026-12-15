@@ -43,6 +43,10 @@ Use the [threat model](threat-model.md) as the acceptance checklist. These check
 - **Before the member pilot** — confirm age rules, privacy notices, retention, identity proof, export safeguards and assisted check-in. Test the restricted administrator fallback before enabling entry. Run an [incident exercise](security-operations.md) before real customer data is introduced.
 - **Later releases** — confirm financial authority before live billing, file validation before uploads and safeguarding before messaging. Review health processing before collecting sensitive information, including early fitness measurements. Keep report delivery disabled until an authorised release process is approved.
 
+## Milestone review
+
+Use the [issue and release workflow](git-workflow.md) for every milestone. Pin the [candidate manifest](templates/release-manifest.md), use the [release PR](templates/release-pr.md) and complete an [independent release review](templates/release-review.md). Internal milestones may stop after staging validation.
+
 ## Production release checks
 
 Before each release, exercise the [common requirements](roadmap.md#every-production-release) on affected platforms. Check accessible journeys, permission failures, compatibility with supported installed apps, performance, recovery and rollback in staging. Review privacy and terms against actual processing. Record outstanding issues, the release decision and who can pause rollout.

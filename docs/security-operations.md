@@ -37,6 +37,6 @@ Use the [database recovery rehearsal](../database/backup-and-recovery.md) for da
 ## Release safeguards
 
 - Require isolated environments, least-privilege CI credentials, protected secrets, dependency updates and vulnerability, secret, static code and image checks. Record remediation ownership and any accepted exceptions. Keep production credentials out of untrusted jobs.
-- Keep direct development on `dev`. Promote reviewed artefacts through `test` and then `main` with explicit approval at each promotion. Verify migrations, rollback and smoke tests. Rehearse infrastructure changes from version-controlled definitions.
+- Require reviewed PRs into dev, an approved milestone review into test and explicit owner sign-off into main. Verify migrations, rollback and smoke tests. Follow the [promotion rules](git-workflow.md).
 - Monitor sign-in failures, unusual role changes, abnormal exports, denied sensitive access, scanner errors, duplicate charges, queue delays, service availability and certificate expiry. Set thresholds, on-call coverage and escalation time limits before enabling each service. Test alert delivery without real customer details.
 - Record credential owners, rotation and revocation tests in the [environment inventory](staging.md). Protect audit records from runtime edits and deletion. Restrict readers, detect tampering and retain only approved fields for the agreed period.

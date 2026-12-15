@@ -6,6 +6,8 @@
 - Repository, base commit and delivered commit
 - Approved contract and design references
 
+Use the [review comment fields](../git-workflow.md#feature-review-and-integration) on the PR. Record the actual model, separate review session and head SHA. An implementation self-check cannot approve integration.
+
 ## Evidence
 
 Read the full ticket and inspect the diff before relying on the implementation summary. Include every acceptance check, including later additions.

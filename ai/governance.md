@@ -23,6 +23,10 @@ AI-Agent: Codex
 5. Record the delivered revisions, changed artefacts, verification outcomes, exceptions and independent review verdict. If the docs commit contains its own record, resolve it by trailer. One later evidence-only commit can add hashes under the same ID. No recursive audit records or history rewrites. Correct an attribution with a dated amendment and source.
 6. Run `npm test` in docs. From the complete workspace run `node scripts/audit-history.mjs` in docs after committing. It compares local Git history to linked hashes and trailers. Fetch branches first for a remote comparison. Investigate unmatched changes before claiming coverage. A missing trailer does not establish AI authorship. Record a confirmed manual change as such without inventing a prompt.
 
+## GitHub traceability
+
+Follow the [branch and review workflow](../docs/git-workflow.md). Link issue, branch, PR, review findings, squash SHA and release manifest. Keep audit trailers in the final squash message. For an approved promotion merge record the release audit ID and preserve the underlying task history. Keep deleted branch references as historical evidence.
+
 ## Data handling
 
 Keep audit records in private docs only. Link the ID from private issues and reviews. If docs is unavailable, retain a sanitised handoff and flag the missing record. Avoid exporting raw transcripts or copying prompts into public repositories, CI logs, commit messages or the reusable library.

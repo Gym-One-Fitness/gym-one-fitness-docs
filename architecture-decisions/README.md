@@ -21,6 +21,7 @@ Each record explains a significant choice, the alternatives considered and the c
 | [ADR-0015](0015-engineering-standards.md) | Accepted | Automate architecture, compatibility and release checks |
 | [ADR-0016](0016-browser-sessions.md) | Accepted | Keep web tokens in a Next.js Backend for Frontend |
 | [ADR-0017](0017-permissions.md) | Accepted | Combine roles with scoped permissions and current record checks |
+| [ADR-0018](0018-delivery-workflow.md) | Accepted | Track issue branches, independent reviews and milestone promotions |
 
 ## Recording a choice
 
