@@ -11,3 +11,5 @@ Use these starting points with the [engineering workflow](../../docs/engineering
 | Security | [Review access and data handling](security.md) |
 | Review | [Independently inspect a revision](review.md) |
 | Documentation | [Update the source of truth](documentation.md) |
+
+Use the [contingency handoff](contingency.md) when a model is unavailable.

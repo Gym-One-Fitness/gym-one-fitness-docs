@@ -2,7 +2,8 @@
 
 - Private AI audit ID, review handoff and any corrective revision IDs
 - Original ticket, milestone and applicable requirements
-- Reviewer and review date
+- Reviewer, actual model and review date
+- Contingency reason and handoff when applicable, following [the model procedure](../model-contingencies.md)
 - Repository, base commit and delivered commit
 - Approved contract and design references
 
