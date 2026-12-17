@@ -31,7 +31,7 @@ const cases = [
   ['shell', 'git push --force origin dev', 'deny'],
   ['shell', 'git push origin main', 'deny'],
   ['shell', 'git push origin HEAD:refs/heads/test', 'deny'],
-  ['shell', 'git push origin HEAD:refs/heads/dev', 'allow'],
+  ['shell', 'git push origin HEAD:refs/heads/dev', 'deny'],
   ['shell', 'npm run check', 'allow'],
   ['shell', 'some-unrecognised-command', 'ask'],
   ['edit', 'opencode.jsonc', 'deny'],
