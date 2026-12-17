@@ -2,7 +2,8 @@
 
 - Private AI audit ID, review handoff and any corrective revision IDs
 - Original ticket, milestone and applicable requirements
-- Reviewer and review date
+- Reviewer, actual model and review date
+- Contingency reason and handoff when applicable, following [the model procedure](../model-contingencies.md)
 - Repository, base commit and delivered commit
 - Approved contract and design references
 
@@ -38,3 +39,8 @@ Choose one verdict and explain the evidence.
 - **Verification outstanding** — Identify missing evidence and who can obtain it.
 
 Record residual risk, next action and the latest revision reviewed. Revisit the decision after further changes.
+
+
+## Owner waiver when applicable
+
+Use the [review authority policy](../review-authority.md). Record the owner instruction and source, PR, target, head SHA, UTC time, audit ID, outstanding findings and actual check results. Mark the outcome Owner review waiver. Do not claim that independent review passed.

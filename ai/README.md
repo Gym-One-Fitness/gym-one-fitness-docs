@@ -53,3 +53,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0035](audit/2026/12/AI-2026-0035.md) | 2026-12-14 | Engineering safeguards rollout | Original | 4 |
 | [AI-2026-0036](audit/2026/12/AI-2026-0036.md) | 2026-12-15 | Adopt prompt auditing and backfill | Current | By trailer |
 | [AI-2026-0038](audit/2026/12/AI-2026-0038.md) | 2026-12-15 | Public visibility, branch protection and project rights | Current | By trailer |
+| [AI-2026-0039](audit/2026/12/AI-2026-0039.md) | 2026-12-16 | Model contingencies and agent handoffs | Current | By trailer |

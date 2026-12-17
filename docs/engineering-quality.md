@@ -8,6 +8,14 @@ Use OpenAI for planning and independent review and OpenCode Free or Go for imple
 
 Follow the [private audit policy](../ai/governance.md) from planning through independent review. Record original prompts safely, reuse the ID across repositories and include it in the private ticket, commit trailers and review. Use the [prompt library](../ai/prompts/README.md) for new tasks.
 
+## Model contingencies
+
+Use [Kimi K3.1 Pro and Gemini 4 Argon](model-contingencies.md) when Astra is unavailable. The owner approves sharing application code with them. Keep customer data and secrets excluded. Preserve truthful model attribution, independent review and release permissions.
+
+## Reviewer authority
+
+Follow the [owner review policy](review-authority.md). Independent approved OpenCode models may review every risk level, including Critical. An explicit owner instruction to merge a particular PR can waive its review. Record the waiver and actual check results. This supersedes earlier provider-only restrictions.
+
 ## From ticket to decision
 
 1. **Plan.** Use the [GitHub ticket template](templates/engineering-ticket.md). Read the entire issue, including later acceptance checks. Pin the requirements, contract and design revisions. Give each criterion a stable label and a named test or repeatable manual check. Separate unresolved decisions from expected behaviour.
