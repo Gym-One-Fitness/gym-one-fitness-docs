@@ -42,3 +42,12 @@ Run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.
 ## Delivery and booking pilot
 
 Start with the [internal milestones](docs/delivery-plan.md#internal-milestones) and [booking pilot](docs/product-brief.md). The [architecture notes](docs/architecture.md) describe how the clients share data. The [phase mapping](docs/delivery-plan.md#delivery-phases) shows when each portal arrives.
+
+See the [publication and protection record](docs/repository-publication.md) for current settings.
+
+## Rights and permissions
+
+All rights reserved. See [LICENSE](LICENSE). Commercial use and general
+reuse require a separate written agreement with the relevant rights
+holder. Third-party components retain their own terms. Public visibility
+also remains subject to GitHub's platform terms.
