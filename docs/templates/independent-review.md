@@ -39,3 +39,8 @@ Choose one verdict and explain the evidence.
 - **Verification outstanding** — Identify missing evidence and who can obtain it.
 
 Record residual risk, next action and the latest revision reviewed. Revisit the decision after further changes.
+
+
+## Owner waiver when applicable
+
+Use the [review authority policy](../review-authority.md). Record the owner instruction and source, PR, target, head SHA, UTC time, audit ID, outstanding findings and actual check results. Mark the outcome Owner review waiver. Do not claim that independent review passed.

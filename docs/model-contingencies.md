@@ -37,9 +37,9 @@ Ask Gemini for a separate assessment when a choice is difficult to reverse, affe
 
 ## Review authority and release gates
 
-Fallback models may inspect any change, run available tests, document findings and produce a review recommendation. High-risk integration must still satisfy the repository's required independent review. A workflow that accepts only an OpenAI reviewer must not be satisfied by changing the reported model name.
+Approved OpenCode models may independently review High and Critical PRs. An explicit owner request to merge an identified PR can waive review. Follow the [owner review policy](review-authority.md) for truthful attribution, final revisions and waiver evidence.
 
-The pending workflow rollout explicitly restricts release promotion to Astra, and its validators may reject fallback reviewer names. This document does not change those executable gates or authorise their bypass. Keep the fallback release review as evidence and leave promotion pending. Record the required policy and validator change as linked work if the owner wants delegated promotion during a longer outage. Production always requires explicit owner approval of the specific release.
+Astra remains the preferred milestone reviewer. Existing release manifests, permissions and protection still apply. Some pending validators accept only OpenAI or Astra and do not yet support an owner waiver. Record those implementation gaps without falsifying review identity or bypassing protection.
 
 ## Return to the primary reviewer
 
