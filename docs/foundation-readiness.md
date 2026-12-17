@@ -6,7 +6,7 @@ Each ticket has acceptance checks. Read the full live issue, including security 
 
 ## Recommended first trial
 
-Use mobile #3 for a small test-only exercise on the existing controls. Start with the current dev revision and inspect existing tests first. Choose an uncovered behaviour such as ignoring a second activation while a request is pending. If already covered, identify another gap before editing. Use fictional fixtures and no external services.
+Use mobile #3 for a small test-only exercise on the existing controls. Start with the current main revision and inspect existing tests first. Choose an uncovered behaviour such as ignoring a second activation while a request is pending. If already covered, identify another gap before editing. Use fictional fixtures and no external services.
 
 - **AC1** — Demonstrate the behaviour with a focused test that fails when the protection is removed in a disposable copy.
 - **AC2** — Run the full mobile checks including the Android preset. Record the result and any device checks outstanding.
