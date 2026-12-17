@@ -10,6 +10,10 @@ Run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.
 
 ## Start here
 
+- [AI change register](ai/README.md) links prompts to commits. See the [audit policy](ai/governance.md) and [reusable prompts](ai/prompts/README.md).
+- [Review authority](docs/review-authority.md) permits independent OpenCode reviews at all risk levels and explicit owner review waivers.
+- [Model contingencies](docs/model-contingencies.md) defines Kimi and Gemini roles, outage handoffs and review authority.
+- [Engineering quality](docs/engineering-quality.md) covers OpenCode safeguards, automated checks, the [ticket template](docs/templates/engineering-ticket.md) and [independent review](docs/templates/independent-review.md).
 - [Product roadmap](docs/roadmap.md) defines six production releases and maps requirements to each one.
 - [Delivery plan](docs/delivery-plan.md) sets out internal milestones, release checks and the ClubManager handover.
 - [Requirements](requirements.md) covers shared features, mobile and web differences, accessibility, privacy and offline use.
@@ -40,3 +44,12 @@ Run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.
 ## Delivery and booking pilot
 
 Start with the [internal milestones](docs/delivery-plan.md#internal-milestones) and [booking pilot](docs/product-brief.md). The [architecture notes](docs/architecture.md) describe how the clients share data. The [phase mapping](docs/delivery-plan.md#delivery-phases) shows when each portal arrives.
+
+See the [publication and protection record](docs/repository-publication.md) for current settings.
+
+## Rights and permissions
+
+All rights reserved. See [LICENSE](LICENSE). Commercial use and general
+reuse require a separate written agreement with the relevant rights
+holder. Third-party components retain their own terms. Public visibility
+also remains subject to GitHub's platform terms.

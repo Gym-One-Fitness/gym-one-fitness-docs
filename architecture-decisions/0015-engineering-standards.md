@@ -20,6 +20,8 @@ End-to-end tests alone exercise real journeys but make transaction races and par
 
 Configure branch protection and required checks during implementation. Verify that a forbidden dependency, incompatible contract and failed migration each block release.
 
+See the [engineering quality guide](../docs/engineering-quality.md) for the agreed implementation and review process, current coverage and outstanding controls.
+
 ## Review triggers
 
 Review the test mix and deployment controls when incidents escape checks or feedback time impedes delivery.
