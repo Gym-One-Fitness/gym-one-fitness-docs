@@ -1,0 +1,36 @@
+# Git workflow
+
+**Adopted 17 December 2026** · [Engineering quality](engineering-quality.md) · [Review authority](review-authority.md) · [Model contingencies](model-contingencies.md) · [Repository publication](repository-publication.md)
+
+The docs repository has one long-lived branch, `main`. Changes are made on issue branches created from `main` and merged back into `main` through a pull request.
+
+## Branches
+
+- Create one branch per issue from the current `main`: `type/issue-description`, for example `docs/52-single-main-workflow`.
+- Allowed types are feature, fix, refactor, docs, testing, chore and authorised hotfix. The issue number is required.
+- Do not push directly to `main`. Protection on `main` requires a pull request and the `verify` check, and blocks force pushes and deletion.
+- Use a separate worktree for concurrent work.
+
+## Commits
+
+- Every new commit carries an `AI-Audit: AI-YYYY-NNNN` trailer that matches the issue's audit ID.
+- AI-assisted commits also carry an `AI-Agent` trailer.
+- Keep the trailers in the final block of the commit message.
+
+## Pull requests
+
+1. Open a draft pull request into `main` from the issue branch, using the repository template. Fill in the issue, audit ID, risk and review fields.
+2. Wait for the `verify` check on the exact head. Fix failures on the same branch.
+3. Obtain independent review from an approved reviewer, as set out in [review authority](review-authority.md). Keep the pull request in draft until the review is recorded.
+4. Mark the pull request ready and merge it. Use a squash merge for a single feature. Use a merge commit when the change brings several commits together and their history should remain visible.
+5. Delete the merged issue branch through GitHub.
+6. Record the integration commit on the issue and keep the issue open until validation is complete.
+
+## Owner waivers
+
+The owner may waive an independent review by explicitly asking for a named pull request to be merged. The waiver applies to the head that was checked at merge time. Record the instruction, head, target, time, audit ID and outstanding findings on the issue. A waiver does not waive failed checks or protection. See [review authority](review-authority.md).
+
+## Not covered here
+
+- The staging environment and any deployment promotion are separate approvals. See [security operations](security-operations.md) and [staging](staging.md).
+- The API, mobile and web repositories keep their own branch rules until the owner decides otherwise.
