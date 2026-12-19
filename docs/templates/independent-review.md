@@ -1,8 +1,10 @@
 # Independent engineering review
 
+Use this template when independent review is required. Documentation-only changes do not require it; record `Review: Not required (documentation-only)` on the pull request under [review authority](../review-authority.md).
+
 - Private AI audit ID, review handoff and any corrective revision IDs
 - Original ticket, milestone and applicable requirements
-- Reviewer, actual model and review date
+- Reviewer, actual provider and model, owner nomination where applicable, and review date
 - Contingency reason and handoff when applicable, following [the model procedure](../model-contingencies.md)
 - Repository, base commit and delivered commit
 - Approved contract and design references

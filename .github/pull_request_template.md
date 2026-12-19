@@ -2,7 +2,7 @@
 Issue: #NUMBER
 Audit: AI-YYYY-NNNN
 Risk: low | medium | high | critical
-Review: pending
+Review: pending | Not required (documentation-only) | Owner review waiver
 
 ## Scope
 Describe the outcome, exclusions, requirement IDs and affected documents or contracts. Name the base branch.
@@ -17,4 +17,4 @@ Commands and results, for example `npm test`, plus link, requirement ID and cont
 Describe the effect on people, workflow, policy and tooling. Explain how to revert.
 
 ## Independent review
-Keep this PR in draft until the documentation evidence is ready. Replace pending with a link to the independent review comment on this PR. Identify the reviewer, exact head SHA, checks and verdict.
+For a documentation-only change, replace pending with `Not required (documentation-only)` and record the passing documentation checks. For any other change, keep this PR in draft until the documentation evidence is ready. Replace pending with a link to the independent review comment on this PR. Identify the reviewer's actual provider and model, exact head SHA, checks and verdict.
