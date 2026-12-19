@@ -4,7 +4,7 @@
 
 ## When to record a task
 
-Record AI-assisted changes to requirements, decisions, designs, documentation, code, tests, schemas, configuration, infrastructure, tickets and release controls. Record consequential reviews, including a review with no code changes, against the task or a linked review. Skip routine status requests, read-only exploration and retries that add no material instruction.
+Record AI-assisted changes to requirements, decisions, designs, documentation, code, tests, schemas, configuration, infrastructure, tickets and release controls. Record consequential reviews, including a review with no code changes, against the task or a linked review. Documentation-only changes do not require independent review; record the exemption on the pull request. Skip routine status requests, read-only exploration and retries that add no material instruction.
 
 Keep one record per coherent task across repositories. Start a new one if the objective changes. Assign the next unused four-digit sequence for the UTC year in the register, for example `AI-2026-0037`. Check the latest docs development branch and active local changes before allocating. Reserve the row and file before implementation. Resolve collisions before publishing. Never repurpose an existing ID.
 
@@ -20,7 +20,7 @@ AI-Audit: AI-2026-0036
 AI-Agent: Codex
 ```
 
-5. Record the delivered revisions, changed artefacts, verification outcomes, exceptions and independent review verdict. If the docs commit contains its own record, resolve it by trailer. One later evidence-only commit can add hashes under the same ID. No recursive audit records or history rewrites. Correct an attribution with a dated amendment and source.
+5. Record the delivered revisions, changed artefacts, verification outcomes, exceptions and independent review verdict where review was required. If the docs commit contains its own record, resolve it by trailer. One later evidence-only commit can add hashes under the same ID. No recursive audit records or history rewrites. Correct an attribution with a dated amendment and source.
 6. Run `npm test` in docs. From the complete workspace run `node scripts/audit-history.mjs` in docs after committing. It compares local Git history to linked hashes and trailers. Fetch branches first for a remote comparison. Investigate unmatched changes before claiming coverage. A missing trailer does not establish AI authorship. Record a confirmed manual change as such without inventing a prompt.
 
 ## Publication update

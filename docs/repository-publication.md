@@ -10,7 +10,7 @@ This supersedes earlier instructions describing the docs register as private. Ex
 
 The main branch in each project requires pull requests and resolved review conversations. Force pushes and deletion are disabled and protection applies to administrators. Status checks require up-to-date branches. Docs and mobile require the existing verify job. API requires verify and compose. Web has no application suite yet.
 
-Native approving review count is zero because a fresh AI session using the same GitHub identity cannot approve its own PR. Independent reviewer evidence remains required by the engineering process. The engineering-evidence workflow is pending in the workflow rollout PRs. Add its check as a required status after that workflow is integrated and stable. The current controls cannot authenticate an AI model's identity.
+Native approving review count is zero because a fresh AI session using the same GitHub identity cannot approve its own PR. Independent reviewer evidence remains required for changes that need review; documentation-only changes are exempt under the [review authority](review-authority.md). The engineering-evidence workflow is pending in the workflow rollout PRs. Add its check as a required status after that workflow is integrated and stable. The current controls cannot authenticate an AI model's identity.
 
 ## Licence notice
 

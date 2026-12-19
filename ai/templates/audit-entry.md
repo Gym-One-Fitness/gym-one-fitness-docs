@@ -20,5 +20,5 @@ Describe what changed and why. Link each commit using its full GitHub commit URL
 
 - Criterion, actual command or manual check, outcome and evidence
 - Blockers, residual risk and next action
-- Independent reviewer, reviewed revision, verdict and corrective work
+- Independent reviewer, reviewed revision, verdict and corrective work, where review was required
 - Optional measured usage or cost, including source

@@ -2,16 +2,16 @@
 
 **Adopted 16 December 2026** · [Engineering workflow](engineering-quality.md) · [Audit policy](../ai/governance.md) · [Handoff prompt](../ai/prompts/contingency.md) · [Tracking issue](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/50)
 
-Keep planning and engineering review moving when GPT-6.3 Astra is unavailable because of limits, outages or account access. The project owner approves sharing application code with Kimi K3.1 Pro and Gemini 4 Argon. Neither model receives sensitive customer data.
+Keep planning and engineering review moving when GPT-6.3 Astra is unavailable because of limits, outages or account access. The project owner approves sharing application code with Kimi K3.1 Pro and Gemini 4 Argon. The owner may also nominate a reviewer model for a specific pull request or issue under [review authority](review-authority.md); that nomination approves sharing the relevant application code and non-sensitive context for the review. None of these models receives sensitive customer data.
 
 ## Model roles
 
 | Role | Normal choice | Contingency |
 | --- | --- | --- |
 | Architecture, planning and trade-offs | GPT-6.3 Astra | Kimi K3.1 Pro in a fresh planning session |
-| Independent feature review | The model required by the engineering workflow | Kimi K3.1 Pro in a fresh reviewer session |
+| Independent feature review | Astra, Kimi K3.1 Pro, an approved OpenCode model or a model the owner nominates | Kimi K3.1 Pro in a fresh reviewer session |
 | Challenge a difficult design or consequential finding | Independent stronger review | Gemini 4 Argon reviews the same evidence separately |
-| Milestone review | GPT-6.3 Astra | Kimi may prepare the full review and Gemini may challenge it. Promotion remains subject to the existing release rules. |
+| Milestone review | GPT-6.3 Astra | Kimi may prepare the full review and Gemini may challenge it, or the owner may nominate another eligible reviewer. Promotion remains subject to the existing release rules. |
 | Implementation | Assigned OpenCode model | Keep the assigned engineer separate from the reviewer |
 
 These are approved alternatives for continuity. They have not been validated as equivalent to Astra on this project. Choose the exact named model from the current OpenCode Go catalogue. Record the actual provider and model identifier. Check available reasoning settings and use an appropriate thorough setting for complex review. Do not invent unsupported parameters, substitute a similarly named model or assume a successful response means all tools worked.
@@ -37,9 +37,9 @@ Ask Gemini for a separate assessment when a choice is difficult to reverse, affe
 
 ## Review authority and release gates
 
-Approved OpenCode models may independently review High and Critical PRs. An explicit owner request to merge an identified PR can waive review. Follow the [owner review policy](review-authority.md) for truthful attribution, final revisions and waiver evidence.
+GPT-6.3 Astra, Kimi K3.1 Pro, approved OpenCode models and models the owner nominates for a specific pull request or issue may independently review at every risk level, including High and Critical. Documentation-only changes do not require independent review. An explicit owner request to merge an identified PR can waive review. Follow the [owner review policy](review-authority.md) for truthful attribution, final revisions and waiver evidence.
 
-Astra remains the preferred milestone reviewer. Existing release manifests, permissions and protection still apply. Some pending validators accept only OpenAI or Astra and do not yet support an owner waiver. Record those implementation gaps without falsifying review identity or bypassing protection.
+Astra remains the preferred milestone reviewer. Existing release manifests, permissions and protection still apply. Some pending validators accept only a fixed reviewer list and do not yet support owner nominations, the documentation-only exemption or an owner waiver. Record those implementation gaps without falsifying review identity or bypassing protection.
 
 ## Return to the primary reviewer
 

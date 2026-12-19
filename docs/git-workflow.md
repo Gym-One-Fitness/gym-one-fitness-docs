@@ -21,10 +21,16 @@ The docs repository has one long-lived branch, `main`. Changes are made on issue
 
 1. Open a draft pull request into `main` from the issue branch, using the repository template. Fill in the issue, audit ID, risk and review fields.
 2. Wait for the `verify` check on the exact head. Fix failures on the same branch.
-3. Obtain independent review from an approved reviewer, as set out in [review authority](review-authority.md). Keep the pull request in draft until the review is recorded.
+3. Obtain independent review where required, as set out in [review authority](review-authority.md). Documentation-only changes do not require it. Keep the pull request in draft until the review or the documentation-only exemption is recorded.
 4. Mark the pull request ready and merge it. Use a squash merge for a single feature. Use a merge commit when the change brings several commits together and their history should remain visible.
 5. Delete the merged issue branch through GitHub.
 6. Record the integration commit on the issue and keep the issue open until validation is complete.
+
+## Documentation-only changes
+
+A pull request that only edits documentation does not require independent review. Record `Review: Not required (documentation-only)` in the pull request and rely on the author's self-check and the `verify` check.
+
+A change is documentation-only when it only edits prose, links, diagrams, templates, examples or other non-executable documentation. If it changes code, tests, executable scripts, CI workflows, schemas, contracts, configuration, permissions, security controls, release rules or other behaviour, it is not documentation-only and needs independent review.
 
 ## Owner waivers
 
