@@ -56,3 +56,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0038](audit/2026/12/AI-2026-0038.md) | 2026-12-15 | Public visibility, branch protection and project rights | Current | By trailer |
 | [AI-2026-0039](audit/2026/12/AI-2026-0039.md) | 2026-12-16 | Model contingencies and agent handoffs | Current | By trailer |
 | [AI-2026-0041](audit/2026/12/AI-2026-0041.md) | 2026-12-19 | Reviewer eligibility and documentation-only review exemption | Original | By trailer |
+| [AI-2026-0042](audit/2026/12/AI-2026-0042.md) | 2026-12-20 | Decoupled repository releases and production manifests | Original | By trailer |

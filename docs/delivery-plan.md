@@ -1,6 +1,6 @@
 # Delivery plan
 
-The [product roadmap](roadmap.md) sets the scope of six cumulative production releases. Start with the internal v0.x milestones. Dates, pilot participants and acceptance thresholds remain open. Use the checks below to decide when to advance.
+The [product roadmap](roadmap.md) sets the scope of six cumulative production releases. Start with the internal v0.x milestones. Dates, pilot participants and acceptance thresholds remain open. Use the checks below to decide when to advance. Milestones coordinate product scope and cross-repository evidence; API, mobile and web release independently on their own schedules under [release manifests](release-manifests.md).
 
 ## Delivery phases
 
@@ -45,7 +45,7 @@ Use the [threat model](threat-model.md) as the acceptance checklist. These check
 
 ## Production release checks
 
-Before each release, exercise the [common requirements](roadmap.md#every-production-release) on affected platforms. Check accessible journeys, permission failures, compatibility with supported installed apps, performance, recovery and rollback in staging. Review privacy and terms against actual processing. Record outstanding issues, the release decision and who can pause rollout.
+Before each release, exercise the [common requirements](roadmap.md#every-production-release) on affected platforms. Check accessible journeys, permission failures, compatibility with supported installed apps, performance, recovery and rollback in staging. Review privacy and terms against actual processing. Record outstanding issues, the release decision and who can pause rollout. Record each deploying repository's production manifest and approval under [release manifests](release-manifests.md).
 
 | Version | Evidence for release |
 | --- | --- |
