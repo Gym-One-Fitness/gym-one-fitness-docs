@@ -37,7 +37,7 @@ A general statement that waivers are permitted is not a request to merge every p
 
 A review waiver does not by itself waive failed CI, unresolved conversations, incompatible release candidates, branch protection, merge conflicts or permission restrictions. If one blocks the merge, report the actual blocker and seek a specific decision only where required. Do not force-push, disable protection or mislabel evidence to complete the request.
 
-The owner's explicit request to merge a specific test-to-main PR also supplies the required production approval for that PR. Ordinary feature merge requests do not authorise a release. Milestone manifests and cross-repository consistency checks remain applicable. Astra remains the preferred milestone reviewer, while other eligible reviewers can contribute reviews at any risk level.
+The owner's explicit request to merge a specific test-to-main PR also supplies the required production approval for that PR. Ordinary feature merge requests do not authorise a release. Repository-local production manifests and compatibility checks remain applicable under the [release manifest policy](release-manifests.md); product milestones are planning scope, not shared release manifests. Astra remains the preferred milestone reviewer, while other eligible reviewers can contribute reviews at any risk level.
 
 ## Implementation status
 
