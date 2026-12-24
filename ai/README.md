@@ -62,3 +62,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0044](audit/2026/12/AI-2026-0044.md) | 2026-12-24 | Public audit guidance and profile delivery trail | Summary | By trailer |
 | [AI-2026-0045](audit/2026/12/AI-2026-0045.md) | 2026-12-24 | API Problem Details, correlation and redacted logs | Original | By trailer |
 | [AI-2026-0046](audit/2026/12/AI-2026-0046.md) | 2026-12-24 | Scaffold Next.js web shell and portal layouts | Original | By trailer |
+| [AI-2026-0048](audit/2026/12/AI-2026-0048.md) | 2026-12-24 | Draft and current review evidence in the PR checks | Original | By trailer |
