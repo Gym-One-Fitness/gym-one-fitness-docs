@@ -33,6 +33,12 @@ While the ticket is in `In Analysis`, the requirement agent reads the full issue
 
 The later statuses track implementation, review, integration and testing evidence after the ticket reaches `Ready`.
 
+### Keeping the GitHub issue current
+
+When you update a ticket, update its GitHub issue in the same task. Edit the issue body when the scope, requirements, acceptance checks, dependencies or decisions change. Preserve existing criterion IDs and append new checks without renumbering. Use an issue comment for progress, blockers and verification evidence, with links to relevant revisions or pull requests. Update the milestone project card when the status changes.
+
+Before handing off, re-read the live issue and confirm it reflects the change. If you cannot update it, identify the issue, the missing update and the blocker in the handoff.
+
 ### Example of evidence to request
 
 For REQ-010, start with one place, two eligible fictional customers and no existing bookings. Submit concurrent requests against the test database. Expect one confirmation and one refusal. Replay the winning operation and inspect the roster and any credit movements. A check that counts only successful HTTP responses could miss a second debit. Record the actual results separately.
