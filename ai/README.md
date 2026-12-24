@@ -63,3 +63,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0045](audit/2026/12/AI-2026-0045.md) | 2026-12-24 | API Problem Details, correlation and redacted logs | Original | By trailer |
 | [AI-2026-0046](audit/2026/12/AI-2026-0046.md) | 2026-12-24 | Scaffold Next.js web shell and portal layouts | Original | By trailer |
 | [AI-2026-0047](audit/2026/12/AI-2026-0047.md) | 2026-12-24 | First Users persistence migration and repeatable seed | Original | By trailer |
+| [AI-2026-0049](audit/2026/12/AI-2026-0049.md) | 2026-12-24 | Responsive and keyboard-accessible web portal components | Original | By trailer |
