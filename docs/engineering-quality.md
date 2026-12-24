@@ -6,7 +6,7 @@ Use GPT-6.3 Astra for planning and independent review where available, and OpenC
 
 ## Prompt traceability
 
-Follow the [private audit policy](../ai/governance.md) from planning through independent review where review is required. Record original prompts safely, reuse the ID across repositories and include it in the private ticket, commit trailers and review. Use the [prompt library](../ai/prompts/README.md) for new tasks.
+Follow the [audit policy](../ai/governance.md) from planning through independent review where review is required. Record only sanitised prompt evidence in the public audit register, reuse the ID across repositories and include it in the public ticket, commit trailers and reviews. Use the [prompt library](../ai/prompts/README.md) for new tasks. Never place credentials, personal or health data or confidential instructions in a ticket, commit or review.
 
 ## Model contingencies
 

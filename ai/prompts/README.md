@@ -1,6 +1,6 @@
 # Reusable engineering prompts
 
-Use these starting points with the [engineering workflow](../../docs/engineering-quality.md). Replace bracketed inputs with approved, sanitised context. Log the actual submitted wording in the private audit entry. These examples are drafts until a reviewed task demonstrates their value. Record a successful audit ID and relevant limitations when promoting a pattern.
+Use these starting points with the [engineering workflow](../../docs/engineering-quality.md). Replace bracketed inputs with approved, sanitised context. Record the sanitised actual wording in the public audit entry. These examples are drafts until a reviewed task demonstrates their value. Record a successful audit ID and relevant limitations when promoting a pattern.
 
 | Stage | Prompt |
 | --- | --- |

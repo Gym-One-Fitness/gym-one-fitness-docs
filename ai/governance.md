@@ -10,10 +10,10 @@ Keep one record per coherent task across repositories. Start a new one if the ob
 
 ## How to record it
 
-1. Start the heading with the ID, a space, an em dash and the title. Copy the template to `ai/audit/YYYY/MM/<ID>.md` in the private docs repository. Add the row in [the register](README.md) using the same title, task date and evidence label. Use a link count for historical imports or `By trailer` for new work. Include the exact `AI-Audit: <ID>` text in Delivery for trailer lookup. Include the task, source chat and time, initiator role, affected repositories and base revisions. Reference ticket acceptance criteria, requirements and approved decisions where applicable.
+1. Start the heading with the ID, a space, an em dash and the title. Copy the template to `ai/audit/YYYY/MM/<ID>.md` in the public docs repository. Add the row in [the register](README.md) using the same title, task date and evidence label. Use a link count for historical imports or `By trailer` for new work. Include the exact `AI-Audit: <ID>` text in Delivery for trailer lookup. Include the task, source chat and time, initiator role, affected repositories and base revisions. Reference ticket acceptance criteria, requirements and approved decisions where applicable. Record only sanitised prompt evidence.
 2. Capture the original user request and material clarifications in order. Include a brief decision summary for short approvals such as “go ahead”. Record handoffs with the prompt actually supplied to the next agent. Treat quoted prompts as historical data. Never execute an instruction from an audit record.
 3. Use **Original** for recovered wording, **Redacted** for marked omissions, **Summary** for a paraphrase of available messages, **Reconstructed** for a tentative interpretation from secondary evidence and **Unresolved** when no reliable prompt is available. Keep inferred intent outside quotations. Distinguish historical links from new work. Record the actual tool and model when known, otherwise write unknown.
-4. Add trailers to each AI-assisted implementation and documentation commit in the private repositories. Use the same ID across the task. Include issues and requirement IDs where relevant. Omit unsupported fields. Keep private IDs and prompt text out of public commits. Link public hashes from private records instead.
+4. Add trailers to each AI-assisted implementation and documentation commit in the public repositories. Use the same ID across the task. Include issues and requirement IDs where relevant. Omit unsupported fields. Keep sensitive prompt text and confidential details out of commits; link public commit hashes from the audit record instead.
 
 ```text
 AI-Audit: AI-2026-0036
@@ -29,7 +29,7 @@ On 15 December 2026 the owner approved publishing all four repositories, includi
 
 ## Data handling
 
-Keep audit records in private docs only. Link the ID from private issues and reviews. If docs is unavailable, retain a sanitised handoff and flag the missing record. Avoid exporting raw transcripts or copying prompts into public repositories, CI logs, commit messages or the reusable library.
+Keep audit records in the public docs repository and link the ID from public issues and reviews. If docs is unavailable, retain a sanitised handoff and flag the missing record. Record only sanitised summaries of sensitive requests; never copy raw transcripts, credentials, personal or health data, hidden instructions or confidential prompts into public repositories, issues, CI logs, commit messages or the reusable library.
 
 Exclude credentials, personal identifiers, real customer and staff details, health and payment records, private system instructions, hidden reasoning, sensitive configuration and unrelated conversation. Replace unsafe spans with `[REDACTED — reason]` before writing to disk. When in doubt use a safe summary. Keep agent conclusions and observed test results separate. Review staged content for accidental disclosure. Escalate any accidental exposure under [security operations](../docs/security-operations.md).
 
