@@ -87,6 +87,24 @@ test('publication trail records the profile commit and integrated revisions', ()
     assert.ok(delivery.includes(url), url);
   }
   assert.doesNotMatch(delivery, /linked from the rollout issue/i);
+  const record = read('ai/audit/2026/12/AI-2026-0038.md');
+  assert.match(record, /Publication trail and current-state verification[\s\S]*?The reviewed public PR #2 head `0faa7b9` is preserved[\s\S]*?engineering-evidence workflow exists on API, mobile and web `dev`[\s\S]*?Licence notices are merged on docs `main`, API `dev`, mobile `dev`, web `dev` \(`99bf9ed`\) and organisation profile `main` \(`d442c12`\)[\s\S]*?no production release or promotion was approved/);
+  assert.match(record, /Web rights PR #59[\s\S]*?490885f7ae672058e211cbce31fb0600366d79c1[\s\S]*?Independent OpenAI[\s\S]*?Ready[\s\S]*?pull\/59#issuecomment-7739969869/);
+  assert.match(record, /Organisation profile rights PR #2[\s\S]*?0faa7b930393a58bbb0d04409d43c7867eb4c171[\s\S]*?Independent OpenCode[\s\S]*?Ready[\s\S]*?\.github\/pull\/2#issuecomment-8034761290/);
+  assert.match(record, /Legal wording and rights-holder confirmation remain open review questions/);
+  assert.match(record, /no production release or promotion is approved/i);
+});
+
+test('web workflow verification records review, checks and limits', () => {
+  const record = read('ai/audit/2026/12/AI-2026-0037.md');
+  assert.match(record, /Web update verification · 24 December 2026/);
+  assert.match(record, /e6b7dfbc2f5352f1e657b37679585a670c1428b5/);
+  assert.match(record, /24 of 24 tests/);
+  assert.match(record, /51595908922[\s\S]*?51595906386/);
+  assert.match(record, /pull\/57#issuecomment-8034579399/);
+  assert.match(record, /366d5f553363e4e2c034264114cfedfc1d3dfc79/);
+  assert.match(record, /production manifest gate[\s\S]*?unexercised live[\s\S]*?release-manifests/i);
+  assert.match(record, /No production release or promotion was approved/i);
 });
 
 test('delivery notes distinguish issue numbers from pull request numbers', () => {
