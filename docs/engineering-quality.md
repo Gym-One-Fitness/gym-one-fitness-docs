@@ -14,7 +14,7 @@ Use [Kimi K3.1 Pro and Gemini 4 Argon](model-contingencies.md) when Astra is una
 
 ## Reviewer authority
 
-Follow the [owner review policy](review-authority.md). Independent review may come from GPT-6.3 Astra, Kimi K3.1 Pro, an approved OpenCode model or any model the owner nominates for a specific pull request or issue. Eligible reviewers may review every risk level, including Critical. Documentation-only changes do not require independent review. An explicit owner instruction to merge a particular PR can waive its review. Record the waiver and actual check results. This supersedes earlier provider-only restrictions.
+Follow the [owner review policy](review-authority.md). Independent review may come from GPT-6.3 Astra, Kimi K3.1 Pro, an approved OpenCode model or any model the owner nominates for a specific pull request or issue. Eligible reviewers may review every risk level, including Critical. Documentation-only changes do not require independent review. An explicit owner instruction to merge a particular PR can waive its review. Record the waiver and actual check results. This supersedes earlier provider-only restrictions. Automated checks record a review comment and its metadata; they do not verify reviewer independence. Same-account sessions remain owner-accepted residual risk under [review authority](review-authority.md).
 
 ## From ticket to decision
 
