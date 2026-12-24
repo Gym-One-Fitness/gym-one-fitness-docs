@@ -82,3 +82,19 @@ test('publication trail records the profile commit and integrated revisions', ()
   }
   assert.doesNotMatch(delivery, /linked from the rollout issue/i);
 });
+
+test('delivery notes distinguish issue numbers from pull request numbers', () => {
+  const readDelivery = path => read(path)
+    .split('\n## Delivery\n')[1].split('\n## Verification\n')[0];
+  const docs37 = readDelivery('ai/audit/2026/12/AI-2026-0037.md');
+  assert.ok(docs37.includes('[PR #56](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/pull/56) (issue [#52](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/52))'));
+  assert.ok(docs37.includes('[PR #93](https://github.com/Gym-One-Fitness/gym-one-fitness-api/pull/93)'));
+  assert.ok(docs37.includes('[PR #88](https://github.com/Gym-One-Fitness/gym-one-fitness-api/pull/88) (issue [#87](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/87))'));
+  const docs38 = readDelivery('ai/audit/2026/12/AI-2026-0038.md');
+  assert.ok(docs38.includes('API rights [PR #90](https://github.com/Gym-One-Fitness/gym-one-fitness-api/pull/90) (issue [#89](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/89))'));
+  assert.ok(docs38.includes('mobile rights [PR #57](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/pull/57) (issue [#56](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/56))'));
+  assert.doesNotMatch(docs38, /rights PR #89|rights PR #56/);
+  const docs40 = read('ai/audit/2026/12/AI-2026-0040.md');
+  assert.ok(docs40.includes('[PR #92](https://github.com/Gym-One-Fitness/gym-one-fitness-api/pull/92) (issue [#91](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/91))'));
+  assert.doesNotMatch(docs40, /API PR #91|before PR #91/);
+});
