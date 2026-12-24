@@ -60,3 +60,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0042](audit/2026/12/AI-2026-0042.md) | 2026-12-20 | Decoupled repository releases and production manifests | Original | By trailer |
 | [AI-2026-0043](audit/2026/12/AI-2026-0043.md) | 2026-12-23 | Viewer-independent review poster identity in the PR gate | Original | By trailer |
 | [AI-2026-0044](audit/2026/12/AI-2026-0044.md) | 2026-12-24 | Public audit guidance and profile delivery trail | Summary | By trailer |
+| [AI-2026-0045](audit/2026/12/AI-2026-0045.md) | 2026-12-24 | API Problem Details, correlation and redacted logs | Original | By trailer |
