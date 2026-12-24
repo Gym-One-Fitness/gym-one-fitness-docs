@@ -3,7 +3,7 @@
   "info": {
     "title": "Gym One Fitness API",
     "version": "1.0.0",
-    "description": "Internal foundation contract. Use fictional accounts only."
+    "description": "Approved minimal v0.1 Foundation account contract. Use fictional accounts only. API #8 verifies runtime behaviour; clients pin a recorded docs revision."
   },
   "paths": {
     "/api/v1/account": {
@@ -14,7 +14,7 @@
         "security": [{ "gymAccessToken": [] }],
         "responses": {
           "200": {
-            "description": "The caller can read their own account.",
+            "description": "Returns only the opaque accountId for the authenticated caller, with Cache-Control: no-store.",
             "headers": {
               "Cache-Control": { "$ref": "#/components/headers/NoStore" }
             },
@@ -26,7 +26,7 @@
             }
           },
           "401": {
-            "description": "The access token is missing or invalid.",
+            "description": "Missing, expired or invalid bearer token; RFC 9457 body with Cache-Control: no-store and a Bearer challenge.",
             "headers": {
               "Cache-Control": { "$ref": "#/components/headers/NoStore" },
               "WWW-Authenticate": {
@@ -49,7 +49,7 @@
             }
           },
           "403": {
-            "description": "The authenticated caller cannot read the account.",
+            "description": "Valid token without current account access; RFC 9457 body with Cache-Control: no-store.",
             "headers": {
               "Cache-Control": { "$ref": "#/components/headers/NoStore" }
             },
@@ -82,6 +82,7 @@
     },
     "headers": {
       "NoStore": {
+        "description": "Prevents caching or storing account responses, including errors.",
         "required": true,
         "schema": { "type": "string", "const": "no-store" }
       }
@@ -90,6 +91,7 @@
       "CurrentAccount": {
         "type": "object",
         "additionalProperties": false,
+        "maxProperties": 1,
         "required": ["accountId"],
         "properties": {
           "accountId": {
