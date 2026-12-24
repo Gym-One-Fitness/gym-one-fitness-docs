@@ -8,7 +8,7 @@ title: "[Ticket] v0.1 — "
 
 ## Scope
 
-- Private AI audit ID and related handoff IDs where applicable. Keep prompt text in private docs.
+- AI audit ID and related handoff IDs where applicable, used as public cross-references. Record only sanitised prompt evidence in the [public audit register](../../ai/README.md); keep credentials, personal or health data and confidential instructions out of tickets.
 
 - Parent epic or story, milestone and affected repositories
 - Starting branch and base commit for each repository
