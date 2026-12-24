@@ -4,12 +4,14 @@ Use these starting points with the [engineering workflow](../../docs/engineering
 
 | Stage | Prompt |
 | --- | --- |
-| Planning | [Define acceptance criteria](planning.md) |
+| Planning | [Clarify a ticket and define acceptance criteria](planning.md) |
 | Architecture | [Evaluate a design decision](architecture.md) |
 | Implementation | [Deliver a bounded change](implementation.md) |
 | Testing | [Prove the behaviour](testing.md) |
 | Security | [Review access and data handling](security.md) |
 | Review | [Independently inspect a revision](review.md) |
 | Documentation | [Update the source of truth](documentation.md) |
+
+Use the [planning prompt](planning.md#ticket-clarification) to clarify a backlog ticket. Move its milestone project card to `In Analysis` while requirements, criteria or decisions remain open, and to `Ready` only when the [clarification conditions](../../docs/engineering-quality.md#ticket-clarification-and-board-statuses) are met.
 
 Use the [contingency handoff](contingency.md) when a model is unavailable.
