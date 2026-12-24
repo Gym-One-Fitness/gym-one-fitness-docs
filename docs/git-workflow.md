@@ -16,6 +16,7 @@ The docs repository has one long-lived branch, `main`. Changes are made on issue
 - Every new commit carries an `AI-Audit: AI-YYYY-NNNN` trailer that matches the issue's audit ID.
 - AI-assisted commits also carry an `AI-Agent` trailer.
 - Keep the trailers in the final block of the commit message.
+- Commits delivered by an issue branch must carry the trailers, including merge commits created on that branch. Commits already reachable from the base branch before it was merged into the issue branch are base history and are not revalidated under the new task ID. For API, mobile and web issue branches, the local guard checks commits in `merge-base(origin/dev, HEAD)..HEAD` and the pull request check validates every pull request commit.
 
 ## Pull requests
 
