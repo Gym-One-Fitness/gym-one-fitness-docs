@@ -63,6 +63,7 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0045](audit/2026/12/AI-2026-0045.md) | 2026-12-24 | API Problem Details, correlation and redacted logs | Original | By trailer |
 | [AI-2026-0046](audit/2026/12/AI-2026-0046.md) | 2026-12-24 | Scaffold Next.js web shell and portal layouts | Original | By trailer |
 | [AI-2026-0047](audit/2026/12/AI-2026-0047.md) | 2026-12-24 | First Users persistence migration and repeatable seed | Original | By trailer |
+| [AI-2026-0048](audit/2026/12/AI-2026-0048.md) | 2026-12-24 | Draft and current review evidence in the PR checks | Original | By trailer |
 | [AI-2026-0049](audit/2026/12/AI-2026-0049.md) | 2026-12-24 | Responsive and keyboard-accessible web portal components | Original | By trailer |
 | [AI-2026-0050](audit/2026/12/AI-2026-0050.md) | 2026-12-24 | Clarify API identity requirements and ticket 7 | Summary | By trailer |
 | [AI-2026-0051](audit/2026/12/AI-2026-0051.md) | 2026-12-24 | Align fictional user seed issuer with configured authority | Original | By trailer |

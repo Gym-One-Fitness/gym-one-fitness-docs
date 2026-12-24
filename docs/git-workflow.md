@@ -33,6 +33,10 @@ A pull request that only edits documentation does not require independent review
 
 A change is documentation-only when it only edits prose, links, diagrams, templates, examples or other non-executable documentation. If it changes code, tests, executable scripts, CI workflows, schemas, contracts, configuration, permissions, security controls, release rules or other behaviour, it is not documentation-only and needs independent review.
 
+## Automated engineering evidence
+
+API, mobile and web run an optional `Engineering evidence` workflow on pull requests. Draft pull requests report a separate `Draft metadata (not review evidence)` check; only non-draft runs validate the linked review comment against the current pull request and revision. The workflow rejects stale events and withdrawn or superseded evidence, but editing or deleting a review comment does not rerun it. It runs pull-request code with read-only scopes, no persisted credentials and no secrets, so modifying the checker cannot authorise its own integration. It is metadata feedback, not an approval gate or independent review; verify the current review comment, reviewer independence and branch protection before merging.
+
 ## Owner waivers
 
 The owner may waive an independent review by explicitly asking for a named pull request to be merged. The waiver applies to the head that was checked at merge time. Record the instruction, head, target, time, audit ID and outstanding findings on the issue. A waiver does not waive failed checks or protection. See [review authority](review-authority.md).

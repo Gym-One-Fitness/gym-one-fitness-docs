@@ -33,6 +33,10 @@ Before merging, identify the PR and current head, record the owner's instruction
 
 A general statement that waivers are permitted is not a request to merge every pending PR. Do not transfer a waiver to another PR. If the head changes during execution, stop and explain the drift. A new revision needs renewed confirmation. Keep existing findings and follow-up issues visible after a waiver.
 
+## Recorded review evidence and limitations
+
+Automated metadata checks may verify that a review comment was posted by a trusted maintainer account, names the current revision and carries an eligible reviewer role. They cannot verify the reviewer's actual provider, model or session independence. Reviewer identity and a fresh-session basis remain typed declarations, including when the implementer and reviewer use the same GitHub account. The owner accepted this as residual risk on 17 December 2026 ([docs #44](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/44) AC2); it is a documented limitation, not a passing control. Record the actual provider and model or report the evidence as unavailable; do not present a same-account session as independently verified.
+
 ## Other controls
 
 A review waiver does not by itself waive failed CI, unresolved conversations, incompatible release candidates, branch protection, merge conflicts or permission restrictions. If one blocks the merge, report the actual blocker and seek a specific decision only where required. Do not force-push, disable protection or mislabel evidence to complete the request.
