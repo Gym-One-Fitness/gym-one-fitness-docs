@@ -25,6 +25,14 @@ Follow the [owner review policy](review-authority.md). Independent review may co
 
 Create an issue branch from `main` for each change and open a pull request into `main`. Review the exact head through the pull request. Keep the issue open while required checks or independent review are outstanding. Documentation-only changes do not require independent review. A ready verdict does not authorise a release or deployment.
 
+### Ticket clarification and board statuses
+
+Each milestone project board tracks ticket readiness through the `Status` field. Move a `Backlog` ticket to `In Analysis` when a requirement agent begins clarifying its scope, requirements, contracts, dependencies or acceptance checks. A ticket in `In Analysis` is under clarification and is not ready for implementation: do not claim it, branch from it or implement its intended behaviour.
+
+While the ticket is in `In Analysis`, the requirement agent reads the full issue and approved references, asks the owner or gym about missing business rules instead of inventing them, and records the answers on the issue. Update the issue body using the [ticket template](templates/engineering-ticket.md), preserving existing criterion labels and appending new checks without renumbering. Move the card to `Ready` only when the outcome and exclusions are explicit, every acceptance check names a test or repeatable manual check, and each remaining decision is resolved or recorded with an owner and next step. If clarification is incomplete or blocked, leave the card in `In Analysis` and record the outstanding question and decision owner on the issue.
+
+The later statuses track implementation, review, integration and testing evidence after the ticket reaches `Ready`.
+
 ### Example of evidence to request
 
 For REQ-010, start with one place, two eligible fictional customers and no existing bookings. Submit concurrent requests against the test database. Expect one confirmation and one refusal. Replay the winning operation and inspect the roster and any credit movements. A check that counts only successful HTTP responses could miss a second debit. Record the actual results separately.
