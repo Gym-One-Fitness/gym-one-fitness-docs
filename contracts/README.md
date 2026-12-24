@@ -4,7 +4,13 @@ This directory is the home for the versioned contract used by the web app, mobil
 
 ## Foundation account read
 
-[OpenAPI 1.0.0](v1/openapi.json) is the proposed v0.1 baseline for [docs #4](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/4). Confirm the mapping with [API #5](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/5) and compare the running endpoint in [API #8](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/8) before recording acceptance. No endpoint is deployed by this document.
+[OpenAPI 1.0.0](v1/openapi.json) is the approved minimal v0.1 Foundation contract for [docs #4](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/4). The project owner approved the contract-first split and this response on 24 December 2026. This docs repository is canonical and publishes the pinned revision. [API #8](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/8) owns runtime proof of the endpoint, headers and compatibility with pinned clients; [mobile #5](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/5) and [web #4](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/4) own generated clients and pinning. No endpoint is implemented, deployed or verified at runtime by this document.
+
+### Approval and handoff
+
+- The approved contract is `contracts/v1/openapi.json` at the full 40-character docs commit recorded on docs #4 after integration. Clients pin that commit in `openapi.rev` and extract the snapshot; do not pin a moving branch name.
+- API #8 must emit and conform to this revision, exercise 401 and 403 responses, and record the running endpoint and pinned-client compatibility evidence. Docs #4 does not claim that runtime endpoint evidence.
+- Mobile #5 and Web #4 generate clients from the extracted snapshot, keep access tokens out of web client bundles, and test their generated clients against the pinned contract. They link their own evidence on their tickets and coordinate with API #8 through the recorded revision.
 
 Call `GET /api/v1/account` (`getCurrentAccount`) with a gym API bearer access token. The server validates the token under [AUTH-003](../authentication-and-security.md#architecture), resolves the issuer and subject to one [gym user](../database/schemas/users.md) and checks current permission under AUTH-018. A caller cannot select another account. Membership, staff privileges and profile completion play no part in identifying the caller.
 
