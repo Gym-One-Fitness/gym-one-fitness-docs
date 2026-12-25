@@ -4,6 +4,8 @@
 
 The first web users will be administrators setting up the gym for the mobile launch. Staff will then use the browser for reception and daily operations, and trainers for planning and reviewing client work. The same application will replace the public website and provide customer self-service in later phases.
 
+**Current preview.** The [Next.js shell](https://github.com/Gym-One-Fitness/gym-one-fitness-web/tree/dev) serves a local directory at `/`, links to each portal layout and demonstrates validation and retry on `/account`. Opening a route exercises navigation only. [Web #4](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/4) covers the [server session boundary](architecture-decisions/0016-browser-sessions.md) and authenticated account read. The public site remains unchanged.
+
 ## Addresses and audiences
 
 | Planned address | Purpose | First delivery |

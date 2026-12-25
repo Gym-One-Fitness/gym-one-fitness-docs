@@ -5,9 +5,14 @@ Last updated: 25 December 2026
 
 ## Current direction
 
-The API will use **ASP.NET Core with C# and Duende IdentityServer**, as requested by the user. Community Edition is the intended licence, subject to eligibility confirmation and approval for the actual deployment. Compatible versions remain to be selected.
+The [Foundation builds](docs/foundation-readiness.md) use the following stack. Consult the linked manifests and lockfiles at the revision you are working on for exact versions.
 
-The iOS and Android app will use **React Native, Expo, TypeScript and Expo Router**. Mobile and web will use **OpenID Connect (OIDC)** through Duende IdentityServer so both clients can offer external sign-in through one integration.
+| Area | In the development branches | Remaining integration |
+| --- | --- | --- |
+| API and identity | [.NET 10](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/global.json), ASP.NET Core, [Duende IdentityServer 8, EF Core and Npgsql](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/Directory.Packages.props). The authority supports a fictional customer. The API validates access tokens and resolves the business account. | Verify deployed clients, key management and recovery. External providers and wider permissions follow separately. |
+| Mobile | [Expo 58, React Native and TypeScript](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/blob/dev/package.json), Expo Router, NativeWind, SecureStore and an encrypted SQLite example. | Connect system-browser sign-in and the generated account client. Offline workout reconciliation is later work. |
+| Web | [Next.js 16, React and TypeScript](https://github.com/Gym-One-Fitness/gym-one-fitness-web/blob/dev/package.json), four portal layouts, form validation, Vitest and Playwright. | Implement server sessions, protected routes and generated server calls. |
+| Storage and jobs | [PostgreSQL 18.6 in Compose](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/compose.yaml), separate [database histories](database/migrations.md#foundation-baseline) and a worker host with health checks. | Demonstrate durable event delivery, isolated restore and persistent security auditing. |
 
 ## Backend and identity direction
 
@@ -16,12 +21,12 @@ The iOS and Android app will use **React Native, Expo, TypeScript and Expo Route
 | API framework | ASP.NET Core — agreed | Provide the shared API for mobile and web clients, including workouts, memberships, bookings, progress and administration. |
 | Backend language | C# | Implement the ASP.NET Core API and identity integration. |
 | Identity protocol service | Duende IdentityServer — agreed; Community Edition intended | Provide OpenID Connect and OAuth-based sign-in and token issuance for registered clients. |
-| Account management and user store | ASP.NET Core Identity with PostgreSQL | Manage accounts, credentials, recovery and roles in `gym_one_identity`, integrated with IdentityServer. |
+| Account management and user store | ASP.NET Core Identity on PostgreSQL | Manage sign-in accounts and roles in `gym_one_identity`. Keep business records in `gym_one_fitness`. Registration, MFA and recovery need their own flows. |
 | API authorisation | ASP.NET Core policies and resource-level checks — agreed | Enforce customer, personal trainer, staff and administrator permissions, including ownership and trainer-to-customer access rules. |
 
 The [authentication and security requirements](authentication-and-security.md) define sign-in, membership linking, MFA, recovery, token lifetimes, device controls, access rules and acceptance checks.
 
-Mobile uses the system browser and authorisation code flow with PKCE. Both clients use Duende for email and password, Google and Apple sign-in. The API validates JWT access tokens and checks current permissions on each resource. The [Next.js web backend](architecture-decisions/0016-browser-sessions.md) uses a separate confidential client registration and keeps tokens server-side. Apply [scoped permissions](architecture-decisions/0017-permissions.md) in the API.
+The planned clients use OpenID Connect (OIDC) through Duende. Mobile opens the system browser and uses authorisation code with PKCE. The [Next.js web backend](architecture-decisions/0016-browser-sessions.md) uses a separate confidential client registration and keeps tokens server-side. The API validates JWT access tokens and must apply [scoped permissions](architecture-decisions/0017-permissions.md) to each resource. Verify email and password, Google and Apple separately as the sign-in methods become available.
 
 ### Product, licensing and deployment decisions
 
@@ -37,7 +42,7 @@ Development and Test use [Duende's non-production terms](architecture-decisions/
 
 Adopt a [modular monolith](architecture-decisions/0005-modular-api.md) with vertical slices, a shared relational database with module schemas, versioned REST and JSON, OpenAPI and background processing. Use [PostgreSQL, EF Core and Npgsql](architecture-decisions/0012-persistence.md) for business data.
 
-Build for [one gym](architecture-decisions/0010-single-gym.md). Follow the [.NET engineering guide](https://github.com/Gym-One-Fitness/gym-one-fitness-api/tree/main/docs) for module boundaries, direct command and query handlers, Minimal APIs, OpenAPI, caching, testing and release standards. Use a separate .NET Worker Service. Evaluate Hangfire against storage compatibility, licensing and cost before adoption.
+Build for [one gym](architecture-decisions/0010-single-gym.md). Follow the [.NET engineering guide](https://github.com/Gym-One-Fitness/gym-one-fitness-api/tree/dev/docs) for module boundaries, direct command and query handlers, Minimal APIs, OpenAPI, caching, testing and release standards. Use a separate .NET worker. The [first outbox exercise](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/10) uses a local fictional destination. Evaluate Hangfire against storage compatibility, licensing and cost before any later adoption.
 
 [Replace ClubLink and its underlying management system](architecture-decisions/0006-platform-migration.md) through a dedicated migration tool. Retain [GoCardless for recurring payments](architecture-decisions/0007-recurring-payments.md) and [mobile QR presentation to a scanner](architecture-decisions/0008-qr-check-in.md). Verify access and hardware assumptions against the [migration plan](docs/migration.md).
 
@@ -95,4 +100,4 @@ Develop locally. [Foundation Test](docs/staging.md) uses a dedicated Railway Hob
 4. Confirm the staff platform and permitted exports, GoCardless account control and scanner compatibility.
 5. Verify session expiry, revocation, outage handling and browser isolation while the portals coexist with the existing site.
 
-Remaining library choices, deployment providers and exact package versions remain open. Select compatible supported versions when implementation begins.
+Recheck platform support, licence terms and installed-client compatibility when upgrading dependencies.

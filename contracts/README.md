@@ -1,16 +1,15 @@
 # Shared API contracts
 
-This directory is the home for the versioned contract used by the web app, mobile app and [ASP.NET Core API](https://github.com/Gym-One-Fitness/gym-one-fitness-api). Use REST and JSON under `/api/v1` with OpenAPI and generated TypeScript clients. Follow the [HTTP conventions](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/main/docs/http.md) for Problem Details, stable error codes and idempotency keys. Define endpoint names, retry windows and request and response schemas once the booking rules are agreed.
+This directory owns the versioned contract for mobile, web and the [ASP.NET Core API](https://github.com/Gym-One-Fitness/gym-one-fitness-api/tree/dev). The published document covers one account read. The remaining sections describe planned operations. Follow the [HTTP conventions](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/docs/http.md) for Problem Details, stable error codes and idempotency keys.
 
 ## Foundation account read
 
-[OpenAPI 1.0.0](v1/openapi.json) is the approved minimal v0.1 Foundation contract for [docs #4](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/4). The project owner approved the contract-first split and this response on 24 December 2026. This docs repository is canonical and publishes the pinned revision. [API #8](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/8) owns runtime proof of the endpoint, headers and compatibility with pinned clients; [mobile #5](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/5) and [web #4](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/4) own generated clients and pinning. No endpoint is implemented, deployed or verified at runtime by this document.
+[Contract version 1.0.0](v1/openapi.json) uses OpenAPI 3.1.0. The owner approved the minimal response and contract-first approach on 24 December 2026 in [docs #4](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/4). Pin [the approved file](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/blob/3df17fe32503405dbd25476b939d71742e11cf6c/contracts/v1/openapi.json) at `3df17fe32503405dbd25476b939d71742e11cf6c`. A later documentation edit does not change this pin.
 
 ### Approval and handoff
 
-- The approved contract is `contracts/v1/openapi.json` at the full 40-character docs commit recorded on docs #4 after integration. Clients pin that commit in `openapi.rev` and extract the snapshot; do not pin a moving branch name.
-- API #8 must emit and conform to this revision, exercise 401 and 403 responses, and record the running endpoint and pinned-client compatibility evidence. Docs #4 does not claim that runtime endpoint evidence.
-- Mobile #5 and Web #4 generate clients from the extracted snapshot, keep access tokens out of web client bundles, and test their generated clients against the pinned contract. They link their own evidence on their tickets and coordinate with API #8 through the recorded revision.
+- [API #8](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/8) implements the route. [Conformance tests](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/tests/Integration/GymOneFitness.IntegrationTests/AccountContractConformanceTests.cs) compare `/openapi/v1.json` and actual HTTP responses with a pinned fixture using the isolated API host.
+- [Mobile #5](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/5) and [web #4](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/4) own the generated clients, pins and live sign-in checks. Mobile has a local Orval configuration. The current client previews make no authenticated account request.
 
 Call `GET /api/v1/account` (`getCurrentAccount`) with a gym API bearer access token. The server validates the token under [AUTH-003](../authentication-and-security.md#architecture), resolves the issuer and subject to one [gym user](../database/schemas/users.md) and checks current permission under AUTH-018. A caller cannot select another account. Membership, staff privileges and profile completion play no part in identifying the caller.
 
@@ -24,11 +23,11 @@ Return `Cache-Control: no-store` for all three responses. Keep in-memory state s
 
 ### Pin and verify a revision
 
-1. In this repository run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.x line. The tests validate OpenAPI, examples and rejected payloads. Record the reviewed 40-character commit from `git rev-parse HEAD`.
-2. In each client repository save that same commit in `openapi.rev`. With the matching commit available in the adjacent docs checkout, extract the file using the commands below. Commit the revision, contract snapshot, generator configuration, dependency lock and generated output together.
+1. In this repository run `npm ci --ignore-scripts` and `npm test` with Node 22.19 or later in the 22.x line. The tests validate OpenAPI, examples and rejected payloads. Use the full approved revision above for Foundation. For a future contract update, record the new revision only after approval.
+2. As part of client integration, save that revision alone in `openapi.rev`. From the client root, with the matching docs history available beside it, extract the file below. Stop if the extraction fails. Review ignore rules first: the current mobile preview ignores the input and generated code. The planned integration commits the pin, snapshot, generator configuration, dependency lock and output together.
 
 ```sh
-revision=$(cat openapi.rev)
+revision=$(cat openapi.rev) &&
 git -C ../gym-one-fitness-docs show "${revision}:contracts/v1/openapi.json" > openapi.json.tmp &&
   mv openapi.json.tmp openapi.json
 ```

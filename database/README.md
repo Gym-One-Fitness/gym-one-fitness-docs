@@ -1,8 +1,8 @@
 # Gym One Fitness database guide
 
-**Design for review · 13 December 2026.** Start with [identity](schemas/identity.md), [users](schemas/users.md), [memberships](schemas/memberships.md) and [payments](schemas/payments.md). The [relationship diagram](relationships.md) traces an imported member through billing and booking.
+**Foundation and proposed schemas · 25 December 2026.** For the current account read, start with [identity](schemas/identity.md), [users](schemas/users.md) and the [migration baseline](migrations.md#foundation-baseline). For future imports, the [relationship diagram](relationships.md) traces a member through [membership](schemas/memberships.md), [billing](schemas/payments.md) and booking.
 
-[ADR-0012](../architecture-decisions/0012-persistence.md) establishes PostgreSQL, EF Core, Npgsql and module-owned schemas for business data. Table definitions below are proposed design inputs for migrations. The identity layout, hosting provider, recovery targets and provider-specific mappings still need confirmation. No database has been provisioned.
+[ADR-0012](../architecture-decisions/0012-persistence.md) establishes PostgreSQL, EF Core, Npgsql and module-owned schemas for business data. The local stack creates two databases. The current migrations cover the business user mapping, ASP.NET Core Identity and Duende operational data. The catalogue includes future tables. Use the migrations in the API version being checked to establish what can be installed, and the target database histories to establish what was applied.
 
 ## Design and operation
 
@@ -50,5 +50,5 @@ The [identity store](schemas/identity.md) uses framework-managed tables. The fol
 
 1. Link an imported member to one verified account while allowing a non-member to register. Test duplicate claims.
 2. Apply a price change without altering existing terms. Reconcile recurring collections and retry a provider event.
-3. Run the [last-place concurrency proof](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/main/docs/persistence.md#booking-proof-of-concept) using real PostgreSQL. Include a rollback after a credit debit.
+3. Run the [last-place concurrency proof](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/docs/persistence.md#booking-proof-of-concept) using real PostgreSQL. Include a rollback after a credit debit.
 4. Rehearse an interrupted import and a restore with live integrations disabled. Check the [shared requirements](../requirements.md) and [security rules](../authentication-and-security.md) before approving production data.
