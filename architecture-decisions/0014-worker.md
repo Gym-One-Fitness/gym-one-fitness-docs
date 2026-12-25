@@ -18,7 +18,9 @@ A separate broker or distributed cache offers coordination at the cost of more i
 
 ## Consequences
 
-Include worker compute and restart behaviour in the [hosting evaluation](0009-cloud-hosting.md). Hangfire is preferred pending licensing, PostgreSQL compatibility and cost checks. Test a crash after delivery and before acknowledgement.
+**25 December 2026 — Foundation.** [API #10](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/10) uses a .NET background service with PostgreSQL polling, leases and deduplication. Measure its idle cost in [Test](0018-test-environment.md); polling can keep services awake. Test a crash before acknowledgement. The earlier Hangfire preference remains subject to a separate evaluation of licensing, PostgreSQL compatibility, maintenance and cost.
+
+Keep business work in this private worker. Consider scheduled jobs for independent infrastructure exports only if Production needs them. [Test snapshots](0019-test-recovery.md) use Railway's manual control. No cron service, broker or scheduler purchase is required for this proof.
 
 ## Review triggers
 

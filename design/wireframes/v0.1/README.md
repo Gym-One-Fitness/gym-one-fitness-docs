@@ -1,6 +1,6 @@
 # v0.1 · Foundation wireframes
 
-**Design proposal for internal staging** · [Release index](../README.md) · [Foundation epic](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/1) · [Account contract](../../../contracts/README.md#foundation-account-read)
+**Design proposal for internal Test builds** · [Release index](../README.md) · [Foundation epic](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/1) · [Account contract](../../../contracts/README.md#foundation-account-read)
 
 The goal is to verify the same fictional account on iOS, Android and web. Portal shells demonstrate navigation and access checks. The public homepage stays unchanged. Registration, workout tracking and operational dashboards belong to later milestones.
 

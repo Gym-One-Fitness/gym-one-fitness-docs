@@ -2,6 +2,8 @@
 
 **Proposed** · Drafted 13 December 2026 · Decision date pending
 
+**25 December 2026 — Foundation Test.** The owner selected Railway Hobby in Amsterdam for Next.js, API, identity, worker and PostgreSQL. [ADR-0018](0018-test-environment.md) records why this replaces the Vercel split and sets the budget. [ADR-0019](0019-test-recovery.md) governs Test backups. The UK South comparison and prices below remain a separate Production proposal.
+
 ## Context
 
 Gym One needs the [Next.js portals](0002-domains-and-portals.md), [Duende IdentityServer](0004-shared-identity.md) and [modular ASP.NET Core API](0005-modular-api.md) available together for the first operational pilot. The Expo app runs on members’ devices. App builds and store distribution have a separate budget.
