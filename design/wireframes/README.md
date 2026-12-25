@@ -4,7 +4,7 @@ Each folder covers the journeys introduced or changed in that release. Use the [
 
 | Version | New journeys | Mobile | Web |
 | --- | --- | --- | --- |
-| [v0.1 Foundation](v0.1/README.md) | Staging sign-in, account verification, portal navigation and recovery | [Board](v0.1/mobile.excalidraw) · [Preview](v0.1/mobile.png) | [Board](v0.1/web.excalidraw) · [Preview](v0.1/web.png) |
+| [v0.1 Foundation](v0.1/README.md) | Sign-in, account verification, portal navigation and recovery in Test | [Board](v0.1/mobile.excalidraw) · [Preview](v0.1/mobile.png) | [Board](v0.1/web.excalidraw) · [Preview](v0.1/web.png) |
 
 ## Adding a release
 

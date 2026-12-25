@@ -71,3 +71,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0057](audit/2026/12/AI-2026-0057.md) | 2026-12-24 | Duende identity authority and fictional account seed | Original | By trailer |
 | [AI-2026-0058](audit/2026/12/AI-2026-0058.md) | 2026-12-24 | Shared v1 account response and error examples | Original | By trailer |
 | [AI-2026-0060](audit/2026/12/AI-2026-0060.md) | 2026-12-25 | Protected account read and permission enforcement | Original | By trailer |
+| [AI-2026-0062](audit/2026/12/AI-2026-0062.md) | 2026-12-25 | Foundation Test environment and recovery plan | Original | By trailer |

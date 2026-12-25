@@ -41,8 +41,8 @@ Create a manifest only after the candidate has passed validation in `test`.
 
 ### Normal release
 
-1. Promote `dev` to `test` without a manifest. Promotion to staging does not require a `Release` or `Manifest` field; protected workflow checks and review still apply.
-2. Validate the candidate in staging. After validation, add the production manifest to `release-manifests` through a reviewed pull request freezing the candidate SHA.
+1. Promote `dev` to `test` without a manifest. Promotion to Test does not require a `Release` or `Manifest` field; protected workflow checks and review still apply.
+2. Validate the candidate in Test. After validation, add the production manifest to `release-manifests` through a reviewed pull request freezing the candidate SHA.
 3. Promote `test` to `main` with `Release` and pinned `Manifest` fields. Production requires explicit owner approval of the specific `test`-to-`main` pull request; never infer it from a feature review. The trusted gate confirms that the manifest exists at the pinned commit, the release matches, the frozen SHA matches the candidate and `test` base, and any hotfix `base_release` is recorded. Missing, mismatched, replaced or drifting evidence stops promotion.
 4. Record the released commit or tag as the baseline for later hotfixes.
 
@@ -50,7 +50,7 @@ Create a manifest only after the candidate has passed validation in `test`.
 
 1. Start from the last production release commit or tag, not from `dev` when `dev` contains unreleased work.
 2. Make the smallest fix with a regression test and review it at the required risk level.
-3. Validate the hotfix candidate in staging without a manifest.
+3. Validate the hotfix candidate in Test without a manifest.
 4. Create a new production manifest for the new release, for example `v1.0.1`, with the hotfix SHA in `frozen` and the prior production release in `base_release`.
 5. Promote the candidate through the protected production gate with explicit owner approval.
 6. Merge or cherry-pick the fix back into `dev` so the next regular release includes it.

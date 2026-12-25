@@ -12,7 +12,7 @@ Each record explains a significant choice, the alternatives considered and the c
 | [ADR-0006](0006-platform-migration.md) | Accepted | Replace ClubLink and the underlying management system in stages |
 | [ADR-0007](0007-recurring-payments.md) | Accepted | Retain GoCardless for recurring memberships |
 | [ADR-0008](0008-qr-check-in.md) | Accepted | Present a mobile QR membership card to a gym scanner |
-| [ADR-0009](0009-cloud-hosting.md) | Proposed | Compare cloud hosting options and trial a shared Azure App Service plan in UK South |
+| [ADR-0009](0009-cloud-hosting.md) | Proposed | Compare Production hosting options including Azure UK South |
 | [ADR-0010](0010-single-gym.md) | Accepted | Build a bespoke platform for one gym |
 | [ADR-0011](0011-module-design.md) | Accepted | Use one library per module and direct command and query handlers |
 | [ADR-0012](0012-persistence.md) | Accepted | Use PostgreSQL with EF Core and Npgsql for business data |
@@ -21,6 +21,8 @@ Each record explains a significant choice, the alternatives considered and the c
 | [ADR-0015](0015-engineering-standards.md) | Accepted | Automate architecture, compatibility and release checks |
 | [ADR-0016](0016-browser-sessions.md) | Accepted | Keep web tokens in a Next.js Backend for Frontend |
 | [ADR-0017](0017-permissions.md) | Accepted | Combine roles with scoped permissions and current record checks |
+| [ADR-0018](0018-test-environment.md) | Accepted | Run Foundation Test in a dedicated Railway Hobby workspace in Amsterdam |
+| [ADR-0019](0019-test-recovery.md) | Accepted | Request Test backups manually and rehearse recovery on a disposable target |
 
 ## Recording a choice
 
