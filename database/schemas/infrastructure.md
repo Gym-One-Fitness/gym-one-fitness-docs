@@ -2,6 +2,8 @@
 
 Schema `infrastructure` · APP-008 · REQ-079 · [Catalogue](../README.md)
 
+These tables are design proposals. [API #10](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/10) defines the first exercise: commit a fictional change and its outbox event together, deliver to a local sink and verify one durable effect after interrupted acknowledgement. The [Foundation migrations](../migrations.md#foundation-baseline) do not yet create an outbox.
+
 ## Tables
 
 Apply [common columns and types](../conventions.md) to every row below. A trailing `?` marks a nullable field.

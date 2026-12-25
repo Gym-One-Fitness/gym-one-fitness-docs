@@ -8,6 +8,8 @@ Members can use the same account across devices. Routine workouts and bookings s
 
 ## Architecture
 
+The diagram describes the intended sign-in paths. For v0.1, the [implemented account read](docs/architecture.md#foundation-account-request) checks a verified token, a `Customer` role and an active mapping. The client previews are local. External sign-in, browser session handling, account recovery and the full permission lifecycle require separate evidence.
+
 ```mermaid
 flowchart TD
     M[Mobile app] -->|OIDC code flow with PKCE| D[Duende IdentityServer]
@@ -181,7 +183,7 @@ Use fictional accounts and records when verifying these scenarios. Include the [
 - Approve the exact membership proof, exceptional recovery evidence, authorised reviewers and independent administrator recovery contacts.
 - Define how blood work results are supplied, verified, corrected and released while preserving report access restrictions.
 - Approve the staff grant catalogue, review interval, override and refund limits, maximum age of fresh proof, and invitation, reset, claim and QR lifetimes.
-- Verify the separate PostgreSQL identity and [web session stores](architecture-decisions/0016-browser-sessions.md), signing-key management and shared-origin isolation. Confirm Production deployment and Duende licensing separately.
+- Verify the separate PostgreSQL [identity](database/schemas/identity.md) and [web session stores](architecture-decisions/0016-browser-sessions.md), signing-key management and shared-origin isolation. Confirm Production deployment and Duende licensing separately.
 - Confirm operational escalation contacts, retention periods, age and guardian policy, incident response thresholds and report release authority before the affected features go live.
 
 ## Design references

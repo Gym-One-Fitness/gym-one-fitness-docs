@@ -18,7 +18,7 @@ A mediator can standardise dispatch but adds indirection. Use endpoint filters a
 
 ## Consequences
 
-Follow the [module guide](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/main/docs/architecture.md). Verify dependencies with ArchUnitNET and test a representative membership transition through the API.
+Follow the [module guide](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/docs/architecture.md). Verify dependencies with ArchUnitNET and test a representative membership transition through the API.
 
 ## Review triggers
 

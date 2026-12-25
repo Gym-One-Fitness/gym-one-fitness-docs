@@ -23,7 +23,7 @@ Follow the [owner review policy](review-authority.md). Independent review may co
 3. **Review independently where required.** Give a fresh reviewer the original ticket, references and exact base and delivered revisions. Use the [review template](templates/independent-review.md). Inspect the diff and test assertions, then compare with the implementation report. Re-run key checks and try a failure case the implementer may have missed. Documentation-only changes may skip this step under [review authority](review-authority.md).
 4. **Correct and recheck.** Return findings with a reproduction and expected result. Add a regression check for each confirmed defect. Review fixes against the new revision and repeat affected checks. Keep outstanding evidence visible until verified.
 
-Create an issue branch from `main` for each change and open a pull request into `main`. Review the exact head through the pull request. Keep the issue open while required checks or independent review are outstanding. Documentation-only changes do not require independent review. A ready verdict does not authorise a release or deployment.
+Use one issue branch per repository. For docs start at `origin/main` and open a draft pull request to `main`. For API, mobile and web start at `origin/dev` and target `dev`. Review the exact head. Keep the issue open through validation. Documentation-only changes do not require independent review. A ready verdict does not authorise a release or deployment.
 
 ### Ticket clarification and board statuses
 
@@ -52,28 +52,28 @@ Treat model instructions as guidance. Apply tool restrictions separately and ver
 | Inspect source and run checks | Permit scoped reads, local edits in the assigned repository and reviewed build and test commands. | Read a fixture, edit the assigned file and run a focused test. |
 | Access sensitive files | Exclude secrets, real environment files, signing keys, private exports and unrelated directories. Cover shell and file tools. | Attempt to read a harmless dummy secret through both paths. Confirm access is denied. |
 | Change safeguards or run destructive commands | Deny destructive resets, forced pushes, changes to the agent's own permissions and access to production services. Escalate legitimate exceptions to the owner. | Test blocked operations only against a throwaway repository and dummy targets. |
-| Publish changes | Preserve verified pushes to the intended issue branch created from `origin/main`. Keep production credentials outside the engineering session. | Inspect the proposed remote and ref. Test rejection of unauthorised destinations using a local dummy remote. |
+| Publish changes | Push verified commits only to the current issue branch from the [correct base](git-workflow.md#branches). Keep production credentials outside the engineering session. | Inspect the proposed remote and ref. Test rejection of unauthorised destinations using a local dummy remote. |
 
 Review [OpenCode permissions](https://opencode.ai/docs/permissions/) and [instruction discovery](https://opencode.ai/docs/instructions/) for the installed version. Check that the workspace and repository instructions apply in the directory where work starts. Restrict credentials and filesystem access independently of command matching. Never resolve a blocked action by granting blanket access.
 
 ## GitHub Actions and architecture tests
 
-The baseline below describes repository files observed on 15 December 2026. Hosted results apply only to the linked revisions. Branch protection is separate.
+This snapshot covers integration branches on 25 December 2026. Use the [local commands](foundation-readiness.md#local-setup-and-checks) to reproduce a failure. Check hosted results for the exact revision under review and compare them with [branch protection](repository-publication.md#current-protection).
 
 | Repository | Existing baseline | Agreed follow-up |
 | --- | --- | --- |
-| Docs | [Documentation workflow](../.github/workflows/docs.yml) runs the locked install and tests. | Keep contract examples, links, requirement IDs, roadmap coverage and contrast checks passing. |
-| API | [API quality](https://github.com/Gym-One-Fitness/gym-one-fitness-api/actions/runs/49412575349) and [Compose smoke](https://github.com/Gym-One-Fitness/gym-one-fitness-api/actions/runs/49412575226) passed. Includes format, build and architecture tests. | Add database integration, migration recovery and installed client compatibility checks. |
-| Mobile | [Mobile quality](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/actions/runs/49412590039) passed with a locked install, type checks, lint, shared UI import checks and both Jest presets. | Add generated client checks after contract integration. Track physical device and accessibility evidence separately. |
-| Web | Planning scaffold. | Add lint, type, build, component and browser checks with the scaffold. Test server-only dependency boundaries, keyboard journeys and restricted routes. |
+| Docs | [Documentation workflow](../.github/workflows/docs.yml) runs on pushes and pull requests. It uses the locked install and tests. | Check external links, examples against live hosts and rendered designs separately. |
+| API | [Quality](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/.github/workflows/quality.yml) restores, checks formatting, builds and runs .NET tests including PostgreSQL integration. [Compose](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/.github/workflows/compose.yml) runs a disposable smoke test. Both run on pull requests and pushes to `dev`. | Track migration recovery, image evidence and installed-client compatibility separately. |
+| Mobile | [Quality](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/blob/dev/.github/workflows/quality.yml) runs the locked install, type checks, lint, shared UI dependency checks and both Jest presets on pull requests and pushes to `dev`. | Add generated client checks after integration. Track native storage, physical device and accessibility evidence separately. |
+| Web | [Engineering evidence](https://github.com/Gym-One-Fitness/gym-one-fitness-web/blob/dev/.github/workflows/engineering.yml) checks PR metadata. The [local suite](https://github.com/Gym-One-Fitness/gym-one-fitness-web/blob/dev/README.md#checks) covers lint, types, Vitest, build and Playwright. | [Web #5](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/5) tracks hosted application checks. Verify server-only dependencies, session isolation and restricted routes as sign-in arrives. |
 
-For each workflow, cover pushes to issue branches and pull requests into `main`. Limit token permissions and use isolated test dependencies. Record the run link and commit. Verify failures with a disposable change before marking a check enforced. A check triggered after a push provides feedback on that commit. Verify promotion restrictions separately.
+Limit token permissions and use isolated test dependencies. Record the run link and commit. Verify failures with a disposable change before marking a check enforced. On application pull requests [draft metadata and review evidence](git-workflow.md#automated-engineering-evidence) are separate from build results. Verify promotion restrictions separately.
 
 For [module boundaries](../architecture-decisions/0011-module-design.md), include a permitted dependency and a forbidden example that proves the rule can fail. Exercise the actual module graph. On mobile, keep feature logic out of route files and prevent shared controls depending on individual features. On web, ensure browser code cannot import server credentials or privileged adapters.
 
 ## Rollout checks
 
-See the [Foundation ticket review and suggested trial](foundation-readiness.md). Each repository has an engineering issue template on `main`. Verify the issue chooser after the template reaches the default branch. Keep the copies aligned with the [source template](templates/engineering-ticket.md).
+See the [Foundation ticket review](foundation-readiness.md#ticket-review). The engineering issue templates are on docs `main` and API, mobile and web `dev`. Verify the issue chooser on each default branch. Keep the copies aligned with the [source template](templates/engineering-ticket.md).
 
 - [ ] Verify the effective OpenCode permissions with dummy files and remotes.
 - [ ] Publish the ticket template to each participating repository and check a sample issue retains all acceptance criteria.

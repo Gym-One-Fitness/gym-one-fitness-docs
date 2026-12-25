@@ -2,7 +2,7 @@
 
 **Design proposal for internal Test builds** · [Release index](../README.md) · [Foundation epic](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/1) · [Account contract](../../../contracts/README.md#foundation-account-read)
 
-The goal is to verify the same fictional account on iOS, Android and web. Portal shells demonstrate navigation and access checks. The public homepage stays unchanged. Registration, workout tracking and operational dashboards belong to later milestones.
+The goal is to verify the same fictional account on iOS, Android and web. These panels describe the intended journey in Test. The [local previews](../../../docs/foundation-readiness.md) currently demonstrate navigation, validation and recovery. Hosted sign-in and portal access checks need the connected clients. The public homepage stays unchanged. Registration, workout tracking and operational dashboards belong to later milestones.
 
 Download [mobile.excalidraw](mobile.excalidraw) or [web.excalidraw](web.excalidraw) and open it in [Excalidraw](https://excalidraw.com/). Each numbered group contains editable text and shapes. The previews below are static.
 

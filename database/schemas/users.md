@@ -2,6 +2,8 @@
 
 Schema `users` · REQ-007 · REQ-008 · AUTH-006 · DAT-003 · [Catalogue](../README.md)
 
+**Foundation scope.** Only `users.users` from the table below appears in the [first business migration](../migrations.md#foundation-baseline). The API returns its UUID `id` as `accountId` after a successful [account read](../../contracts/README.md#foundation-account-read). The issuer and subject must both be non-blank and unique as a pair. Status is `active` or `suspended`; a suspended mapping cannot satisfy the read. The remaining tables and relationships are proposals.
+
 ## Tables
 
 Apply [common columns and types](../conventions.md) to every row below. A trailing `?` marks a nullable field.

@@ -18,7 +18,7 @@ Separate databases improve isolation but require coordination and recovery acros
 
 ## Consequences
 
-Run the [concurrency and rollback proof](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/main/docs/persistence.md#booking-proof-of-concept) before wider adoption. Keep remote calls outside the transaction. The identity store and [cloud trial](0009-cloud-hosting.md) remain separate decisions.
+Run the [concurrency and rollback proof](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/docs/persistence.md#booking-proof-of-concept) before wider adoption. Keep remote calls outside the transaction. See the separate [identity store layout](../database/schemas/identity.md) and [cloud trial proposal](0009-cloud-hosting.md).
 
 ## Review triggers
 
