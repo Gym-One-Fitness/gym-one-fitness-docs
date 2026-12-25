@@ -8,7 +8,7 @@ The first web users will be administrators setting up the gym for the mobile lau
 
 | Planned address | Purpose | First delivery |
 | --- | --- | --- |
-| `gymonefitness.co.uk/` | Public website, open to everyone | Phase 4 replacement |
+| `gymonefitness.co.uk/` | Public website, open to everyone | Phase 2 prototype; phase 4 replacement |
 | `gymonefitness.co.uk/account` | Customer portal, including verified non-members | Phase 5 |
 | `gymonefitness.co.uk/trainer` | Personal trainer portal | Phase 3 |
 | `gymonefitness.co.uk/staff` | Staff portal and reception mode | Phase 3 |
@@ -16,7 +16,7 @@ The first web users will be administrators setting up the gym for the mobile lau
 | `auth.gymonefitness.co.uk` | Duende IdentityServer for web and mobile sign-in | Phase 1 |
 | `api.gymonefitness.co.uk` | Shared ASP.NET Core API | Phase 1 |
 
-These are target addresses. The [domain decision](architecture-decisions/0002-domains-and-portals.md) covers the transition while the current site still serves the root domain.
+These are target addresses. The [domain decision](architecture-decisions/0002-domains-and-portals.md) covers the transition while the current site still serves the root domain. A v1.0 landing-page prototype may use `/` in a preview or staging environment for client review; it does not change the production root domain or replace the full public website before phase 4.
 
 Use the [Next.js web backend](architecture-decisions/0016-browser-sessions.md) for every portal. Before opening privileged routes, verify isolation from the existing public site.
 

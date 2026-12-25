@@ -9,7 +9,7 @@ The six phases in [ADR-0003](../architecture-decisions/0003-operational-rollout.
 | Phase | First delivery | Scope and example check |
 | --- | --- | --- |
 | 1 | v0.x | Build the API, identity and database. Prove permissions with fictional accounts across mobile and web. |
-| 2 | v1.0 | Launch mobile with essential administration. An administrator activates a trainer, publishes a session and sees the mobile booking on the roster. |
+| 2 | v1.0 | Launch mobile with essential administration and present a public landing-page prototype for client review. An administrator activates a trainer, publishes a session and sees the mobile booking on the roster. The full public-site replacement and production cutover remain in phase 4. |
 | 3 | v2.0 | Open staff and trainer portals. Reception records visits and trainers manage assigned customers and schedules. Programme assignment follows in v4.0. |
 | 4 | v3.0 | Replace the public website. Check content, joining, redirects, sign-in and existing portal and app links. |
 | 5 | v4.0, expanded in v5.0 | Deliver customer self-service, then community and shop features. Verify shared records, privacy and audience controls. |
