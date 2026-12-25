@@ -1,7 +1,7 @@
 # Gym One Fitness — Technology Planning
 
 **Agreed decisions** include the mobile and web stacks, API framework and sign-in architecture.
-Last updated: 13 December 2026
+Last updated: 25 December 2026
 
 ## Current direction
 
@@ -16,7 +16,7 @@ The iOS and Android app will use **React Native, Expo, TypeScript and Expo Route
 | API framework | ASP.NET Core — agreed | Provide the shared API for mobile and web clients, including workouts, memberships, bookings, progress and administration. |
 | Backend language | C# | Implement the ASP.NET Core API and identity integration. |
 | Identity protocol service | Duende IdentityServer — agreed; Community Edition intended | Provide OpenID Connect and OAuth-based sign-in and token issuance for registered clients. |
-| Account management and user store | ASP.NET Core Identity — agreed | Manage accounts, credentials, recovery and roles, integrated with IdentityServer. The identity store provider remains open. |
+| Account management and user store | ASP.NET Core Identity with PostgreSQL | Manage accounts, credentials, recovery and roles in `gym_one_identity`, integrated with IdentityServer. |
 | API authorisation | ASP.NET Core policies and resource-level checks — agreed | Enforce customer, personal trainer, staff and administrator permissions, including ownership and trainer-to-customer access rules. |
 
 The [authentication and security requirements](authentication-and-security.md) define sign-in, membership linking, MFA, recovery, token lifetimes, device controls, access rules and acceptance checks.
@@ -31,7 +31,7 @@ The user states that the operating organisation's annual revenue will remain bel
 
 Duende describes Community Edition as mostly equivalent to Standard, excluding the SCIM server in Duende User Management and providing community support. Check exact entitlements against the issued licence. The planned core needs are standards-based mobile/web sign-in, token issuance and API access. Account registration, recovery, MFA and role administration still require a user-management integration and configured workflows; gym-specific permissions and screens remain application work.
 
-Whether the API and identity service run in separate deployments remains open. Hosting, storage regions, backups, monitoring infrastructure and signing-key management remain to be designed.
+Development and Test use [Duende's non-production terms](architecture-decisions/0004-shared-identity.md). Keep the API and identity hosts separate. Test requires protected signing material and persistent Data Protection keys. Verify key storage, rotation and monitoring before admitting testers.
 
 ### Business API and integrations
 
@@ -85,14 +85,14 @@ Share generated TypeScript API clients, schemas, portable business logic and des
 
 The mobile app is built into iOS and Android binaries and distributed through the relevant app stores; the native interface runs on users' devices. Expo documents [cloud and local production builds](https://docs.expo.dev/deploy/build-project/).
 
-The ASP.NET Core API, IdentityServer service, databases, media and web app need hosting decisions. Using Expo does not select their hosting or storage regions. Provider, cost, privacy and operational requirements remain to be evaluated.
+Develop locally. [Foundation Test](docs/staging.md) uses a dedicated Railway Hobby workspace in Amsterdam for Next.js, ASP.NET Core, Duende, the worker and PostgreSQL. Store [encrypted web sessions](architecture-decisions/0016-browser-sessions.md) separately from identity and business data. Request [Test backups](architecture-decisions/0019-test-recovery.md) manually. Production hosting, media storage, cost, privacy and operational requirements remain open.
 
 ## Next decisions
 
 1. Define how customers link existing memberships after registration and how blood work results reach the correct customer within the four-role model.
 2. Confirm Community Edition eligibility for the deployment, obtain production licence approval and choose signing-key management.
-3. Prove the shared transaction across booking and credit contexts. Confirm identity storage and assess hosting for the API, worker, web app and IdentityServer.
+3. Prove the shared transaction across booking and credit contexts. Measure Test usage and assess Production hosting independently.
 4. Confirm the staff platform and permitted exports, GoCardless account control and scanner compatibility.
-5. Choose the server session store and verify browser isolation while the portals coexist with the existing site.
+5. Verify session expiry, revocation, outage handling and browser isolation while the portals coexist with the existing site.
 
 Remaining library choices, deployment providers and exact package versions remain open. Select compatible supported versions when implementation begins.

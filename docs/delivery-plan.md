@@ -21,7 +21,7 @@ See the [web plan](../web-application.md) for addresses and portals. Confirm the
 
 | Milestone | Build | Demonstrate before moving on |
 | --- | --- | --- |
-| v0.1 | Foundation and scaffolding | Deploy mobile, web and API test builds against staging. Run CI checks, a database migration and a recovery exercise with fictional data. |
+| v0.1 | Foundation and scaffolding | Verify mobile, web and API builds against [Test](staging.md). Run CI checks, a database migration and a recovery exercise with fictional data. |
 | v0.2 | Authentication and identity | Sign in on both clients, recover an account and deny access after revocation. Verify privileged MFA. |
 | v0.3 | Profiles and settings | Register without a membership and verify that a profile change appears on both clients using the same account. |
 | v0.4 | Exercise library | Publish an exercise through authorised tooling and find it in the mobile library. |
@@ -45,7 +45,7 @@ Use the [threat model](threat-model.md) as the acceptance checklist. These check
 
 ## Production release checks
 
-Before each release, exercise the [common requirements](roadmap.md#every-production-release) on affected platforms. Check accessible journeys, permission failures, compatibility with supported installed apps, performance, recovery and rollback in staging. Review privacy and terms against actual processing. Record outstanding issues, the release decision and who can pause rollout. Record each deploying repository's production manifest and approval under [release manifests](release-manifests.md).
+Before each release, exercise the [common requirements](roadmap.md#every-production-release) on affected platforms. Check accessible journeys, permission failures, compatibility with supported installed apps, performance, recovery and rollback in Test. Review privacy and terms against actual processing. Record outstanding issues, the release decision and who can pause rollout. Record each deploying repository's production manifest and approval under [release manifests](release-manifests.md).
 
 | Version | Evidence for release |
 | --- | --- |

@@ -20,4 +20,6 @@ Use Duende IdentityServer with ASP.NET Core Identity, separate OIDC registration
 
 ## Consequences and review
 
+**25 December 2026 — licensing.** Run Duende without a licence key in local Development and [Test](0018-test-environment.md) under its [non-production terms](https://docs.duendesoftware.com/general/licensing/). Keep all production traffic out. Before any live use the owner must check the organisation, revenue, capital and deployment model, apply for [Community Edition](https://duendesoftware.com/products/communityedition) and obtain approval and a valid key. If ineligible, hold release for a costed decision on licensing or an alternative.
+
 Verify [MFA, revocation and health access](../authentication-and-security.md#acceptance-checks) across portal boundaries. See [web sessions](0016-browser-sessions.md) and [scoped permissions](0017-permissions.md) for subsequent decisions. Revisit the implementation if production licensing or operating costs prove unsuitable.

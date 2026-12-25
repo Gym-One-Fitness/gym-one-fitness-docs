@@ -2,6 +2,10 @@
 
 [Database guide](README.md) · DAT-004 · DAT-005 · DAT-007
 
+## Foundation Test
+
+Use [on-demand Railway snapshots](../architecture-decisions/0019-test-recovery.md) and the [isolated exercise](../docs/staging.md#restore-and-reset). Record actual loss and recovery time. Keep live integrations disconnected and use fictional controls throughout. The targets and business continuity steps below concern Production.
+
 ## Proposed targets for review
 
 | Objective | Starting point |

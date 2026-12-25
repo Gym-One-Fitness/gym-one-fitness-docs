@@ -49,5 +49,5 @@ Each deployable repository owns production-only `releases/<release>.json` manife
 
 ## Not covered here
 
-- Staging and production promotion follow [release manifests](release-manifests.md), [security operations](security-operations.md) and [staging](staging.md).
+- Test and Production promotion follow [release manifests](release-manifests.md), [security operations](security-operations.md) and the [Test runbook](staging.md).
 - The API, mobile and web repositories keep their own branch rules until the owner decides otherwise.
