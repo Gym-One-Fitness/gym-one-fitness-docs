@@ -15,7 +15,7 @@ Follow the [booking rules and release checks](booking-and-operations.md) for eli
 | Audience and surface | Features |
 | --- | --- |
 | Administrators on web (phase 2) | Invite staff and personal trainers, configure services and publish slots, and verify mobile bookings against the roster. |
-| Prospective members on web (phase 4) | Opening hours, location, facilities, membership information, and a contact or joining route. |
+| Prospective members on web (phase 2 prototype; phase 4 full site) | A landing-page prototype for client review in v1.0. The full site follows with opening hours, location, facilities, membership information, and a contact or joining route. |
 | Customers on mobile (phase 2) and web (phase 5) | Self-registration, sign-in, recovery and browsing services and plans. Eligible customers can book sessions, review upcoming bookings and cancel. |
 | Staff on web (phase 3) | Invite members and manage booking eligibility, publish or change dated sessions, set session capacity, view rosters, and record attendance. |
 
