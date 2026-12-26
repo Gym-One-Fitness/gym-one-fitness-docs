@@ -58,6 +58,8 @@ The owner may waive an independent review by explicitly asking for a named pull 
 
 API, mobile and web release independently on their own schedules. Product milestones coordinate scope and cross-repository evidence but are not shared release locks. The docs repository publishes continuously from `main` and owns no release manifests.
 
+Use [ticket testing and bundled Test verification](release-candidate-verification.md) for the release-candidate ticket, one reviewed `dev` → `test` promotion per repository and the Test deployment record. Individual tickets do not each require a Test deployment. Test defects are fixed on `dev`, then the updated candidate is promoted again; do not patch `test` directly.
+
 Each deployable repository owns production-only `releases/<release>.json` manifests on its own non-deployed `release-manifests` branch. Promotion to `test` does not require a manifest. Promotion to production requires a reviewed, pinned manifest and explicit owner approval. Follow [release manifests](release-manifests.md) for storage, schema, hotfix and compatibility rules.
 
 Before any Test or Production promotion, check [security operations](security-operations.md), the [Test runbook](staging.md) and the [known differences between policy and executable checks](release-manifests.md#implementation-status).

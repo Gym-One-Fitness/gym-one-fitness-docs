@@ -41,8 +41,10 @@ Create a manifest only after the candidate has passed validation in `test`.
 
 ### Normal release
 
+Use the [release-candidate ticket](templates/release-candidate-ticket.md), [Test deployment record](templates/test-deployment-record.md) and [release checklist](templates/release-checklist.md) to coordinate a large feature or a group of tickets approaching a release. Individual tickets do not each require a Test deployment. Each application repository still promotes independently.
+
 1. Promote `dev` to `test` without a manifest. Promotion to Test does not require a `Release` or `Manifest` field; protected workflow checks and review still apply.
-2. Validate the candidate in Test. After validation, add the production manifest to `release-manifests` through a reviewed pull request freezing the candidate SHA.
+2. Validate the candidate in Test using the release checklist. Record exact candidate revisions and deployment evidence. Fix Test defects on `dev`, re-promote the updated candidate and repeat affected checks; do not patch `test` directly. After validation, add the production manifest to `release-manifests` through a reviewed pull request freezing the accepted candidate SHA.
 3. Promote `test` to `main` with `Release` and pinned `Manifest` fields. Production requires explicit owner approval of the specific `test`-to-`main` pull request; never infer it from a feature review. The trusted gate confirms that the manifest exists at the pinned commit, the release matches, the frozen SHA matches the candidate and `test` base, and any hotfix `base_release` is recorded. Missing, mismatched, replaced or drifting evidence stops promotion.
 4. Record the released commit or tag as the baseline for later hotfixes.
 

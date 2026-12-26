@@ -35,6 +35,8 @@ See the [web plan](../web-application.md) for addresses and portals. Confirm the
 
 Start with the [Foundation verification guide](foundation-readiness.md). For later milestones, use the [release scenarios](release-scenarios.md) alongside the [engineering workflow](engineering-quality.md). Track missing manual checks separately from CI results.
 
+Use [ticket testing and bundled Test verification](release-candidate-verification.md) when a large feature or a release is ready for integrated Test evidence. A release-candidate ticket and one reviewed `dev` → `test` promotion per repository coordinate the bundle; individual tickets do not each need a deployment. Test fixes return to `dev` before the updated candidate is promoted again.
+
 ## Security checks by milestone
 
 Use the [threat model](threat-model.md) as the acceptance checklist. These checks apply alongside the feature milestones.

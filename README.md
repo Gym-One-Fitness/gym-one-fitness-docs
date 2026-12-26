@@ -17,6 +17,7 @@ Gym One Fitness is building an iOS and Android app for members and a web applica
 | Understand a technical choice | [System boundaries](docs/architecture.md) and [technology plan](technology-planning.md) | [Decision records](architecture-decisions/README.md) · [Database guide](database/README.md) |
 | Prepare a pilot or investigate an incident | [Discovery register](docs/migration.md#v01-discovery-register) and [Test environment plan](docs/staging.md) | [Security operations](docs/security-operations.md) · [Recovery rehearsal](database/backup-and-recovery.md) |
 | Plan or submit a change | [Engineering quality](docs/engineering-quality.md) and [Git workflow](docs/git-workflow.md) | [Ticket](docs/templates/engineering-ticket.md) · [Review](docs/templates/independent-review.md) · [Release manifests](docs/release-manifests.md) |
+| Verify a feature or release | [Ticket testing and bundled Test verification](docs/release-candidate-verification.md) | [Release candidate](docs/templates/release-candidate-ticket.md) · [Test deployment record](docs/templates/test-deployment-record.md) · [Release checklist](docs/templates/release-checklist.md) |
 
 ## Gym policies and open decisions
 
