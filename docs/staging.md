@@ -89,7 +89,7 @@ If the store is unreachable or the session cannot be verified, clear local priva
 
 ## Deploy or stop
 
-These are requirements for delivery jobs. Verify effective permissions and actual checks before issuing credentials.
+These are requirements for delivery jobs. Verify effective permissions and actual checks before issuing credentials. Use the [release-candidate workflow](release-candidate-verification.md) to bundle a large feature or a release into one reviewed `dev` → `test` promotion per repository. Individual tickets do not each require a Test deployment; this runbook applies to the selected release candidate.
 
 1. **Select the candidate.** For each repository independently, require an approved promotion to `test`. Verify the exact commit, successful required jobs and artefact provenance. Record repository, commit, run URL, image digest or EAS build ID per platform, [contract pin](../contracts/README.md#foundation-account-read), migrations and previous working artefacts. Test needs no [Production manifest](release-manifests.md). Stop on a missing check, unexpected ref or changed digest.
 2. **Separate build and deployment.** Run branch and PR checks with read-only checkout and disposable data. Disable provider auto-deploys and privileged previews. Permit only reviewed GitHub Actions jobs on protected `test` with owner approval to deploy the verified images or request signed internal builds. API #11 owns the three .NET images and data jobs, Web #5 the Next.js image and Mobile #6 the EAS builds. Never run untrusted checkout code with those credentials. Keep Production permissions absent. If branch or environment controls cannot enforce this, block deployment.

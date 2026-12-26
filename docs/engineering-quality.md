@@ -33,6 +33,10 @@ While the ticket is in `In Analysis`, the requirement agent reads the full issue
 
 The later statuses track implementation, review, integration and testing evidence after the ticket reaches `Ready`.
 
+`In Testing` does not mean that every ticket must be deployed to Test. For an individual ticket it means proportionate verification of the delivered revision: local checks, required CI, review and any necessary disposable-service or device checks. Small documentation, policy and isolated application changes must not each trigger a hosted deployment. Use the [ticket testing and bundled Test verification guide](release-candidate-verification.md) to choose the evidence.
+
+For a large feature or a group of tickets approaching a release, open a [release-candidate ticket](templates/release-candidate-ticket.md). One reviewed `dev` → `test` promotion per repository carries the bundle to Test, where the [release checklist](templates/release-checklist.md) records integrated journeys, denials, retries, accessibility and recovery. `In Testing` on that ticket refers to the bundle, not to retroactive deployment of every constituent ticket. Record Test findings as new tickets, fix them on `dev`, and re-promote the updated candidate. The release remains open until its required evidence is complete.
+
 ### Keeping the GitHub issue current
 
 When you update a ticket, update its GitHub issue in the same task. Edit the issue body when the scope, requirements, acceptance checks, dependencies or decisions change. Preserve existing criterion IDs and append new checks without renumbering. Use an issue comment for progress, blockers and verification evidence, with links to relevant revisions or pull requests. Update the milestone project card when the status changes.
