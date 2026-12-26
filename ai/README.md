@@ -68,8 +68,12 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0050](audit/2026/12/AI-2026-0050.md) | 2026-12-24 | Clarify API identity requirements and ticket 7 | Summary | By trailer |
 | [AI-2026-0051](audit/2026/12/AI-2026-0051.md) | 2026-12-24 | Align fictional user seed issuer with configured authority | Original | By trailer |
 | [AI-2026-0053](audit/2026/12/AI-2026-0053.md) | 2026-12-24 | In Analysis project status and ticket clarification workflow | Original | By trailer |
+| [AI-2026-0055](audit/2026/12/AI-2026-0055.md) | 2026-12-24 | Keep GitHub issues current when tickets change | Original | By trailer |
 | [AI-2026-0057](audit/2026/12/AI-2026-0057.md) | 2026-12-24 | Duende identity authority and fictional account seed | Original | By trailer |
 | [AI-2026-0058](audit/2026/12/AI-2026-0058.md) | 2026-12-24 | Shared v1 account response and error examples | Original | By trailer |
 | [AI-2026-0060](audit/2026/12/AI-2026-0060.md) | 2026-12-25 | Protected account read and permission enforcement | Original | By trailer |
 | [AI-2026-0061](audit/2026/12/AI-2026-0061.md) | 2026-12-25 | Project documentation and Foundation verification guides | Original | By trailer |
 | [AI-2026-0062](audit/2026/12/AI-2026-0062.md) | 2026-12-25 | Foundation Test environment and recovery plan | Original | By trailer |
+| [AI-2026-0063](audit/2026/12/AI-2026-0063.md) | 2026-12-25 | Durable PostgreSQL outbox delivery proof | Original | By trailer |
+| [AI-2026-0065](audit/2026/12/AI-2026-0065.md) | 2026-12-26 | Provision Foundation Test infrastructure and Railway tooling | Summary | By trailer |
+| [AI-2026-0068](audit/2026/12/AI-2026-0068.md) | 2026-12-25 | Schedule the landing-page prototype for v1.0 | Original | By trailer |

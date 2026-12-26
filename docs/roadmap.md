@@ -38,6 +38,7 @@ Provide Docker Compose, GitHub Actions, secret management, Test and recovery con
 - **Training.** Browse exercises, build plans and templates, log sets, repetitions and weights, run rest timers, and review workout history and personal records. Support offline logging, sync, weight and basic measurements, progress charts and goals.
 - **Visits and classes.** Show membership details, the digital card, scanner-based QR entry and visit history. Browse the timetable, book and cancel eligible classes, see upcoming bookings, and receive confirmations, reminders and announcements through push and the notification centre.
 - **Essential web administration.** Provide assisted entry, eligibility checks and audited attendance corrections for members who need help. Manage customers, roles, staff and trainer invitations, plans, trainer assignments, exercises, services, schedules, rosters and announcements.
+- **Public landing-page prototype.** Deliver the landing page for client review during v1.0. Use approved or clearly fictional content and verify accessibility and responsive layouts. The full public-site replacement, joining workflows, editorial publishing and production migration remain in v3.0; no live cutover is implied by the prototype.
 
 ClubManager remains operational. Keep unverified membership, scanner or booking integrations in a controlled pilot. Assign one authoritative system to each live workflow. Basic leaderboards and achievements are an optional early experiment. Their committed release is v5.0.
 
