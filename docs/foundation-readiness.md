@@ -19,12 +19,12 @@ Use mobile #3 for a small test-only exercise on the existing controls. Start wit
 | [docs #4](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/4) | Pin the account schema revision and validate success, expiry and denial examples against the API. |
 | [docs #5](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/5) | Match shared tokens and interaction states to both wireframes. Capture actual device and keyboard results separately. |
 | [docs #6](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/6) | Identify evidence owners for exports, scanner integration and payment scheduling. Keep assumptions explicit. |
-| [docs #7](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/7) | Confirm the staging owner, access and rollback process before issuing credentials. |
+| [docs #7](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/7) | Check [Test ownership, access and rollback](staging.md) before issuing credentials. |
 | [docs #9](https://github.com/Gym-One-Fitness/gym-one-fitness-docs/issues/9) | Require the same fictional ID on all three clients, matching build IDs and recovery evidence before exit. |
 | [web #2](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/2) | Start from the placeholder. Establish the locked install and four portal shells before browser tests. |
 | [web #3](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/3) | Check skip navigation, visible focus, form errors and narrow layouts against the shared tokens. |
 | [web #4](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/4) | Confirm the browser session boundary and approved redirects. Test deep links without leaking private state. |
-| [web #5](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/5) | Add CI with the runnable scaffold. Require a production build and portal tests before deploying to isolated staging. |
+| [web #5](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/5) | Add CI with the runnable scaffold. Require a production build and portal tests before deploying to Test. |
 | [mobile #2](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/2) | Check the existing shell on clean iOS and Android builds. Separate local preview from authenticated evidence. |
 | [mobile #3](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/3) | Audit the existing tests before the trial above. Reserve voice, focus and scaled text checks for devices. |
 | [mobile #4](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/4) | Repeat account isolation and key loss checks on native builds. Keep test credentials out of logs. |
@@ -38,5 +38,5 @@ Use mobile #3 for a small test-only exercise on the existing controls. Start wit
 | [api #8](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/8) | Pin docs #4 and verify successful and denied account reads against the actual host. |
 | [api #9](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/9) | Induce a fictional failure and inspect the error and correlated logs for sensitive values. |
 | [api #10](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/10) | Prove rollback produces no event. Restart processing after an interrupted acknowledgement and count side effects. |
-| [api #11](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/11) | Wait for staging access and deploy the exact tested artefacts. Record rollback evidence. |
+| [api #11](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/11) | Wait for Test access and deploy the exact tested artefacts. Record rollback evidence. |
 | [api #12](https://github.com/Gym-One-Fitness/gym-one-fitness-api/issues/12) | Use an isolated restore target. Compare counts and migration IDs, then record elapsed recovery time. |

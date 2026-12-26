@@ -21,13 +21,13 @@ Apply the [app-wide requirements](../requirements.md#app-wide-requirements) to e
 - **Access and usability.** Support iOS and Android, responsive web interfaces, light and dark themes, accessible navigation, text scaling, contrast, units and localised formatting. Verify VoiceOver, TalkBack and keyboard journeys.
 - **Accounts and privacy.** Support email and password, Google and Apple, recovery, session controls, MFA and server-side permissions. Provide accessible terms and privacy information, separate consent choices, exports, corrections and deletion requests.
 - **Reliable operation.** Keep saved mobile workouts available offline in encrypted account-specific storage. Recheck permissions and deduplicate changes on reconnect. Show pending outcomes until the server confirms bookings, payments and entry.
-- **Delivery and recovery.** Maintain compatible versioned contracts, automated tests and CI/CD across separate development, staging and production environments. Measure performance, monitor failures, audit sensitive changes and rehearse backup restoration.
+- **Delivery and recovery.** Maintain compatible versioned contracts, automated tests and CI/CD across separate Development, Test and Production environments. Measure performance, monitor failures, audit sensitive changes and rehearse backup restoration.
 
 ## Foundation
 
 **v0.1 · Internal only.** Establish the modular ASP.NET Core API, PostgreSQL, EF Core migrations, Duende IdentityServer, ASP.NET Core Identity, permissions, OpenAPI, error handling, logging, background work and automated tests. Scaffold Expo navigation, accessible components, secure and offline storage, and generated clients. Set up Next.js portal navigation, a shared design language and sign-in integration.
 
-Provide Docker Compose, GitHub Actions, secret management, staging and recovery configuration. The [internal milestones](delivery-plan.md#internal-milestones) build on this foundation through beta.
+Provide Docker Compose, GitHub Actions, secret management, Test and recovery configuration. The [internal milestones](delivery-plan.md#internal-milestones) build on this foundation through beta.
 
 ## Gym One Essentials
 

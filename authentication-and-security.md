@@ -26,7 +26,7 @@ flowchart TD
     D --> L
 ```
 
-The diagram shows responsibilities. The API and identity service can share a deployment. The [technology plan](technology-planning.md) tracks hosting, licensing and web session decisions.
+The diagram shows responsibilities. [Foundation Test](docs/staging.md) uses separate API and identity services. The [technology plan](technology-planning.md) tracks hosting, licensing and web session decisions.
 
 - **AUTH-001** — Use Duende IdentityServer as the OpenID Connect (OIDC) authority. Use ASP.NET Core Identity for accounts, local credentials, verified contact details, external login associations, roles, multi-factor authentication (MFA) and recovery. The gym account ID remains stable across sign-in methods.
 - **AUTH-002** — Register mobile as a public client. Use Expo AuthSession, the system browser, authorisation code flow with PKCE and registered redirect URIs. Validate the sign-in response, including state and nonce. Keep provider secrets on the server. Give the web app its own client registration.
@@ -181,7 +181,7 @@ Use fictional accounts and records when verifying these scenarios. Include the [
 - Approve the exact membership proof, exceptional recovery evidence, authorised reviewers and independent administrator recovery contacts.
 - Define how blood work results are supplied, verified, corrected and released while preserving report access restrictions.
 - Approve the staff grant catalogue, review interval, override and refund limits, maximum age of fresh proof, and invitation, reset, claim and QR lifetimes.
-- Select the server session store, identity store, deployment layout and signing-key management. Verify shared-origin isolation and confirm Duende production licensing separately.
+- Verify the separate PostgreSQL identity and [web session stores](architecture-decisions/0016-browser-sessions.md), signing-key management and shared-origin isolation. Confirm Production deployment and Duende licensing separately.
 - Confirm operational escalation contacts, retention periods, age and guardian policy, incident response thresholds and report release authority before the affected features go live.
 
 ## Design references

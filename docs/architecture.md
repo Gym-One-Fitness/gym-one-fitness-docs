@@ -14,7 +14,7 @@ Serve [one gym](../architecture-decisions/0010-single-gym.md). Resolve the confi
 | Existing management system | Owns each live workflow until its [migration checks](migration.md) pass. Gym One Fitness then takes over. |
 | External integrations | GoCardless processes recurring collections. A scanner reads the member’s mobile QR code. Adapters isolate both providers from business rules. |
 
-The [shared API](https://github.com/Gym-One-Fitness/gym-one-fitness-api) will use ASP.NET Core and Duende IdentityServer. See the [technology plan](../technology-planning.md) for authentication, offline synchronisation and hosting decisions.
+The [shared API](https://github.com/Gym-One-Fitness/gym-one-fitness-api) uses ASP.NET Core. [Foundation Test](staging.md) keeps the API, Duende IdentityServer, Next.js and worker in separate services. The [database layout](../database/architecture.md) separates identity, business and web session access. See the [technology plan](../technology-planning.md) for authentication, offline synchronisation and Production decisions.
 
 ## API modules
 

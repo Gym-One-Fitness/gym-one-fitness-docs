@@ -4,11 +4,12 @@
 
 ## Proposed deployment
 
-Use a PostgreSQL server per environment with two databases. Run PostgreSQL locally in Docker Compose and in integration tests with Testcontainers. Use the same major version and required extensions across environments. Evaluate Azure Database for PostgreSQL Flexible Server in UK South under the [hosting proposal](../architecture-decisions/0009-cloud-hosting.md). Confirm supported versions, cost, capacity and recovery before selecting the host.
+Run PostgreSQL locally in Docker Compose and in integration tests with Testcontainers. [Foundation Test](../docs/staging.md) uses one private Railway instance with three databases: business, identity and encrypted web sessions. Give each a separate owner and runtime credentials. Keep the worker's business grants narrower than the API's. Match major versions and required extensions. Evaluate the [Production hosting proposal](../architecture-decisions/0009-cloud-hosting.md) separately.
 
 ```mermaid
 flowchart LR
     A[IdentityServer] --> I[(gym_one_identity)]
+    N[Next.js] --> S[(gym_one_sessions)]
     B[Business API] --> D[(gym_one_fitness)]
     W[Worker] --> D
     M[Migration tool] --> D
