@@ -76,3 +76,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0063](audit/2026/12/AI-2026-0063.md) | 2026-12-25 | Durable PostgreSQL outbox delivery proof | Original | By trailer |
 | [AI-2026-0065](audit/2026/12/AI-2026-0065.md) | 2026-12-26 | Provision Foundation Test infrastructure and Railway tooling | Summary | By trailer |
 | [AI-2026-0068](audit/2026/12/AI-2026-0068.md) | 2026-12-25 | Schedule the landing-page prototype for v1.0 | Original | By trailer |
+| [AI-2026-0069](audit/2026/12/AI-2026-0069.md) | 2026-12-26 | Clarify shared design and accessibility ticket | Summary | By trailer |
