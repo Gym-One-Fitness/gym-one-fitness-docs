@@ -1,6 +1,6 @@
 # Indexes and concurrent writes
 
-[Database guide](README.md) · [Booking transactions](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/main/docs/persistence.md#booking-proof-of-concept)
+[Database guide](README.md) · [Booking transactions](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/docs/persistence.md#booking-proof-of-concept)
 
 ## Initial candidates
 

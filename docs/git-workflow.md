@@ -6,6 +6,15 @@ The docs repository has one long-lived branch, `main`. Changes are made on issue
 
 ## Branches
 
+| Repository | Ordinary issue branch starts at | Draft PR target |
+| --- | --- | --- |
+| Docs and public organisation profile | `origin/main` | `main` |
+| API, mobile and web | `origin/dev` | `dev` |
+
+Check the current [milestone status](engineering-quality.md#ticket-clarification-and-board-statuses), fetch the base and record its SHA before starting. Use linked local issues for a change spanning repositories, with the same [audit ID](../ai/governance.md) for the coherent task. Keep each PR scoped to its repository. Follow the separate [hotfix and release process](release-manifests.md) for production changes.
+
+For docs:
+
 - Create one branch per issue from the current `main`: `type/issue-description`, for example `docs/52-single-main-workflow`.
 - Allowed types are feature, fix, refactor, docs, testing, chore and authorised hotfix. The issue number is required.
 - Do not push directly to `main`. Protection on `main` requires a pull request and the `verify` check, and blocks force pushes and deletion.
@@ -19,6 +28,8 @@ The docs repository has one long-lived branch, `main`. Changes are made on issue
 - Commits delivered by an issue branch must carry the trailers, including merge commits created on that branch. Commits already reachable from the base branch before it was merged into the issue branch are base history and are not revalidated under the new task ID. For API, mobile and web issue branches, the local guard checks commits in `merge-base(origin/dev, HEAD)..HEAD`, and an implementation pull request into `dev` validates every pull request commit. Promotion pull requests carry history already checked at integration.
 
 ## Pull requests
+
+The steps below describe docs. In the application repositories use the local PR template and the [checks for that repository](engineering-quality.md#github-actions-and-architecture-tests) against `dev`.
 
 1. Open a draft pull request into `main` from the issue branch, using the repository template. Fill in the issue, audit ID, risk and review fields.
 2. Wait for the `verify` check on the exact head. Fix failures on the same branch.
@@ -35,7 +46,9 @@ A change is documentation-only when it only edits prose, links, diagrams, templa
 
 ## Automated engineering evidence
 
-API, mobile and web run an optional `Engineering evidence` workflow on pull requests. Draft pull requests report a separate `Draft metadata (not review evidence)` check; only non-draft runs validate the linked review comment against the current pull request and revision. The workflow rejects stale events and withdrawn or superseded evidence, but editing or deleting a review comment does not rerun it. It runs pull-request code with read-only scopes, no persisted credentials and no secrets, so modifying the checker cannot authorise its own integration. It is metadata feedback, not an approval gate or independent review; verify the current review comment, reviewer independence and branch protection before merging.
+API, mobile and web run an optional `Engineering evidence` workflow on pull requests. Drafts report `Draft metadata (not review evidence)`. Non-draft runs check review evidence against the current pull request and revision. The [implementation notes](review-authority.md#implementation-status) explain which repositories recognise documentation-only changes.
+
+The workflow rejects stale events and withdrawn or superseded evidence, but editing or deleting a review comment does not rerun it. It runs pull-request code with read-only scopes, no persisted credentials and no secrets. A change to the checker cannot authorise its own integration. Before merging, verify branch protection and any required review directly, including the current comment and reviewer independence.
 
 ## Owner waivers
 
@@ -47,7 +60,4 @@ API, mobile and web release independently on their own schedules. Product milest
 
 Each deployable repository owns production-only `releases/<release>.json` manifests on its own non-deployed `release-manifests` branch. Promotion to `test` does not require a manifest. Promotion to production requires a reviewed, pinned manifest and explicit owner approval. Follow [release manifests](release-manifests.md) for storage, schema, hotfix and compatibility rules.
 
-## Not covered here
-
-- Test and Production promotion follow [release manifests](release-manifests.md), [security operations](security-operations.md) and the [Test runbook](staging.md).
-- The API, mobile and web repositories keep their own branch rules until the owner decides otherwise.
+Before any Test or Production promotion, check [security operations](security-operations.md), the [Test runbook](staging.md) and the [known differences between policy and executable checks](release-manifests.md#implementation-status).

@@ -27,7 +27,7 @@ Apply the [app-wide requirements](../requirements.md#app-wide-requirements) to e
 
 **v0.1 · Internal only.** Establish the modular ASP.NET Core API, PostgreSQL, EF Core migrations, Duende IdentityServer, ASP.NET Core Identity, permissions, OpenAPI, error handling, logging, background work and automated tests. Scaffold Expo navigation, accessible components, secure and offline storage, and generated clients. Set up Next.js portal navigation, a shared design language and sign-in integration.
 
-Provide Docker Compose, GitHub Actions, secret management, Test and recovery configuration. The [internal milestones](delivery-plan.md#internal-milestones) build on this foundation through beta.
+Provide Docker Compose, GitHub Actions, secret management, Test and recovery configuration. See the [Foundation handoff](foundation-readiness.md) for current capabilities and the outstanding demonstration in Test. The [internal milestones](delivery-plan.md#internal-milestones) build on this foundation through beta.
 
 ## Gym One Essentials
 

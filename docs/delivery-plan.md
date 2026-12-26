@@ -33,7 +33,7 @@ See the [web plan](../web-application.md) for addresses and portals. Confirm the
 | v1.0-beta | Internal testing followed by selected members | Run the booking pilot on iOS and Android with web administration. Record completion, staff assistance, failures and support requests. Resolve or isolate unsafe workflows before launch. |
 | v1.0 | Production launch | Verify [mobile recovery and upgrade scenarios](mobile-completeness.md) on both platforms. Complete the release checks below and confirm who supports members and handles interruptions. |
 
-Apply the [engineering workflow and evidence checks](engineering-quality.md) at each milestone. Track missing manual checks separately from CI results.
+Start with the [Foundation verification guide](foundation-readiness.md). For later milestones, use the [release scenarios](release-scenarios.md) alongside the [engineering workflow](engineering-quality.md). Track missing manual checks separately from CI results.
 
 ## Security checks by milestone
 

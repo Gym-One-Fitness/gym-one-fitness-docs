@@ -1,6 +1,6 @@
 # Repository publication and reserved rights
 
-**15 December 2026 · updated 24 December 2026** · [Audit](../ai/audit/2026/12/AI-2026-0038.md)
+**15 December 2026 · integration checks updated 25 December 2026** · [Publication audit](../ai/audit/2026/12/AI-2026-0038.md)
 
 The owner explicitly authorised public visibility for docs, API, mobile and web, including the existing prompt audit history. The organisation profile was already public. Treat all repository content, branches, issues and audit entries as public. Never record credentials, personal member data or confidential prompts.
 
@@ -8,7 +8,9 @@ This supersedes earlier instructions describing the docs register as private. Ex
 
 ## Current protection
 
-Docs has one long-lived branch, `main`; API, mobile and web retain `dev`, `test` and `main`. Every long-lived branch requires pull requests and resolved review conversations. Force pushes and deletion are disabled and protection applies to administrators. Status checks require up-to-date branches. Required checks are `verify` for docs and mobile, plus `compose` for API. Web has no required status checks while its scaffold has no application suite. The public organisation profile repository is unprotected.
+Docs has one long-lived branch, `main`; API, mobile and web retain `dev`, `test` and `main`. Every long-lived branch in these four repositories requires pull requests and resolved review conversations. Force pushes and deletion are disabled and protection applies to administrators. The public organisation profile repository is unprotected.
+
+The integration branch settings checked on 25 December 2026 require `verify` on docs `main` and mobile `dev`, and both `verify` and `compose` on API `dev`. These checks require an up-to-date branch. Web `dev` has no required status checks. Its [local application suite](https://github.com/Gym-One-Fitness/gym-one-fitness-web/blob/dev/README.md#checks) includes a build and browser tests. Recheck live settings before integration or promotion.
 
 Native approving review count is zero because a fresh AI session using the same GitHub identity cannot approve its own PR. Independent reviewer evidence remains required for changes that need review; documentation-only changes are exempt under the [review authority](review-authority.md). The engineering-evidence workflow is present on API, mobile and web `dev` pull requests (`evidence` in `.github/workflows/engineering.yml`) as an optional metadata and review-reference job. It is not a required status check; required checks remain the existing status checks above. Add `evidence` as a required check only after the workflow is reviewed as stable across the intended branches. The current controls cannot authenticate an AI model's identity.
 

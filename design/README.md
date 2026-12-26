@@ -35,7 +35,9 @@ Run `npm test` from the repository root to check 16 pairs per theme. At the init
 
 ## Manual acceptance
 
-Record the build, device or browser, settings, observed announcements, focus order and any defects against [mobile #3](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/3) and [web #3](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/3). Link the implementation commits here when available.
+Baseline implementations: [mobile controls](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/commit/6ea54e5f5e8c405552291d68eea2085c07f81d7a) and [web portal components](https://github.com/Gym-One-Fitness/gym-one-fitness-web/commit/0b9774175c71e65b94337e676b31e9b11a4a6e17). Compare each client's `src/ui/tokens.json` with [tokens.json](tokens.json) at the agreed revision. Check NativeWind and CSS mappings as well as the files: matching values alone cannot verify the rendered state.
+
+Record the build, device or browser, assistive technology, settings, observed announcements, focus order and defects against the relevant issue. Use [mobile #3](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/3) and [web #3](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/3) for the component context. Label each result **preview** or **authenticated**. The [current builds](../docs/foundation-readiness.md) can demonstrate local interactions. Defer checks that need a real callback, protected response or account switch on the server until the integration exists.
 
 1. At the largest system text size on both phones and at 200% zoom on web, read the full account ID, error and retry action. At 320 CSS pixels wide, check for clipping or horizontal scrolling. Repeat in both themes.
 2. With VoiceOver on iOS, swipe through the heading and Sign in. Activate it, cancel, then return. Check the restored focus, name and role. Complete sign-in and verify one loading announcement and one result.

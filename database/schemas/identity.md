@@ -2,9 +2,9 @@
 
 [Database guide](../README.md) · AUTH-001 · AUTH-006 · AUTH-014 · APP-005 · APP-006
 
-Propose a separate PostgreSQL database named `gym_one_identity`. Generate physical tables from the selected ASP.NET Core Identity and Duende EF stores. Compare generated keys, lengths, constraints and indexes against this logical mapping before accepting the first migration. Business table defaults do not apply.
+The Foundation authority uses a separate PostgreSQL database named `gym_one_identity`. The [two identity migrations](../migrations.md#foundation-baseline) cover `identity` and `operational`. The [identity host](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/src/Hosts/GymOneFitness.IdentityServer/Program.cs) builds clients and resources in memory from configuration. A `configuration` schema remains optional. The diagram below includes future sign-in methods and session features. Business table defaults do not apply.
 
-| Proposed schema | Framework entities | Required behaviour |
+| Schema | Framework entities | Required behaviour |
 | --- | --- | --- |
 | `identity` | Users, roles, user roles, user claims, role claims, logins and tokens | Stable user key, unique normalised login, unique provider and provider key, unique user-role pair. Keep credentials, MFA and recovery here. |
 | `configuration` | Clients, redirects, scopes, resources and grants configuration | Optional if configuration lives in code. Distinguish mobile and web clients. Keep secret material out of source control. |
@@ -20,6 +20,8 @@ erDiagram
 ```
 
 ## Account linkage
+
+The optional fictional seed creates one verified `Customer` with subject `fictional-foundation-user`. The [business seeder](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/README.md#users-persistence-foundation) uses that subject and the configured issuer to create the matching [user](users.md). The API returns the business ID, never the Identity login. The wider lifecycle below is planned.
 
 Use a stable issuer and subject pair across the registered clients. Confirm the same person resolves to one business account across email, Apple and Google. Map the verified identity to [users.users](users.md) with a unique pair of text fields. Never join on email or create cross-database foreign keys.
 

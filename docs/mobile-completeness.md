@@ -4,6 +4,8 @@
 
 A customer should be able to start from a fresh install, complete a gym visit or workout and recover from an interruption without losing saved work or exposing another account. These are planned behaviours for the React Native and Expo app. Keep staff administration on the web.
 
+**Current preview.** [Mobile `dev`](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/tree/dev) simulates sign-in and saves a fictional pending entry in encrypted account-specific storage. The [native restart procedure](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/blob/dev/src/database/README.md#repeat-the-native-checks) covers isolation and key loss. The later [workout and sync scenarios](release-scenarios.md#workouts-and-progress) require a real queue and server implementation.
+
 ## First use and everyday navigation · MOB-006
 
 - Let returning users sign in immediately. Let new customers register without buying a membership. Explain verification, offer existing membership linking and let customers skip optional setup and resume later. Keep required agreements separate from tips and preferences.

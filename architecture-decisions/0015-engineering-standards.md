@@ -8,7 +8,7 @@ One team must protect financial records, member privacy and installed mobile cli
 
 ## Decision and rationale
 
-Adopt the [development standards](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/main/docs/development.md) for C#, automated tests, reviewed changes, GitHub Actions, Docker builds, [Test](0018-test-environment.md) and controlled releases.
+Adopt the [development standards](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/docs/development.md) for C#, automated tests, reviewed changes, GitHub Actions, Docker builds, [Test](0018-test-environment.md) and controlled releases.
 
 ## Alternatives and trade-offs
 

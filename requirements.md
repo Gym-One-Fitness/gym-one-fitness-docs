@@ -1,13 +1,13 @@
 # Gym One Fitness — App Requirements
 
 Status: Initial draft  
-Last updated: 13 December 2026
+Guidance updated: 25 December 2026
 
 ## Purpose
 
 Replace ClubLink and the existing gym management system [in stages](docs/migration.md). Build the customer mobile app alongside essential web administration. Expand the web app into the gym’s daily workspace for staff and trainers, replace the public website and deliver customer self-service. See the [agreed delivery phases](docs/delivery-plan.md#delivery-phases).
 
-This document separates shared requirements from mobile-specific and web-specific requirements. Most functionality is expected to be shared. Detailed behaviour, platform differences and acceptance criteria are still to be defined.
+This document separates shared requirements from mobile-specific and web-specific requirements. Read the [Foundation handoff](docs/foundation-readiness.md) for the current implementation and the [release scenarios](docs/release-scenarios.md) for proposed ways to test later behaviour. Confirm unresolved rules before treating a scenario as an acceptance criterion.
 
 This catalogue defines the intended product scope. The [agreed roadmap](docs/roadmap.md) groups requirements by release. See the [coverage index](docs/roadmap.md#requirement-coverage) and [delivery checks](docs/delivery-plan.md#production-release-checks). Dates and the exact pilot scope remain open.
 
@@ -322,7 +322,7 @@ Administrators control privileged roles. These four roles are the full account m
 - What data will support occupancy estimates at the gym?
 - Which services are included in membership or charged separately? Which providers, rooms, capacity limits, waiting lists and cancellation rules apply to each?
 - Who supplies, verifies, releases and corrects blood work results? Should the app accept provider uploads, a lab integration or customer uploads, and in what format?
-- Who besides the customer needs report access? How long should reports be kept, and how will exports, deletion requests and account closure affect them?
+- How will the provider release process preserve [owner-only access](permissions.md#coaching-and-private-records)? How long should reports be kept, and how will exports, deletion requests and account closure affect them?
 - Can staff confirm the ClubManager dashboard, available exports, authorised API access and scanner model?
 - What jurisdiction, user age range, legal organisation and privacy contact apply to the service?
 - Which data fields are necessary, how long should each category be retained, and which providers and storage regions will be used?
@@ -335,4 +335,4 @@ The initial platform serves one gym. [APP-010 is deferred](architecture-decision
 
 ## Technology planning
 
-The [technology plan](technology-planning.md) records the agreed mobile stack of React Native, Expo, TypeScript and Expo Router. Mobile and web will use OpenID Connect (OIDC) through Duende IdentityServer for sign-in and OAuth access tokens for the ASP.NET Core API in C#. Community Edition remains subject to eligibility and approval. ASP.NET Core Identity will manage accounts and credentials. The web app will use Next.js App Router, React and TypeScript. Business data uses PostgreSQL with EF Core and Npgsql. Web sessions use the [Next.js backend](architecture-decisions/0016-browser-sessions.md). Hosting and session storage remain open.
+The [technology plan](technology-planning.md) distinguishes the implemented Expo, Next.js and ASP.NET Core foundations from future integration. Duende IdentityServer and ASP.NET Core Identity use a separate [PostgreSQL store](database/schemas/identity.md). Community Edition remains subject to eligibility and approval. The [Next.js backend](architecture-decisions/0016-browser-sessions.md) will own encrypted web sessions in a third database. The [Foundation Test plan](docs/staging.md) uses Railway. Production hosting remains open.

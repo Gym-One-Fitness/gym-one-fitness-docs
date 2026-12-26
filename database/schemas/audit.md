@@ -2,6 +2,8 @@
 
 Schema `audit` · REQ-077 · SEC-005 · [Catalogue](../README.md)
 
+**Planned persistence.** The [Foundation audit service](https://github.com/Gym-One-Fitness/gym-one-fitness-api/blob/dev/src/BuildingBlocks/GymOneFitness.Infrastructure/AuditTrail.cs) uses process memory. Its integrity and access tests do not demonstrate durable retention, complete event coverage or recovery after restart. The [AI change register](../../ai/README.md) records engineering work separately.
+
 ## Tables
 
 Apply [common columns and types](../conventions.md) to every row below. A trailing `?` marks a nullable field.
