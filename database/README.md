@@ -2,7 +2,7 @@
 
 **Foundation and proposed schemas · 25 December 2026.** For the current account read, start with [identity](schemas/identity.md), [users](schemas/users.md) and the [migration baseline](migrations.md#foundation-baseline). For future imports, the [relationship diagram](relationships.md) traces a member through [membership](schemas/memberships.md), [billing](schemas/payments.md) and booking.
 
-[ADR-0012](../architecture-decisions/0012-persistence.md) establishes PostgreSQL, EF Core, Npgsql and module-owned schemas for business data. The local stack creates two databases. The current migrations cover the business user mapping, ASP.NET Core Identity and Duende operational data. The catalogue includes future tables. Use the migrations in the API version being checked to establish what can be installed, and the target database histories to establish what was applied.
+[ADR-0012](../architecture-decisions/0012-persistence.md) establishes PostgreSQL, EF Core, Npgsql and module-owned schemas for business data. The local stack creates two databases. The current migrations cover the business user mapping, the `infrastructure` outbox tables, ASP.NET Core Identity and Duende operational data. Runtime outbox grants are separate. The catalogue includes future tables. Use the migrations in the API version being checked to establish what can be installed, and the target database histories to establish what was applied.
 
 ## Design and operation
 
