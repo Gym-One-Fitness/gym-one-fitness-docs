@@ -4,8 +4,8 @@ Use this template when independent review is required. Documentation-only change
 
 - AI audit ID, review handoff and any corrective revision IDs, used as public cross-references. Include only sanitised evidence and observations; keep confidential prompts, credentials, personal or health data and hidden instructions out of public reviews.
 - Original ticket, milestone and applicable requirements
-- Reviewer, actual provider and model, owner nomination where applicable, and review date
-- Contingency reason and handoff when applicable, following [the model procedure](../model-contingencies.md)
+- Reviewer, actual provider and model (or unavailable), confirmation of a separate review thread/chat/agent from implementation, owner-requested reviewer where applicable, and review date
+- Contingency or availability note and handoff when applicable, following [the model procedure](../model-contingencies.md)
 - Repository, base commit and delivered commit
 - Approved contract and design references
 
