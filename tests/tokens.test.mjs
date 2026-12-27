@@ -49,6 +49,12 @@ test('snapshot checker requires exact client copies and reports drift and absenc
     assert.equal(ok.status, 0, ok.stderr);
     assert.match(ok.stdout, /token snapshot matches design\/tokens\.json/);
     assert.match(ok.stdout, /sha256 483c4b305e9c4caf6c63eeba714a10f53817ce0e06b6cec25b6e74c52ad332ed/);
+    const both = spawnSync(process.execPath, [script, matching, matching], { encoding: 'utf8' });
+    assert.equal(both.status, 0, both.stderr);
+    assert.equal(both.stdout.match(/token snapshot matches/g)?.length, 2);
+    const help = spawnSync(process.execPath, [script, '--help'], { encoding: 'utf8' });
+    assert.equal(help.status, 0);
+    assert.match(help.stderr, /Usage: node scripts\/check-token-snapshots\.mjs/);
     const failed = spawnSync(process.execPath, [script, matching, changed, absent], { encoding: 'utf8' });
     assert.equal(failed.status, 1);
     assert.match(failed.stderr, /changed: token snapshot differs/);
