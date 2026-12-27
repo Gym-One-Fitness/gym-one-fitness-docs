@@ -26,4 +26,6 @@ Download [mobile.excalidraw](mobile.excalidraw) or [web.excalidraw](web.excalidr
 
 ## Review before accepting
 
+The panels illustrate the [shared token and interaction contract](../../README.md#behaviour). Use those state names, roles, focus expectations and announcements as the acceptance wording; the board labels M01–M08 and W01–W12 identify the corresponding examples. The static PNG previews and some board labels retain the older word “staging”; the agreed environment name is Foundation Test. The previews are illustrative rather than screenshot baselines or evidence of an accessible result.
+
 Use the [shared accessibility checks](../../README.md#manual-acceptance) with [mobile #3](https://github.com/Gym-One-Fitness/gym-one-fitness-mobile/issues/3) and [web #3](https://github.com/Gym-One-Fitness/gym-one-fitness-web/issues/3). The provisional mark, hosted form and layout illustrate interaction intent. Verify screen reader announcements, focus, text scaling, browser returns and session clearing in the running clients.

@@ -81,3 +81,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0073](audit/2026/12/AI-2026-0073.md) | 2026-12-27 | Model-agnostic review and manifest-free Test promotion gate | Original | By trailer |
 | [AI-2026-0074](audit/2026/12/AI-2026-0074.md) | 2026-12-27 | Automate web checks and Test deployment | Original | By trailer |
 | [AI-2026-0075](audit/2026/12/AI-2026-0075.md) | 2026-12-27 | Implement mobile OIDC client and generated account read | Original | By trailer |
+| [AI-2026-0076](audit/2026/12/AI-2026-0076.md) | 2026-12-27 | Shared visual tokens and accessible interaction states | Original | By trailer |
