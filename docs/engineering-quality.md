@@ -2,7 +2,7 @@
 
 **Agreed workflow · 14 December 2026** · [Engineering standards](../architecture-decisions/0015-engineering-standards.md) · [Delivery plan](delivery-plan.md)
 
-Use GPT-6.3 Astra for planning and independent review where available, and OpenCode Free or Go for implementation. The owner may nominate another reviewer model under [review authority](review-authority.md). Apply the same evidence standard to human and model contributions. The workspace AGENTS.md carries the day-to-day instructions. This guide and its templates travel with the docs repository.
+Choose the model for planning and implementation, then use any model in a separate reviewer thread, chat or agent for independent review under [review authority](review-authority.md). The reviewer must not be the implementer's live session. Record the actual provider and model or state that they are unavailable. Apply the same evidence standard to human and model contributions. The workspace AGENTS.md carries the day-to-day instructions. This guide and its templates travel with the docs repository.
 
 ## Prompt traceability
 
@@ -10,11 +10,11 @@ Follow the [audit policy](../ai/governance.md) from planning through independent
 
 ## Model contingencies
 
-Use [Kimi K3.1 Pro and Gemini 4 Argon](model-contingencies.md) when Astra is unavailable, or another model the owner nominates under [review authority](review-authority.md). The owner approves sharing application code with them. Keep customer data and secrets excluded. Preserve truthful model attribution, independent review and release permissions.
+[Model contingencies](model-contingencies.md) gives recommended choices for continuity and challenging decisions; it is guidance, not an eligibility allow-list. Any model may review in a separate thread, chat or agent. Use only project-approved provider accounts and keep customer data and secrets excluded. Preserve truthful model attribution, independent review and release permissions.
 
 ## Reviewer authority
 
-Follow the [owner review policy](review-authority.md). Independent review may come from GPT-6.3 Astra, Kimi K3.1 Pro, an approved OpenCode model or any model the owner nominates for a specific pull request or issue. Eligible reviewers may review every risk level, including Critical. Documentation-only changes do not require independent review. An explicit owner instruction to merge a particular PR can waive its review. Record the waiver and actual check results. This supersedes earlier provider-only restrictions. Automated checks record a review comment and its metadata; they do not verify reviewer independence. Same-account sessions remain owner-accepted residual risk under [review authority](review-authority.md).
+Follow the [owner review policy](review-authority.md). Independent review may be performed by any model when it runs in a separate reviewer thread, chat or agent from the implementation session; there is no fixed provider or model allow-list. Any reviewer may review every risk level, including Critical. Documentation-only changes do not require independent review. An explicit owner instruction to merge a particular PR can waive its review. Record the waiver and actual check results. This supersedes earlier provider-only restrictions. Automated checks record a review comment and its metadata; they cannot verify the model or separate-session basis. Same-account and same-provider sessions remain owner-accepted residual risk under [review authority](review-authority.md).
 
 ## From ticket to decision
 
