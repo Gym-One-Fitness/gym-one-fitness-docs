@@ -78,3 +78,4 @@ Original means the selected user wording was recovered. Association is based on 
 | [AI-2026-0065](audit/2026/12/AI-2026-0065.md) | 2026-12-26 | Provision Foundation Test infrastructure and Railway tooling | Summary | By trailer |
 | [AI-2026-0068](audit/2026/12/AI-2026-0068.md) | 2026-12-25 | Schedule the landing-page prototype for v1.0 | Original | By trailer |
 | [AI-2026-0071](audit/2026/12/AI-2026-0071.md) | 2026-12-26 | Implement web OIDC BFF and generated account client | Original | By trailer |
+| [AI-2026-0074](audit/2026/12/AI-2026-0074.md) | 2026-12-27 | Automate web checks and Test deployment | Original | By trailer |
